@@ -12,6 +12,9 @@ import type { DatasetInput, Row } from 'scores-core/lib/dataset';
 import type { Io } from 'scores-core/update-data';
 import { readInput } from 'scores-core/lib/inputs';
 import { monthEnds } from 'stocks/scripts/metrics/history';
+import { OWN_HISTORY_METRIC_KEYS, ownHistoryMetrics, ownHistorySeries } from 'stocks/scripts/metrics/own-history';
+import { COMPOUNDER_METRIC_KEYS, compounderMetrics, franchiseChecks10y, yoy, type AnnualRow } from 'stocks/scripts/metrics/compounder';
+import type { SecFundamentals } from 'stocks/scripts/sec/companyfacts';
 import { FIELD_DEFS, GAP_DEFS } from './fields';
 
 export const ITEM = 'compounders-scores';
@@ -21,6 +24,10 @@ export const COVERAGE_FIELDS = ['ticker', 'name', 'file', 'secLayer', 'currency'
 export const ANNUAL_FIELDS = ['end', 'revenue', 'grossProfit', 'operatingIncome', 'netIncome', 'eps', 'operatingCashFlow', 'capex', 'fcf', 'assets', 'currentLiabilities', 'debt', 'equity', 'cash', 'taxRate'];
 export const FISCAL_YEAR_FIELDS = ['end', 'revenue', 'netIncome', 'operatingIncome', 'sharesDiluted'];
 export const QUARTER_FIELDS = ['end', 'start', 'revenue', 'netIncome', 'operatingIncome', 'cfo', 'capex', 'sharesDiluted', 'debt', 'cash', 'shortTermInvestments', 'minorityInterest', 'preferredStock'];
+
+export const VALUES_FIELDS: string[] = ['ticker', ...OWN_HISTORY_METRIC_KEYS, ...COMPOUNDER_METRIC_KEYS];
+export const YEARLY_FIELDS = ['end', 'revenueChangePct', 'operatingIncomeChangePct'];
+export const MONTHLY_FIELDS = ['date', 'close', 'pe', 'pFcf', 'evEbit', 'evSales'];
 
 export type Day = { date: string; close: number };
 export type Company = { ticker: string; name?: unknown; price?: unknown; asOfDate?: unknown; dataFile?: unknown; metrics?: Record<string, unknown> };
@@ -58,8 +65,27 @@ function columnRows(table: Record<string, unknown> | null, fields: readonly stri
   }));
 }
 
-/** Pure: the coverage row and the ticker document of one company from its Stocks files; `meta` null = no file */
-export function coverageOf(company: Company, meta: unknown, days: Day[]): { row: Row; doc: Record<string, unknown> } {
+const MULTIPLES = ['pe', 'pFcf', 'evEbit', 'evSales'] as const;
+const round2 = (v: number | null): number | null => (v === null ? null : Math.round(v * 100) / 100);
+const foreignLayer = (sec: Record<string, unknown> | null): boolean => sec !== null && (sec.currency !== 'USD' || sec.annualForm === '20-F' || sec.annualForm === '40-F');
+
+/** Pure: the 26 values of one company, the way the Stocks updater wires them; every one null without a Stocks file */
+export function valuesOf(company: Company, meta: unknown, days: Day[]): Row {
+  const fundamentals = record(record(meta)?.fundamentals);
+  const sec = record(fundamentals?.sec);
+  const annual = list(fundamentals?.annual) as AnnualRow[];
+  const foreign = foreignLayer(sec);
+  const price = typeof company.price === 'number' && Number.isFinite(company.price) ? company.price : null;
+  const out: Record<string, number | null> = {
+    ...ownHistoryMetrics(days, price, foreign ? null : (sec as unknown as SecFundamentals | null)),
+    ...compounderMetrics(annual),
+  };
+  out.franchiseChecks10y = franchiseChecks10y({ ...(company.metrics ?? {}), ...out });
+  return [company.ticker, ...VALUES_FIELDS.slice(1).map((k) => out[k] ?? null)];
+}
+
+/** Pure: the coverage row, the values row and the ticker document of one company from its Stocks files; `meta` null = no file */
+export function coverageOf(company: Company, meta: unknown, days: Day[]): { row: Row; values: Row; doc: Record<string, unknown> } {
   const fundamentals = record(record(meta)?.fundamentals);
   const sec = record(fundamentals?.sec);
   const annual = list(fundamentals?.annual);
@@ -98,16 +124,27 @@ export function coverageOf(company: Company, meta: unknown, days: Day[]): { row:
       return typeof v === 'number' && Number.isFinite(v) ? v : null;
     });
   });
+  const yearly: Row[] = [];
+  for (let i = 0; i < Math.min(10, annual.length - 1); i += 1) {
+    const now = record(annual[i]) ?? {}, then = record(annual[i + 1]) ?? {};
+    const n = (o: Record<string, unknown>, k: string): number | null => (typeof o[k] === 'number' && Number.isFinite(o[k]) ? o[k] as number : null);
+    yearly.push([typeof now.end === 'string' ? now.end : null, yoy(n(now, 'revenue'), n(then, 'revenue')), yoy(n(now, 'operatingIncome'), n(then, 'operatingIncome'))]);
+  }
+  const price = typeof company.price === 'number' && Number.isFinite(company.price) ? company.price : null;
+  const series = ownHistorySeries(days, price, foreignLayer(sec) ? null : (sec as unknown as SecFundamentals | null));
+  const multiples: Record<string, Record<(typeof MULTIPLES)[number], number | null>> = {};
+  series.forEach((m) => { multiples[m.date] = m; });
   const lastMonth = last ? last.date.slice(0, 7) : '';
   const doc: Record<string, unknown> = {
-    source: { stocksFile: STOCKS_SITE + String(company.dataFile ?? ''), currency, annualForm, taxonomy: sec ? text(sec.taxonomy) : null },
+    source: { stocksFile: STOCKS_SITE + posix.normalize(String(company.dataFile ?? '')), currency, annualForm, taxonomy: sec ? text(sec.taxonomy) : null },
     gaps,
     annual: { fields: ANNUAL_FIELDS, rows: annualRows },
     fiscalYears: { fields: FISCAL_YEAR_FIELDS, rows: sec ? columnRows(fy, FISCAL_YEAR_FIELDS) : [] },
     quarters: { fields: QUARTER_FIELDS, rows: sec ? columnRows(quarters, QUARTER_FIELDS) : [] },
-    monthly10y: { fields: ['date', 'close'], rows: months.filter((m) => m.date.slice(0, 7) < lastMonth).map((m) => [m.date, m.close]) },
+    yearly10y: { fields: YEARLY_FIELDS, rows: yearly },
+    monthly10y: { fields: MONTHLY_FIELDS, rows: months.filter((m) => m.date.slice(0, 7) < lastMonth).map((m) => [m.date, m.close, ...MULTIPLES.map((k) => round2(multiples[m.date]?.[k] ?? null))]) },
   };
-  return { row, doc };
+  return { row, values: valuesOf(company, meta, days), doc };
 }
 
 /** The daily closes of one company from the history pages its meta.json names, oldest first */
@@ -146,6 +183,7 @@ export async function build(io: Io): Promise<DatasetInput | null> {
   want.forEach((t) => { if (found.indexOf(t) < 0) io.log(`[ skip ] ${t}: not in the Stocks feed`); });
   if (!chosen.length) return null;
   const rows: Row[] = [];
+  const valueRows: Row[] = [];
   const docs: Record<string, Record<string, unknown>> = {};
   let price: string | null = null;
   for (let n = 1; n <= chosen.length; n += 1) {
@@ -153,8 +191,9 @@ export async function build(io: Io): Promise<DatasetInput | null> {
     const dataFile = text(company.dataFile);
     const meta = dataFile ? ((await readInput(io, 'Stocks', `api/stocks/${dataFile}`)) ?? null) : null;
     const days = dataFile && meta ? await daysOf(io, dataFile, meta) : [];
-    const { row, doc } = coverageOf(company, meta, days);
+    const { row, values, doc } = coverageOf(company, meta, days);
     rows.push(row);
+    valueRows.push(values);
     docs[company.ticker] = doc;
     const asOf = text(company.asOfDate);
     if (asOf && (price === null || asOf > price)) price = asOf;
@@ -162,7 +201,7 @@ export async function build(io: Io): Promise<DatasetInput | null> {
   }
   return {
     dataset: ITEM, generatedAt: String(feed.generatedAt ?? ''), asOf: { stocks: text(feed.generatedAt), price }, key: 'ticker', maxBytes: MAX_BYTES,
-    partial: want.length > 0, parts: [{ name: 'coverage', fields: COVERAGE_FIELDS, rows }], details: { dir: DETAILS_DIR, docs },
+    partial: want.length > 0, parts: [{ name: 'coverage', fields: COVERAGE_FIELDS, rows }, { name: 'values', fields: VALUES_FIELDS, rows: valueRows }], details: { dir: DETAILS_DIR, docs },
     meta: { fields: FIELD_DEFS, gaps: GAP_DEFS },
   };
 }

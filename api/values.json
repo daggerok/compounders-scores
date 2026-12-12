@@ -1,0 +1,13 @@
+{"schemaVersion": 1, "dataset": "compounders-scores", "part": "values", "shard": 0, "of": 1, "generatedAt": "2026-12-12T04:17:08Z",
+"fields": ["ticker","peOwn","pFcfOwn","evEbit","evSales","pePct10y","peVsMedian10y","peExpensiveShare10y","peTrend10y","pFcfPct10y","pFcfVsMedian10y","pFcfExpensiveShare10y","pFcfTrend10y","capexToCfo5y","capexToRevenue5y","revenueWorstYear10y","revenueDownYears10y","ebitWorstYear10y","opMarginDelta5y","opMarginDelta10y","incrementalEbitMargin5y","grossMarginStdev10y","opMarginStdev10y","roce","roicMin10y","revenueGrowth10y","franchiseChecks10y"],
+"rows": [
+["AAPL",37.72,36.64,31.69,10.46,88.18,1.29,66.36,9.15,91.82,1.37,60,10.12,8.7,2.56,-2.8,2,-9.83,3.23,5.17,43.46,4.08,3.12,67.37,20.17,8.3,4],
+["ASML",null,null,null,null,null,null,null,null,null,null,null,null,16.42,6.22,null,null,null,5.61,null,38.79,3.28,4.08,42.97,14.77,null,4],
+["AVGO",44.8,43.51,40.91,19.66,51.38,1.01,77.06,17.36,77.45,2.5,36.27,23.97,2.59,1.17,null,null,null,23.09,null,53.68,8.45,15.17,16.7,-1.72,null,2],
+["FINV",null,null,null,null,null,null,null,null,null,null,null,null,10.85,1.27,null,null,null,null,null,null,null,null,13.64,null,null,null],
+["MA",34.16,36.02,27.89,16.34,11.82,0.87,100,-3.17,44.55,0.98,100,-3.15,3.36,1.72,-38.75,1,-16.38,4.82,5.1,61.84,null,8.06,60.19,61.61,12.99,4],
+["MSFT",22.97,54.63,19.89,9.37,0.91,0.67,94.55,-2.15,94.55,1.45,90.91,8.45,45.09,21.83,5.94,0,6.16,5.19,18.17,52.1,1.78,5.93,26.33,14.88,13.79,4],
+["TSM",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,30.2,null,null,null],
+["V",34.84,37.12,29.47,18.05,null,null,null,null,null,null,null,null,6.06,3.5,-4.92,1,-6.13,-4.33,8.97,56.45,null,2.03,44.78,17.61,11.77,4]
+]
+}

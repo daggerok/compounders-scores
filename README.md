@@ -20,6 +20,7 @@ Run `bun install` once after cloning. Every command works from any folder of thi
 Open in a browser:
 - https://daggerok.github.io/compounders-scores/api/index.json - the permanent address, it names every file
 - https://daggerok.github.io/compounders-scores/api/coverage.json - one row a ticker: what Stocks has for it and its data gaps
+- https://daggerok.github.io/compounders-scores/api/values.json - one row a ticker: its 26 values (own-history valuation and compounder measures), null where Stocks lacks the data
 - https://daggerok.github.io/compounders-scores/api/tickers/MA.json - the series of one ticker
 
 ## What the data is
@@ -27,14 +28,14 @@ Open in a browser:
 For each ticker of the Stocks feed: what Stocks holds to compute the compounder measures from (its SEC fiscal years and
 quarters, its annual rows, its month-end closes of the last 10 years), one row a ticker, plus a file a ticker with those
 series. The tickers are inputs: nothing here calls a ticker a compounder, no ticker has to pass anything. The measures
-themselves (values and monthly series, then criteria levels) come in later steps
+themselves come in the part `values` (26 numbers a ticker, computed from the series with the pinned code of Stocks); the criteria levels come in a later step
 
 ## Shape and fields
 
-`api/index.json` -> the part `coverage` (`api/coverage.json`, one row a ticker, sorted by `ticker`, one row a line; its field
-`file` names the ticker file) -> `api/tickers/<T>.json`. A ticker file holds `source` (the Stocks file, its currency, annual
-form and taxonomy), `gaps` and four tables `annual`, `fiscalYears`, `quarters`, `monthly10y`, each as `fields` and `rows`
-(newest first as in Stocks; `monthly10y` oldest first, only closed months). It holds no run time, price or price date: a ticker
+`api/index.json` -> the parts `coverage` (`api/coverage.json`, one row a ticker, sorted by `ticker`, one row a line; its field
+`file` names the ticker file) and `values` (`api/values.json`, one row a ticker, the 26 values). Numbers that depend on the price live only in `values` -> `api/tickers/<T>.json`. A ticker file holds `source` (the Stocks file, its currency, annual
+form and taxonomy), `gaps` and five tables `annual`, `fiscalYears`, `quarters`, `yearly10y`, `monthly10y`, each as `fields` and `rows`
+(newest first as in Stocks, so is `yearly10y` (up to 10 yearly changes of revenue and operating income); `monthly10y` oldest first, only closed months). It holds no run time, price or price date: a ticker
 file changes only when the filings change or a month closes. The same table is `meta.fields` of `api/index.json` and the
 source of the hints of the apps
 
@@ -89,8 +90,42 @@ A field has the same name here, in the column of accounts and in the screener of
 | `shortTermInvestments` | tickers.quarters | shortTermInvestments | column shortTermInvestments of fundamentals.sec.quarters of the Stocks file |
 | `minorityInterest` | tickers.quarters | minorityInterest | column minorityInterest of fundamentals.sec.quarters of the Stocks file |
 | `preferredStock` | tickers.quarters | preferredStock | column preferredStock of fundamentals.sec.quarters of the Stocks file |
+| `ticker` | values | Ticker | ticker as in the Stocks feed |
+| `peOwn` | values | P/E on SEC 12 months | last price × diluted weighted shares of the latest known quarter or fiscal year / 12-month net income |
+| `pFcfOwn` | values | P/FCF on SEC 12 months | last price × diluted weighted shares of the latest known quarter or fiscal year / 12-month (CFO - capex) |
+| `evEbit` | values | EV/EBIT | (last price × diluted weighted shares + debt + minority interest + preferred stock - cash - short-term investments) / 12-month operating income |
+| `evSales` | values | EV/Sales | (last price × diluted weighted shares + debt + minority interest + preferred stock - cash - short-term investments) / 12-month revenue |
+| `pePct10y` | values | P/E percentile in 10 years | share of the monthly P/E values of the last 10 years below today's × 100 |
+| `peVsMedian10y` | values | P/E to own 10-year median | today's P/E / median of the monthly P/E values of the last 10 years |
+| `peExpensiveShare10y` | values | Months with P/E above 25 in 10 years | share of the monthly P/E values of the last 10 years above 25 × 100 |
+| `peTrend10y` | values | P/E trend in 10 years | (exp(least squares slope of ln(monthly P/E) over the years of the last 10 years) - 1) × 100, % a year |
+| `pFcfPct10y` | values | P/FCF percentile in 10 years | share of the monthly P/FCF values of the last 10 years below today's × 100 |
+| `pFcfVsMedian10y` | values | P/FCF to own 10-year median | today's P/FCF / median of the monthly P/FCF values of the last 10 years |
+| `pFcfExpensiveShare10y` | values | Months with P/FCF above 25 in 10 years | share of the monthly P/FCF values of the last 10 years above 25 × 100 |
+| `pFcfTrend10y` | values | P/FCF trend in 10 years | (exp(least squares slope of ln(monthly P/FCF) over the years of the last 10 years) - 1) × 100, % a year |
+| `capexToCfo5y` | values | CapEx to operating cash flow 5Y | sum of capital expenditures of the last 5 fiscal years / sum of their operating cash flow × 100 |
+| `capexToRevenue5y` | values | CapEx intensity 5Y | sum of capital expenditures of the last 5 fiscal years / sum of their revenue × 100 |
+| `revenueWorstYear10y` | values | Worst revenue year in 10Y | minimum of the 10 yearly revenue changes of the last 11 fiscal years, % |
+| `revenueDownYears10y` | values | Revenue down years in 10Y | count of the last 10 fiscal years whose revenue was below the year before |
+| `ebitWorstYear10y` | values | Worst operating income year in 10Y | minimum of the 10 yearly operating income changes of the last 11 fiscal years, %; a year after a loss counts as -100 |
+| `opMarginDelta5y` | values | Operating margin change 5Y | operating income / revenue × 100 of the latest fiscal year - the same of the fiscal year 5 years earlier, percentage points |
+| `opMarginDelta10y` | values | Operating margin change 10Y | operating income / revenue × 100 of the latest fiscal year - the same of the fiscal year 10 years earlier, percentage points |
+| `incrementalEbitMargin5y` | values | Incremental operating margin 5Y | (operating income FY0 - operating income FY-5) / (revenue FY0 - revenue FY-5) × 100 |
+| `grossMarginStdev10y` | values | Gross margin spread 10Y | sample standard deviation of gross profit / revenue × 100 over the last 10 fiscal years, percentage points |
+| `opMarginStdev10y` | values | Operating margin spread 10Y | sample standard deviation of operating income / revenue × 100 over the last 10 fiscal years, percentage points |
+| `roce` | values | ROCE | operating income / (total assets - current liabilities) × 100, latest fiscal year |
+| `roicMin10y` | values | Lowest ROIC in 10Y | minimum over the last 10 fiscal years of operating income × (1 - tax rate) / (debt + equity - cash) × 100, each by its year end |
+| `revenueGrowth10y` | values | Revenue growth 10Y | ((revenue FY0 / revenue FY-10)^(1/10) - 1) × 100 |
+| `franchiseChecks10y` | values | Franchise checks passed (10Y) | count of: roicMin10y >= 12; capexToCfo5y <= 25; grossMarginStdev10y <= 3 (without gross margin: opMarginStdev10y <= 5); sharesChange5y <= 0; no debt or netDebtToEbitda (else lease adjusted) <= 2 |
+| `end` | tickers.yearly10y | end | end of the fiscal year the change is for |
+| `revenueChangePct` | tickers.yearly10y | revenueChangePct | revenue of that fiscal year against the year before, % (a year after a zero or negative revenue is -100) |
+| `operatingIncomeChangePct` | tickers.yearly10y | operatingIncomeChangePct | operating income of that fiscal year against the year before, % (a year after a loss is -100) |
 | `date` | tickers.monthly10y | date | month-end date |
 | `close` | tickers.monthly10y | close | closing price of that day |
+| `pe` | tickers.monthly10y | pe | P/E of that month end on the SEC 12 months known then, 2 decimals; null where there is no series |
+| `pFcf` | tickers.monthly10y | pFcf | P/FCF of that month end on the SEC 12 months known then, 2 decimals; null where there is no series |
+| `evEbit` | tickers.monthly10y | evEbit | EV/EBIT of that month end on the SEC 12 months known then, 2 decimals; null where there is no series |
+| `evSales` | tickers.monthly10y | evSales | EV/Sales of that month end on the SEC 12 months known then, 2 decimals; null where there is no series |
 
 Data gaps (`gaps` of the coverage row and of the ticker file, in this order; also `meta.gaps` of `api/index.json`):
 
@@ -109,7 +144,7 @@ Data gaps (`gaps` of the coverage row and of the ticker file, in this order; als
 - The Stocks feed https://daggerok.github.io/Stocks/api/stocks/index.json and the company files beside it
   (`companies/<T>/meta.json` and its history pages), or the same files of the clone `../Stocks` next to this repo when it
   has them (`DATA_INPUTS=auto|local|remote`, default `auto`: the clone first)
-- The code of Stocks (`scripts/metrics/history.ts`, `monthEnds`), pinned by commit in `package.json` (`bun run bump-stocks`
+- The code of Stocks (`scripts/metrics/history.ts`, `own-history.ts`, `compounder.ts`), pinned by commit in `package.json` (`bun run bump-stocks`
   takes the newest main)
 - No token is needed
 

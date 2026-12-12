@@ -12,6 +12,9 @@ export type GapDef = { id: string; name: { en: string; ru: string } };
 
 const coverage = (id: string, en: string, ru: string, formula: string): FieldDef => ({ id, in: 'coverage', name: { en, ru }, formula });
 
+/** A field of the part `values`: name and formula as in the metric registry of Stocks */
+const value = (id: string, en: string, ru: string, formula: string): FieldDef => ({ id, in: 'values', name: { en, ru }, formula });
+
 /** A column of a table of the ticker file: its name is its id */
 const column = (where: string, id: string, formula: string): FieldDef => ({ id, in: `tickers.${where}`, name: { en: id, ru: id }, formula });
 
@@ -37,8 +40,42 @@ export const FIELD_DEFS: FieldDef[] = [
   ...ANNUAL.map((id) => column('annual', id, `column ${id} of fundamentals.annual of the Stocks file`)),
   ...FISCAL_YEARS.map((id) => column('fiscalYears', id, `column ${id} of fundamentals.sec.fy of the Stocks file`)),
   ...QUARTERS.map((id) => column('quarters', id, `column ${id} of fundamentals.sec.quarters of the Stocks file`)),
+  value('ticker', 'Ticker', 'Тикер', 'ticker as in the Stocks feed'),
+  value("peOwn", "P/E on SEC 12 months", "P/E по 12 месяцам SEC", "last price × diluted weighted shares of the latest known quarter or fiscal year / 12-month net income"),
+  value("pFcfOwn", "P/FCF on SEC 12 months", "P/FCF по 12 месяцам SEC", "last price × diluted weighted shares of the latest known quarter or fiscal year / 12-month (CFO - capex)"),
+  value("evEbit", "EV/EBIT", "EV/EBIT", "(last price × diluted weighted shares + debt + minority interest + preferred stock - cash - short-term investments) / 12-month operating income"),
+  value("evSales", "EV/Sales", "EV/Sales", "(last price × diluted weighted shares + debt + minority interest + preferred stock - cash - short-term investments) / 12-month revenue"),
+  value("pePct10y", "P/E percentile in 10 years", "Перцентиль P/E за 10 лет", "share of the monthly P/E values of the last 10 years below today's × 100"),
+  value("peVsMedian10y", "P/E to own 10-year median", "P/E к своей медиане за 10 лет", "today's P/E / median of the monthly P/E values of the last 10 years"),
+  value("peExpensiveShare10y", "Months with P/E above 25 in 10 years", "Месяцы с P/E выше 25 за 10 лет", "share of the monthly P/E values of the last 10 years above 25 × 100"),
+  value("peTrend10y", "P/E trend in 10 years", "Тренд P/E за 10 лет", "(exp(least squares slope of ln(monthly P/E) over the years of the last 10 years) - 1) × 100, % a year"),
+  value("pFcfPct10y", "P/FCF percentile in 10 years", "Перцентиль P/FCF за 10 лет", "share of the monthly P/FCF values of the last 10 years below today's × 100"),
+  value("pFcfVsMedian10y", "P/FCF to own 10-year median", "P/FCF к своей медиане за 10 лет", "today's P/FCF / median of the monthly P/FCF values of the last 10 years"),
+  value("pFcfExpensiveShare10y", "Months with P/FCF above 25 in 10 years", "Месяцы с P/FCF выше 25 за 10 лет", "share of the monthly P/FCF values of the last 10 years above 25 × 100"),
+  value("pFcfTrend10y", "P/FCF trend in 10 years", "Тренд P/FCF за 10 лет", "(exp(least squares slope of ln(monthly P/FCF) over the years of the last 10 years) - 1) × 100, % a year"),
+  value("capexToCfo5y", "CapEx to operating cash flow 5Y", "Капзатраты к операционному потоку за 5 лет", "sum of capital expenditures of the last 5 fiscal years / sum of their operating cash flow × 100"),
+  value("capexToRevenue5y", "CapEx intensity 5Y", "Капиталоёмкость за 5 лет", "sum of capital expenditures of the last 5 fiscal years / sum of their revenue × 100"),
+  value("revenueWorstYear10y", "Worst revenue year in 10Y", "Худший год выручки за 10 лет", "minimum of the 10 yearly revenue changes of the last 11 fiscal years, %"),
+  value("revenueDownYears10y", "Revenue down years in 10Y", "Лет падения выручки за 10 лет", "count of the last 10 fiscal years whose revenue was below the year before"),
+  value("ebitWorstYear10y", "Worst operating income year in 10Y", "Худший год операционной прибыли за 10 лет", "minimum of the 10 yearly operating income changes of the last 11 fiscal years, %; a year after a loss counts as -100"),
+  value("opMarginDelta5y", "Operating margin change 5Y", "Изменение операционной маржи за 5 лет", "operating income / revenue × 100 of the latest fiscal year - the same of the fiscal year 5 years earlier, percentage points"),
+  value("opMarginDelta10y", "Operating margin change 10Y", "Изменение операционной маржи за 10 лет", "operating income / revenue × 100 of the latest fiscal year - the same of the fiscal year 10 years earlier, percentage points"),
+  value("incrementalEbitMargin5y", "Incremental operating margin 5Y", "Приростная операционная маржа за 5 лет", "(operating income FY0 - operating income FY-5) / (revenue FY0 - revenue FY-5) × 100"),
+  value("grossMarginStdev10y", "Gross margin spread 10Y", "Разброс валовой маржи за 10 лет", "sample standard deviation of gross profit / revenue × 100 over the last 10 fiscal years, percentage points"),
+  value("opMarginStdev10y", "Operating margin spread 10Y", "Разброс операционной маржи за 10 лет", "sample standard deviation of operating income / revenue × 100 over the last 10 fiscal years, percentage points"),
+  value("roce", "ROCE", "ROCE", "operating income / (total assets - current liabilities) × 100, latest fiscal year"),
+  value("roicMin10y", "Lowest ROIC in 10Y", "Худший ROIC за 10 лет", "minimum over the last 10 fiscal years of operating income × (1 - tax rate) / (debt + equity - cash) × 100, each by its year end"),
+  value("revenueGrowth10y", "Revenue growth 10Y", "Рост выручки за 10 лет", "((revenue FY0 / revenue FY-10)^(1/10) - 1) × 100"),
+  value("franchiseChecks10y", "Franchise checks passed (10Y)", "Пройдено проверок франшизы (10 лет)", "count of: roicMin10y >= 12; capexToCfo5y <= 25; grossMarginStdev10y <= 3 (without gross margin: opMarginStdev10y <= 5); sharesChange5y <= 0; no debt or netDebtToEbitda (else lease adjusted) <= 2"),
+  column('yearly10y', 'end', 'end of the fiscal year the change is for'),
+  column('yearly10y', 'revenueChangePct', 'revenue of that fiscal year against the year before, % (a year after a zero or negative revenue is -100)'),
+  column('yearly10y', 'operatingIncomeChangePct', 'operating income of that fiscal year against the year before, % (a year after a loss is -100)'),
   column('monthly10y', 'date', 'month-end date'),
   column('monthly10y', 'close', 'closing price of that day'),
+  column('monthly10y', 'pe', "P/E of that month end on the SEC 12 months known then (Stocks ownHistorySeries), 2 decimals; null where there is no series"),
+  column('monthly10y', 'pFcf', "P/FCF of that month end on the SEC 12 months known then, 2 decimals; null where there is no series"),
+  column('monthly10y', 'evEbit', "EV/EBIT of that month end on the SEC 12 months known then, 2 decimals; null where there is no series"),
+  column('monthly10y', 'evSales', "EV/Sales of that month end on the SEC 12 months known then, 2 decimals; null where there is no series"),
 ];
 
 export const GAP_DEFS: GapDef[] = [
