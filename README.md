@@ -193,7 +193,9 @@ The limits of each criterion (`levels` of `meta.defs`, the fields table above):
 
 The three commands of "Use it": a few tickers, every ticker, save and send. A run for some tickers keeps the published rows
 and ticker files of the others. The same sources give the same bytes, so a run with nothing new writes and commits nothing.
-There is no schedule yet: the runs are started by hand. Data commits are squashed by the data commit of the shared core (a
+The workflow `.github/workflows/update-data.yml` runs it on workdays (Monday to Friday) at 7:00, 11:00, 15:00 and 19:00
+New York time (12:00, 16:00, 20:00 and 00:00 UTC in winter), or by hand from the Actions tab; a late or second
+automatic start of the same slot does nothing (`scripts/slot-guard.ts`). Data commits are squashed by the data commit of the shared core (a
 row of 10 or more becomes one), so the history stays short
 
 ## Size limits

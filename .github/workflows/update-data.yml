@@ -1,0 +1,85 @@
+name: Update compounders-scores data
+
+on:
+  schedule:
+    # Four starts a day on workdays at 7:00, 11:00, 15:00 and 19:00 New York time (owner 2026-12-12). GitHub takes
+    # the zone of each line itself and follows daylight saving; the slot guard reads the same lines.
+    # In UTC: 12:00, 16:00, 20:00, 00:00 (+1 day) in winter (EST, UTC-5); 11:00, 15:00, 19:00, 23:00 in summer (EDT, UTC-4)
+    - cron: '0 7 * * 1-5'
+      timezone: America/New_York
+    - cron: '0 11 * * 1-5'
+      timezone: America/New_York
+    - cron: '0 15 * * 1-5'
+      timezone: America/New_York
+    - cron: '0 19 * * 1-5'
+      timezone: America/New_York
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  slot-guard:
+    # one successful run per slot (from one cron line of this file to the next, New York) for automatic starts: the schedule
+    # and a dispatch with advanced {"starter": ...}; a manual run and a retry always run (scripts/slot-guard.ts)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      run: ${{ steps.guard.outputs.run }}
+    steps:
+      - name: Checkout the guard only
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/slot-guard.ts
+            .github/workflows/update-data.yml
+          sparse-checkout-cone-mode: false
+      - name: Setup bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - name: One successful run per slot
+        id: guard
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DISPATCH_INPUTS: ${{ toJSON(inputs) }}
+        run: bun ./scripts/slot-guard.ts guard
+
+  update-data:
+    needs: slot-guard
+    if: needs.slot-guard.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Setup bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+      - name: Update compounders-scores data
+        run: DATA_INPUTS=remote bun ./scripts/update-data.ts
+      - name: Check the data
+        run: bun ./scripts/check.ts
+      - name: Commit updated data
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          SQUASH_AFTER: ${{ vars.SQUASH_AFTER }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # shared block: values that did not change commit nothing, 10+ data commits at the tip become one, one message,
+          # the token reaches git only for the push, main moved -> rebase and retry
+          bun ./scripts/data-commit.ts api
