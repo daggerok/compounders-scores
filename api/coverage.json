@@ -1,0 +1,13 @@
+{"schemaVersion": 1, "dataset": "compounders-scores", "part": "coverage", "shard": 0, "of": 1, "generatedAt": "2026-12-12T04:17:08Z",
+"fields": ["ticker","name","file","secLayer","currency","annualForm","fiscalYears","quarters","annualRows","monthEnds10y","lastFiscalYearEnd","lastQuarterEnd","priceAsOf","gaps"],
+"rows": [
+["AAPL","Apple Inc.","tickers/AAPL.json",true,"USD","10-K",10,40,15,121,"2026-09-26","2026-09-26","2026-12-11",[]],
+["ASML","ASML Holding N.V.","tickers/ASML.json",true,"EUR","20-F",10,0,10,121,"2025-12-31",null,"2026-12-11",["notUsd","foreignForm","noQuarters"]],
+["AVGO","Broadcom Inc.","tickers/AVGO.json",true,"USD","10-K",10,39,10,121,"2025-11-02","2026-08-02","2026-12-11",["quartersBelow40"]],
+["FINV","FinVolution Group","tickers/FINV.json",true,"CNY","20-F",10,0,10,110,"2025-12-31",null,"2026-12-11",["notUsd","foreignForm","noQuarters"]],
+["MA","Mastercard Incorporated","tickers/MA.json",true,"USD","10-K",10,40,15,121,"2025-12-31","2026-09-30","2026-12-11",[]],
+["MSFT","Microsoft Corporation","tickers/MSFT.json",true,"USD","10-K",10,40,15,121,"2026-06-30","2026-09-30","2026-12-11",[]],
+["TSM","Taiwan Semiconductor Manufacturing Company Limited","tickers/TSM.json",false,null,null,0,0,4,121,null,null,"2026-12-11",["noSecLayer"]],
+["V","Visa Inc.","tickers/V.json",true,"USD","10-K",10,40,15,121,"2026-09-30","2026-09-30","2026-12-11",[]]
+]
+}

@@ -1,0 +1,168 @@
+/// <reference types="bun" />
+/// <reference types="node" />
+/// <reference lib="esnext" />
+/**
+ * item - what this data repo holds: for every ticker of the Stocks feed, what Stocks has to compute the compounder measures
+ * from. One row a ticker in the part `coverage`, one file a ticker under api/tickers/ with the series. The tickers are inputs:
+ * nothing here calls a ticker a compounder. Reads the published files of Stocks (the clone next to this repo first) and
+ * imports the Stocks code pinned by commit in package.json
+ */
+import { posix } from 'node:path';
+import type { DatasetInput, Row } from 'data-repo-core/lib/dataset';
+import type { Io } from 'data-repo-core/update-data';
+import { readInput } from 'data-repo-core/lib/inputs';
+import { monthEnds } from 'stocks/scripts/metrics/history';
+import { FIELD_DEFS, GAP_DEFS } from './fields';
+
+export const ITEM = 'compounders-scores';
+export const DETAILS_DIR = 'tickers';
+export const MAX_BYTES = 201326592;
+export const COVERAGE_FIELDS = ['ticker', 'name', 'file', 'secLayer', 'currency', 'annualForm', 'fiscalYears', 'quarters', 'annualRows', 'monthEnds10y', 'lastFiscalYearEnd', 'lastQuarterEnd', 'priceAsOf', 'gaps'];
+export const ANNUAL_FIELDS = ['end', 'revenue', 'grossProfit', 'operatingIncome', 'netIncome', 'eps', 'operatingCashFlow', 'capex', 'fcf', 'assets', 'currentLiabilities', 'debt', 'equity', 'cash', 'taxRate'];
+export const FISCAL_YEAR_FIELDS = ['end', 'revenue', 'netIncome', 'operatingIncome', 'sharesDiluted'];
+export const QUARTER_FIELDS = ['end', 'start', 'revenue', 'netIncome', 'operatingIncome', 'cfo', 'capex', 'sharesDiluted', 'debt', 'cash', 'shortTermInvestments', 'minorityInterest', 'preferredStock'];
+
+export type Day = { date: string; close: number };
+export type Company = { ticker: string; name?: unknown; price?: unknown; asOfDate?: unknown; dataFile?: unknown; metrics?: Record<string, unknown> };
+
+const STOCKS_SITE = 'https://daggerok.github.io/Stocks/api/stocks/';
+const DAY_MS = 86400000;
+const TEN_YEARS_DAYS = 3653;
+
+const record = (x: unknown): Record<string, unknown> | null => (x !== null && typeof x === 'object' && !Array.isArray(x) ? x as Record<string, unknown> : null);
+const text = (x: unknown): string | null => (typeof x === 'string' ? x : null);
+const list = (x: unknown): unknown[] => (Array.isArray(x) ? x : []);
+const normal = (t: string): string => t.toUpperCase().split('.').join('-');
+
+/** Pure: the tickers of a run. The arguments that do not start with '-', else env.TICKERS; split on spaces, commas and semicolons, upper case, '.' becomes '-', a repeat is dropped; [] = every ticker of the feed */
+export function tickersOf(argv: readonly string[], env: Record<string, string | undefined>): string[] {
+  const args = argv.filter((a) => a.indexOf('-') !== 0);
+  const raw = args.length ? args.join(' ') : (env.TICKERS ?? '');
+  const out: string[] = [];
+  raw.split(/[\s,;]+/).forEach((t) => {
+    const n = normal(t.trim());
+    if (n && out.indexOf(n) < 0) out.push(n);
+  });
+  return out;
+}
+
+/** Rows of a table of columns (`sec.fy`, `sec.quarters`): one row per element of `end`, the value of each field by index, else null */
+function columnRows(table: Record<string, unknown> | null, fields: readonly string[]): Row[] {
+  if (!table) return [];
+  const ends = list(table.end);
+  return ends.map((_, i) => fields.map((f) => {
+    const column = table[f];
+    if (!Array.isArray(column)) return null;
+    const v: unknown = column[i];
+    return v === undefined ? null : v;
+  }));
+}
+
+/** Pure: the coverage row and the ticker document of one company from its Stocks files; `meta` null = no file */
+export function coverageOf(company: Company, meta: unknown, days: Day[]): { row: Row; doc: Record<string, unknown> } {
+  const fundamentals = record(record(meta)?.fundamentals);
+  const sec = record(fundamentals?.sec);
+  const annual = list(fundamentals?.annual);
+  const last = days.length ? days[days.length - 1]! : null;
+  const from = last ? new Date(Date.parse(last.date + 'T00:00:00Z') - TEN_YEARS_DAYS * DAY_MS).toISOString().slice(0, 10) : '';
+  const months: Day[] = last ? monthEnds(days, from) : [];
+  const fy = record(sec?.fy);
+  const quarters = record(sec?.quarters);
+  const fyEnds = list(fy?.end);
+  const quarterEnds = list(quarters?.end);
+  const currency = sec ? text(sec.currency) : null;
+  const annualForm = sec ? text(sec.annualForm) : null;
+  const years = sec ? fyEnds.length : 0;
+  const quarterCount = sec ? quarterEnds.length : 0;
+  const gaps: string[] = [];
+  const has: Record<string, boolean> = {
+    noSecLayer: sec === null,
+    notUsd: sec !== null && currency !== 'USD',
+    foreignForm: sec !== null && (annualForm === '20-F' || annualForm === '40-F'),
+    noQuarters: sec !== null && quarterCount === 0,
+    fiscalYearsBelow10: sec !== null && years < 10,
+    quartersBelow40: sec !== null && quarterCount >= 1 && quarterCount <= 39,
+    monthEndsBelow96: months.length < 96,
+  };
+  GAP_DEFS.forEach((g) => { if (has[g.id]) gaps.push(g.id); });
+  const row: Row = [
+    company.ticker, text(company.name), `${DETAILS_DIR}/${company.ticker}.json`, sec !== null, currency, annualForm, years, quarterCount,
+    annual.length, months.length, sec && fyEnds.length ? text(fyEnds[0]) : null, sec && quarterEnds.length ? text(quarterEnds[0]) : null,
+    text(company.asOfDate), gaps,
+  ];
+  const annualRows: Row[] = annual.map((a) => {
+    const o = record(a) ?? {};
+    return ANNUAL_FIELDS.map((f) => {
+      const v = o[f];
+      if (f === 'end') return typeof v === 'string' ? v : null;
+      return typeof v === 'number' && Number.isFinite(v) ? v : null;
+    });
+  });
+  const lastMonth = last ? last.date.slice(0, 7) : '';
+  const doc: Record<string, unknown> = {
+    source: { stocksFile: STOCKS_SITE + String(company.dataFile ?? ''), currency, annualForm, taxonomy: sec ? text(sec.taxonomy) : null },
+    gaps,
+    annual: { fields: ANNUAL_FIELDS, rows: annualRows },
+    fiscalYears: { fields: FISCAL_YEAR_FIELDS, rows: sec ? columnRows(fy, FISCAL_YEAR_FIELDS) : [] },
+    quarters: { fields: QUARTER_FIELDS, rows: sec ? columnRows(quarters, QUARTER_FIELDS) : [] },
+    monthly10y: { fields: ['date', 'close'], rows: months.filter((m) => m.date.slice(0, 7) < lastMonth).map((m) => [m.date, m.close]) },
+  };
+  return { row, doc };
+}
+
+/** The daily closes of one company from the history pages its meta.json names, oldest first */
+async function daysOf(io: Io, dataFile: string, meta: unknown): Promise<Day[]> {
+  const dir = posix.dirname(dataFile);
+  const out: Day[] = [];
+  const pages = list(record(record(meta)?.history)?.pages);
+  for (let i = 0; i < pages.length; i += 1) {
+    const page = text(pages[i]);
+    if (!page) continue;
+    const json = record(await readInput(io, 'Stocks', `api/stocks/${dir}/${page}`));
+    list(json?.rows).forEach((r) => {
+      const row = record(r);
+      const close = Number(row?.Close);
+      if (row && typeof row.Date === 'string' && Number.isFinite(close) && close > 0) out.push({ date: row.Date, close });
+    });
+  }
+  return out.sort((a, b) => a.date.localeCompare(b.date));
+}
+
+export async function build(io: Io): Promise<DatasetInput | null> {
+  const feed = record(await readInput(io, 'Stocks', 'api/stocks/index.json'));
+  const companies = list(feed?.companies);
+  if (!feed || !companies.length) return null;
+  const want = tickersOf(io.argv, io.env);
+  const chosen: Company[] = [];
+  const seen: Record<string, boolean> = {};
+  companies.forEach((c) => {
+    const o = record(c);
+    if (!o || typeof o.ticker !== 'string' || !o.ticker || seen[o.ticker]) return;
+    if (want.length && want.indexOf(normal(o.ticker)) < 0) return;
+    seen[o.ticker] = true;
+    chosen.push(o as Company);
+  });
+  const found = chosen.map((c) => normal(c.ticker));
+  want.forEach((t) => { if (found.indexOf(t) < 0) io.log(`[ skip ] ${t}: not in the Stocks feed`); });
+  if (!chosen.length) return null;
+  const rows: Row[] = [];
+  const docs: Record<string, Record<string, unknown>> = {};
+  let price: string | null = null;
+  for (let n = 1; n <= chosen.length; n += 1) {
+    const company = chosen[n - 1]!;
+    const dataFile = text(company.dataFile);
+    const meta = dataFile ? ((await readInput(io, 'Stocks', `api/stocks/${dataFile}`)) ?? null) : null;
+    const days = dataFile && meta ? await daysOf(io, dataFile, meta) : [];
+    const { row, doc } = coverageOf(company, meta, days);
+    rows.push(row);
+    docs[company.ticker] = doc;
+    const asOf = text(company.asOfDate);
+    if (asOf && (price === null || asOf > price)) price = asOf;
+    if (n % 500 === 0) io.log(`[ read ] ${n} of ${chosen.length}`);
+  }
+  return {
+    dataset: ITEM, generatedAt: String(feed.generatedAt ?? ''), asOf: { stocks: text(feed.generatedAt), price }, key: 'ticker', maxBytes: MAX_BYTES,
+    partial: want.length > 0, parts: [{ name: 'coverage', fields: COVERAGE_FIELDS, rows }], details: { dir: DETAILS_DIR, docs },
+    meta: { fields: FIELD_DEFS, gaps: GAP_DEFS },
+  };
+}

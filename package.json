@@ -1,0 +1,36 @@
+{
+  "name": "compounders-scores",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Compounder measures of every stock of the Stocks feed as plain files under ./api (pattern data-repo)",
+  "scripts": {
+    "update": "bun scripts/update-data.ts",
+    "check": "bun scripts/check.ts",
+    "test": "bun test",
+    "commit-data": "bun scripts/data-commit.ts api",
+    "bump-core": "bun add data-repo-core@github:daggerok/data-repo-core#$(git ls-remote git@github.com:daggerok/data-repo-core.git refs/heads/main | cut -f1)",
+    "bump-stocks": "bun add stocks@github:daggerok/Stocks#$(git ls-remote git@github.com:daggerok/Stocks.git refs/heads/main | cut -f1)"
+  },
+  "dataDeps": {
+    "item": "compounders-scores",
+    "reads": [
+      "Stocks"
+    ]
+  },
+  "keywords": [
+    "bun",
+    "github-pages",
+    "json",
+    "static-api"
+  ],
+  "author": "Maksim Kostromin / GitHub: daggerok",
+  "license": "MIT",
+  "dependencies": {
+    "data-repo-core": "github:daggerok/data-repo-core#4baa81bca4c31eaee41ef3376c0e374c576fabd6",
+    "stocks": "github:daggerok/Stocks#4b4239401cf3a3c0bbc2f9c68aba577c136ff43d"
+  },
+  "devDependencies": {
+    "@types/bun": "1.4.5",
+    "@types/node": "26.6.11"
+  }
+}
