@@ -1,0 +1,9 @@
+{"schemaVersion": 1, "dataset": "compounders-scores", "detail": "tickers", "key": "RREV",
+"source": {"stocksFile":"https://daggerok.github.io/Stocks/api/stocks/companies/RREV/meta.json","currency":"USD","annualForm":null,"taxonomy":"us-gaap"},
+"gaps": ["fiscalYearsBelow10","quartersBelow40","monthEndsBelow96"],
+"annual": {"fields":["end","revenue","grossProfit","operatingIncome","netIncome","eps","operatingCashFlow","capex","fcf","assets","currentLiabilities","debt","equity","cash","taxRate"],"rows":[]},
+"fiscalYears": {"fields":["end","revenue","netIncome","operatingIncome","sharesDiluted"],"rows":[]},
+"quarters": {"fields":["end","start","revenue","netIncome","operatingIncome","cfo","capex","sharesDiluted","debt","cash","shortTermInvestments","minorityInterest","preferredStock"],"rows":[["2026-09-30","2026-07-01",null,2128417,-193541,-131183,null,null,null,572884,null,null,null],["2026-06-30","2026-04-01",null,1147810,-453428,-394862,null,null,null,700000,null,null,null]]},
+"yearly10y": {"fields":["end","revenueChangePct","operatingIncomeChangePct"],"rows":[]},
+"monthly10y": {"fields":["date","close","pe","pFcf","evEbit","evSales"],"rows":[["2026-05-29",9.88,null,null,null,null],["2026-06-30",9.87,null,null,null,null],["2026-07-31",9.9,null,null,null,null],["2026-08-31",9.92,null,null,null,null],["2026-09-30",9.92,null,null,null,null],["2026-10-30",9.91,null,null,null,null],["2026-11-30",9.93,null,null,null,null]]}
+}

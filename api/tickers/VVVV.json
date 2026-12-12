@@ -1,0 +1,9 @@
+{"schemaVersion": 1, "dataset": "compounders-scores", "detail": "tickers", "key": "VVVV",
+"source": {"stocksFile":"https://daggerok.github.io/Stocks/api/stocks/companies/VVVV/meta.json","currency":null,"annualForm":null,"taxonomy":null},
+"gaps": ["noSecLayer","monthEndsBelow96"],
+"annual": {"fields":["end","revenue","grossProfit","operatingIncome","netIncome","eps","operatingCashFlow","capex","fcf","assets","currentLiabilities","debt","equity","cash","taxRate"],"rows":[["2025-12-31",null,22417000,-42083000,-56494000,null,-16333000,2805000,-19138000,83228000,27273000,107057000,-103656000,17470000,0.0065],["2024-12-31",null,3888000,-30966000,-34737000,null,-23797000,325000,-24122000,55907000,10972000,73009000,-74945000,2343000,0.011328]]},
+"fiscalYears": {"fields":["end","revenue","netIncome","operatingIncome","sharesDiluted"],"rows":[]},
+"quarters": {"fields":["end","start","revenue","netIncome","operatingIncome","cfo","capex","sharesDiluted","debt","cash","shortTermInvestments","minorityInterest","preferredStock"],"rows":[]},
+"yearly10y": {"fields":["end","revenueChangePct","operatingIncomeChangePct"],"rows":[["2025-12-31",null,-100]]},
+"monthly10y": {"fields":["date","close","pe","pFcf","evEbit","evSales"],"rows":[["2026-11-30",18.2,null,null,null,null]]}
+}

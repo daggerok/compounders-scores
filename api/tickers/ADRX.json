@@ -1,0 +1,9 @@
+{"schemaVersion": 1, "dataset": "compounders-scores", "detail": "tickers", "key": "ADRX",
+"source": {"stocksFile":"https://daggerok.github.io/Stocks/api/stocks/companies/ADRX/meta.json","currency":"USD","annualForm":null,"taxonomy":"us-gaap"},
+"gaps": ["fiscalYearsBelow10","quartersBelow40","monthEndsBelow96"],
+"annual": {"fields":["end","revenue","grossProfit","operatingIncome","netIncome","eps","operatingCashFlow","capex","fcf","assets","currentLiabilities","debt","equity","cash","taxRate"],"rows":[["2025-12-31",null,null,-88365000,-73088000,null,262288000,2935000,259353000,507655000,30485000,7741000,-202255000,479996000,0],["2024-12-31",null,null,-58233000,-46360000,null,-48563000,455000,-49018000,233454000,8937000,4329000,-137145000,219478000,0]]},
+"fiscalYears": {"fields":["end","revenue","netIncome","operatingIncome","sharesDiluted"],"rows":[]},
+"quarters": {"fields":["end","start","revenue","netIncome","operatingIncome","cfo","capex","sharesDiluted","debt","cash","shortTermInvestments","minorityInterest","preferredStock"],"rows":[["2026-09-30","2026-07-01",2217000,-28117000,-32177000,null,null,16127078,null,570610000,330397000,null,0],["2026-06-30","2026-04-01",null,-25759000,null,null,null,null,null,null,null,null,null],["2026-03-31","2026-01-01",null,-22667000,null,null,null,null,null,null,null,null,null],["2025-09-30","2025-07-01",1555000,-17883000,-23007000,null,null,9654689,null,59179000,null,null,null],["2025-06-30","2025-04-01",null,-18093000,null,null,null,null,null,null,null,null,null],["2025-03-31","2025-01-01",null,-15551000,null,null,null,null,null,null,null,null,null]]},
+"yearly10y": {"fields":["end","revenueChangePct","operatingIncomeChangePct"],"rows":[["2025-12-31",null,-100]]},
+"monthly10y": {"fields":["date","close","pe","pFcf","evEbit","evSales"],"rows":[["2026-09-30",19.94,null,null,null,null],["2026-10-30",17,null,null,null,null],["2026-11-30",14.98,null,null,null,null]]}
+}

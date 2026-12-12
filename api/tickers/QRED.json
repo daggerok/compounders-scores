@@ -1,0 +1,9 @@
+{"schemaVersion": 1, "dataset": "compounders-scores", "detail": "tickers", "key": "QRED",
+"source": {"stocksFile":"https://daggerok.github.io/Stocks/api/stocks/companies/QRED/meta.json","currency":"USD","annualForm":null,"taxonomy":"us-gaap"},
+"gaps": ["fiscalYearsBelow10","quartersBelow40","monthEndsBelow96"],
+"annual": {"fields":["end","revenue","grossProfit","operatingIncome","netIncome","eps","operatingCashFlow","capex","fcf","assets","currentLiabilities","debt","equity","cash","taxRate"],"rows":[["2025-08-31",null,null,null,null,null,null,null,null,225000,202445,200000,22555,225000,null]]},
+"fiscalYears": {"fields":["end","revenue","netIncome","operatingIncome","sharesDiluted"],"rows":[]},
+"quarters": {"fields":["end","start","revenue","netIncome","operatingIncome","cfo","capex","sharesDiluted","debt","cash","shortTermInvestments","minorityInterest","preferredStock"],"rows":[["2026-07-31","2026-05-01",null,581631,-456030,-418414,null,null,null,242332,null,null,null],["2026-04-30","2026-02-01",null,79108,-72299,-34220,null,null,null,810746,null,null,null]]},
+"yearly10y": {"fields":["end","revenueChangePct","operatingIncomeChangePct"],"rows":[]},
+"monthly10y": {"fields":["date","close","pe","pFcf","evEbit","evSales"],"rows":[["2026-05-29",9.95,null,null,null,null],["2026-06-30",9.93,null,null,null,null],["2026-07-31",10,null,null,null,null],["2026-08-31",10.05,null,null,null,null],["2026-09-30",10.05,null,null,null,null],["2026-10-30",10.08,null,null,null,null],["2026-11-30",10.12,null,null,null,null]]}
+}

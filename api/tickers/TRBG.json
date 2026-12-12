@@ -1,0 +1,9 @@
+{"schemaVersion": 1, "dataset": "compounders-scores", "detail": "tickers", "key": "TRBG",
+"source": {"stocksFile":"https://daggerok.github.io/Stocks/api/stocks/companies/TRBG/meta.json","currency":null,"annualForm":null,"taxonomy":null},
+"gaps": ["noSecLayer","monthEndsBelow96"],
+"annual": {"fields":["end","revenue","grossProfit","operatingIncome","netIncome","eps","operatingCashFlow","capex","fcf","assets","currentLiabilities","debt","equity","cash","taxRate"],"rows":[["2025-12-31",0,null,-10261331.990749,-23142277.254205,-1.29014,-5057662.958826,null,-5057662.958826,7032206.296512,9570949.826146,523607.98628,-5672524.740792,3957268.050158,0],["2024-12-31",0,null,-3182737.767703,-5781270.959776,-0.405165,-1848429.847543,1916.322413,-1850346.169956,1297350.273623,6037510.642433,1000867.820293,-7541823.736664,335903.94297,0],["2023-12-31",0,null,-4601585.75455,-4967468.324421,-0.359767,-3639069.62042,8956.088823,-3648025.709243,1128994.020494,5028580.459922,588731.132945,-5351526.486316,435950.794194,0],["2022-12-31",0,null,-5030363.22361,-5440692.395006,-0.393224,-4301645.856981,66118.047673,-4367763.904654,3005959.137344,3330306.469921,499716.231555,-1813564.131669,1927922.814983,0]]},
+"fiscalYears": {"fields":["end","revenue","netIncome","operatingIncome","sharesDiluted"],"rows":[]},
+"quarters": {"fields":["end","start","revenue","netIncome","operatingIncome","cfo","capex","sharesDiluted","debt","cash","shortTermInvestments","minorityInterest","preferredStock"],"rows":[]},
+"yearly10y": {"fields":["end","revenueChangePct","operatingIncomeChangePct"],"rows":[["2025-12-31",-100,-100],["2024-12-31",-100,-100],["2023-12-31",-100,-100]]},
+"monthly10y": {"fields":["date","close","pe","pFcf","evEbit","evSales"],"rows":[["2026-09-30",3.73,null,null,null,null],["2026-10-30",3.49,null,null,null,null],["2026-11-30",3.5,null,null,null,null]]}
+}

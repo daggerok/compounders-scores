@@ -1,0 +1,9 @@
+{"schemaVersion": 1, "dataset": "compounders-scores", "detail": "tickers", "key": "MSGR",
+"source": {"stocksFile":"https://daggerok.github.io/Stocks/api/stocks/companies/MSGR/meta.json","currency":null,"annualForm":null,"taxonomy":null},
+"gaps": ["noSecLayer","monthEndsBelow96"],
+"annual": {"fields":["end","revenue","grossProfit","operatingIncome","netIncome","eps","operatingCashFlow","capex","fcf","assets","currentLiabilities","debt","equity","cash","taxRate"],"rows":[["2026-06-30",null,78838000,-24875000,-23471000,null,-48661000,634000,-49295000,565139000,221985000,348097000,12293000,48005000,0.23],["2025-06-30",null,75544000,-23259000,-23036000,null,-3241000,472000,-3713000,509866000,242077000,351538000,-64647000,149000,0.17],["2024-06-30",null,133488000,26833000,7440000,null,6096000,646000,5450000,null,null,null,null,null,0.2563]]},
+"fiscalYears": {"fields":["end","revenue","netIncome","operatingIncome","sharesDiluted"],"rows":[]},
+"quarters": {"fields":["end","start","revenue","netIncome","operatingIncome","cfo","capex","sharesDiluted","debt","cash","shortTermInvestments","minorityInterest","preferredStock"],"rows":[]},
+"yearly10y": {"fields":["end","revenueChangePct","operatingIncomeChangePct"],"rows":[["2026-06-30",null,-100],["2025-06-30",null,-186.68]]},
+"monthly10y": {"fields":["date","close","pe","pFcf","evEbit","evSales"],"rows":[["2026-10-30",218.49,null,null,null,null],["2026-11-30",279.09,null,null,null,null]]}
+}

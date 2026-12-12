@@ -1,0 +1,9 @@
+{"schemaVersion": 1, "dataset": "compounders-scores", "detail": "tickers", "key": "ANT",
+"source": {"stocksFile":"https://daggerok.github.io/Stocks/api/stocks/companies/ANT/meta.json","currency":null,"annualForm":null,"taxonomy":null},
+"gaps": ["noSecLayer","monthEndsBelow96"],
+"annual": {"fields":["end","revenue","grossProfit","operatingIncome","netIncome","eps","operatingCashFlow","capex","fcf","assets","currentLiabilities","debt","equity","cash","taxRate"],"rows":[["2025-12-31",null,1812000000,-6560000000,-41965000000,null,-2637000000,185000000,-2822000000,24661000000,2817000000,41794000000,-50505000000,20277000000,0],["2024-12-31",null,-366000000,-2980000000,-8309000000,null,-5692000000,15000000,-5707000000,7752000000,374000000,14168000000,-9801000000,3141000000,0.2563],["2023-12-31",null,15000000,-551000000,-1531000000,null,-1627000000,2000000,-1629000000,null,null,null,null,null,0.2577]]},
+"fiscalYears": {"fields":["end","revenue","netIncome","operatingIncome","sharesDiluted"],"rows":[]},
+"quarters": {"fields":["end","start","revenue","netIncome","operatingIncome","cfo","capex","sharesDiluted","debt","cash","shortTermInvestments","minorityInterest","preferredStock"],"rows":[]},
+"yearly10y": {"fields":["end","revenueChangePct","operatingIncomeChangePct"],"rows":[["2025-12-31",null,-100],["2024-12-31",null,-100]]},
+"monthly10y": {"fields":["date","close","pe","pFcf","evEbit","evSales"],"rows":[["2026-11-30",106.45,null,null,null,null]]}
+}

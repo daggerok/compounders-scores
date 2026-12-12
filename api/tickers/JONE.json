@@ -1,0 +1,9 @@
+{"schemaVersion": 1, "dataset": "compounders-scores", "detail": "tickers", "key": "JONE",
+"source": {"stocksFile":"https://daggerok.github.io/Stocks/api/stocks/companies/JONE/meta.json","currency":"USD","annualForm":null,"taxonomy":"us-gaap"},
+"gaps": ["fiscalYearsBelow10","quartersBelow40","monthEndsBelow96"],
+"annual": {"fields":["end","revenue","grossProfit","operatingIncome","netIncome","eps","operatingCashFlow","capex","fcf","assets","currentLiabilities","debt","equity","cash","taxRate"],"rows":[["2025-12-31",null,null,-12661,-12661,null,0,null,0,122631,142428,null,-19797,null,0],["2024-12-31",null,null,-2802,-2802,null,-13206,null,-13206,20180,27316,null,-7136,null,0]]},
+"fiscalYears": {"fields":["end","revenue","netIncome","operatingIncome","sharesDiluted"],"rows":[]},
+"quarters": {"fields":["end","start","revenue","netIncome","operatingIncome","cfo","capex","sharesDiluted","debt","cash","shortTermInvestments","minorityInterest","preferredStock"],"rows":[["2026-09-30","2026-07-01",null,1479071,-256516,-334036,null,null,null,1216886,null,null,null],["2026-06-30","2026-04-01",null,-43605,-43605,null,null,null,null,192683,null,null,null],["2026-03-31","2026-01-01",null,-43476,-43476,null,null,null,null,null,null,null,null],["2025-09-30","2025-07-01",null,-10435,-10435,null,null,null,null,null,null,null,null],["2025-06-30","2025-04-01",null,0,null,null,null,null,null,null,null,null,null],["2025-03-31","2025-01-01",null,-2226,null,null,null,null,null,null,null,null,null]]},
+"yearly10y": {"fields":["end","revenueChangePct","operatingIncomeChangePct"],"rows":[["2025-12-31",null,-100]]},
+"monthly10y": {"fields":["date","close","pe","pFcf","evEbit","evSales"],"rows":[["2026-09-30",9.82,null,null,null,null],["2026-10-30",9.81,null,null,null,null],["2026-11-30",9.87,null,null,null,null]]}
+}

@@ -1,0 +1,9 @@
+{"schemaVersion": 1, "dataset": "compounders-scores", "detail": "tickers", "key": "IRAB",
+"source": {"stocksFile":"https://daggerok.github.io/Stocks/api/stocks/companies/IRAB/meta.json","currency":"USD","annualForm":"10-K","taxonomy":"us-gaap"},
+"gaps": ["fiscalYearsBelow10","quartersBelow40","monthEndsBelow96"],
+"annual": {"fields":["end","revenue","grossProfit","operatingIncome","netIncome","eps","operatingCashFlow","capex","fcf","assets","currentLiabilities","debt","equity","cash","taxRate"],"rows":[["2025-12-31",null,null,null,null,null,null,null,null,139598,182621,75806,-43023,null,null]]},
+"fiscalYears": {"fields":["end","revenue","netIncome","operatingIncome","sharesDiluted"],"rows":[]},
+"quarters": {"fields":["end","start","revenue","netIncome","operatingIncome","cfo","capex","sharesDiluted","debt","cash","shortTermInvestments","minorityInterest","preferredStock"],"rows":[["2026-09-30","2026-07-01",null,1430836,-175559,-83864,null,28959334,21561,574063,null,null,0],["2026-06-30","2026-04-01",null,1263575,-259423,-154111,null,null,63207,699573,null,null,0],["2026-03-31","2026-01-01",null,773935,-144112,-9800,null,null,84634,854833,null,null,0],["2025-12-31","2025-10-01",null,-17600,-17600,0,null,null,0,0,null,null,0],["2025-09-30","2025-07-08",null,-50423,-50423,0,null,5000000,null,0,null,null,null]]},
+"yearly10y": {"fields":["end","revenueChangePct","operatingIncomeChangePct"],"rows":[]},
+"monthly10y": {"fields":["date","close","pe","pFcf","evEbit","evSales"],"rows":[["2026-02-27",9.88,null,null,null,null],["2026-03-31",9.82,null,null,null,null],["2026-04-30",9.93,null,null,null,null],["2026-05-29",9.93,null,null,null,null],["2026-06-30",9.93,null,null,null,null],["2026-07-31",9.93,null,null,null,null],["2026-08-31",10.03,null,null,null,null],["2026-09-30",10.02,null,null,null,null],["2026-10-30",10.04,null,null,null,null],["2026-11-30",10.01,null,null,null,null]]}
+}

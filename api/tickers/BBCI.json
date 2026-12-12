@@ -1,0 +1,9 @@
+{"schemaVersion": 1, "dataset": "compounders-scores", "detail": "tickers", "key": "BBCI",
+"source": {"stocksFile":"https://daggerok.github.io/Stocks/api/stocks/companies/BBCI/meta.json","currency":null,"annualForm":null,"taxonomy":null},
+"gaps": ["noSecLayer","monthEndsBelow96"],
+"annual": {"fields":["end","revenue","grossProfit","operatingIncome","netIncome","eps","operatingCashFlow","capex","fcf","assets","currentLiabilities","debt","equity","cash","taxRate"],"rows":[["2022-12-31",null,20349524,1631982,1080966,null,803666,null,803666,4562,1912831,null,-1908269,3685,0.24],["2021-12-31",null,27526310,3709358,2648519,null,2431811,null,2431811,12583,2807916,null,-2795333,2358,0.24]]},
+"fiscalYears": {"fields":["end","revenue","netIncome","operatingIncome","sharesDiluted"],"rows":[]},
+"quarters": {"fields":["end","start","revenue","netIncome","operatingIncome","cfo","capex","sharesDiluted","debt","cash","shortTermInvestments","minorityInterest","preferredStock"],"rows":[]},
+"yearly10y": {"fields":["end","revenueChangePct","operatingIncomeChangePct"],"rows":[["2022-12-31",null,-56]]},
+"monthly10y": {"fields":["date","close","pe","pFcf","evEbit","evSales"],"rows":[["2026-10-30",1.69,null,null,null,null],["2026-11-30",3.45,null,null,null,null]]}
+}

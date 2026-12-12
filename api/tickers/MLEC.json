@@ -1,0 +1,9 @@
+{"schemaVersion": 1, "dataset": "compounders-scores", "detail": "tickers", "key": "MLEC",
+"source": {"stocksFile":"https://daggerok.github.io/Stocks/api/stocks/companies/MLEC/meta.json","currency":null,"annualForm":null,"taxonomy":null},
+"gaps": ["noSecLayer","monthEndsBelow96"],
+"annual": {"fields":["end","revenue","grossProfit","operatingIncome","netIncome","eps","operatingCashFlow","capex","fcf","assets","currentLiabilities","debt","equity","cash","taxRate"],"rows":[["2025-06-30",333611248,125741464,-3509587,-111460708,-258.6915,3636413,14616797,-10980384,204709546,236052670,246880099,-65971083,9022180,0.042],["2024-06-30",466376330,179311632,41764825,-32685398,-28.5,39557562,25025693,14531869,949836845,427403447,453852879,1212836,67662472,0.039],["2023-06-30",420867429,179217672,50608111,40435923,132.051,-41158857,22933233,-64092090,24051289,12599191,2645289,10105933,2833707,0.35],["2022-06-30",0,0,-3652433,-4526905,-18.078615,-1885979,null,-1885979,5691717,4087384,null,1604333,1081808,0]]},
+"fiscalYears": {"fields":["end","revenue","netIncome","operatingIncome","sharesDiluted"],"rows":[]},
+"quarters": {"fields":["end","start","revenue","netIncome","operatingIncome","cfo","capex","sharesDiluted","debt","cash","shortTermInvestments","minorityInterest","preferredStock"],"rows":[]},
+"yearly10y": {"fields":["end","revenueChangePct","operatingIncomeChangePct"],"rows":[["2025-06-30",-28.47,-108.4],["2024-06-30",10.81,-17.47],["2023-06-30",-100,-100]]},
+"monthly10y": {"fields":["date","close","pe","pFcf","evEbit","evSales"],"rows":[["2026-07-31",6.73,null,null,null,null],["2026-08-31",6.8,null,null,null,null],["2026-09-30",4.88,null,null,null,null],["2026-10-30",1.4,null,null,null,null]]}
+}

@@ -1,0 +1,9 @@
+{"schemaVersion": 1, "dataset": "compounders-scores", "detail": "tickers", "key": "GMTL",
+"source": {"stocksFile":"https://daggerok.github.io/Stocks/api/stocks/companies/GMTL/meta.json","currency":null,"annualForm":null,"taxonomy":null},
+"gaps": ["noSecLayer","monthEndsBelow96"],
+"annual": {"fields":["end","revenue","grossProfit","operatingIncome","netIncome","eps","operatingCashFlow","capex","fcf","assets","currentLiabilities","debt","equity","cash","taxRate"],"rows":[["2026-06-30",null,0,-8339000,-10043000,null,-5977000,28265000,-34242000,97279000,3646000,null,93633000,52459000,0],["2025-06-30",null,0,-2717000,-2711000,null,-1122000,8038000,-9160000,19954000,1776000,null,18178000,1873000,0],["2024-06-30",null,0,-1376000,-1376000,null,-658000,1496000,-2154000,12549000,826000,null,11723000,3033000,0],["2023-06-30",null,null,-848000,-848000,null,-161000,374000,-535000,9453000,414000,null,9039000,1371000,0]]},
+"fiscalYears": {"fields":["end","revenue","netIncome","operatingIncome","sharesDiluted"],"rows":[]},
+"quarters": {"fields":["end","start","revenue","netIncome","operatingIncome","cfo","capex","sharesDiluted","debt","cash","shortTermInvestments","minorityInterest","preferredStock"],"rows":[]},
+"yearly10y": {"fields":["end","revenueChangePct","operatingIncomeChangePct"],"rows":[["2026-06-30",null,-100],["2025-06-30",null,-100],["2024-06-30",null,-100]]},
+"monthly10y": {"fields":["date","close","pe","pFcf","evEbit","evSales"],"rows":[["2026-03-31",17.48,null,null,null,null],["2026-04-30",16.99,null,null,null,null],["2026-05-29",15.8,null,null,null,null],["2026-06-30",14.01,null,null,null,null],["2026-07-31",9.4,null,null,null,null],["2026-08-31",12.72,null,null,null,null],["2026-09-30",8.92,null,null,null,null],["2026-10-30",5.3,null,null,null,null],["2026-11-30",4.15,null,null,null,null]]}
+}

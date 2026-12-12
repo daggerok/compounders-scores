@@ -1,0 +1,9 @@
+{"schemaVersion": 1, "dataset": "compounders-scores", "detail": "tickers", "key": "BMM",
+"source": {"stocksFile":"https://daggerok.github.io/Stocks/api/stocks/companies/BMM/meta.json","currency":null,"annualForm":null,"taxonomy":null},
+"gaps": ["noSecLayer","monthEndsBelow96"],
+"annual": {"fields":["end","revenue","grossProfit","operatingIncome","netIncome","eps","operatingCashFlow","capex","fcf","assets","currentLiabilities","debt","equity","cash","taxRate"],"rows":[["2025-12-31",0,-1431722,-41705328,-37204621,-0.72,-29569179,2202330,-31771509,254098193,12745930,15643080,220660558,93618789,0],["2024-12-31",0,0,-1044272,-495756,-0.14,-619822,2684,-622506,32372944,27910079,null,4456786,3469220,0],["2023-12-31",0,null,-328754,-340856,-0.16,-307648,null,-307648,1076387,194918,null,881469,355343,0],["2022-12-31",0,null,-325024,-349084,-0.235739,-405649,null,-405649,754998,114963,200000,440035,30193,0]]},
+"fiscalYears": {"fields":["end","revenue","netIncome","operatingIncome","sharesDiluted"],"rows":[]},
+"quarters": {"fields":["end","start","revenue","netIncome","operatingIncome","cfo","capex","sharesDiluted","debt","cash","shortTermInvestments","minorityInterest","preferredStock"],"rows":[]},
+"yearly10y": {"fields":["end","revenueChangePct","operatingIncomeChangePct"],"rows":[["2025-12-31",-100,-100],["2024-12-31",-100,-100],["2023-12-31",-100,-100]]},
+"monthly10y": {"fields":["date","close","pe","pFcf","evEbit","evSales"],"rows":[["2026-01-30",4.24,null,null,null,null],["2026-02-27",5.11,null,null,null,null],["2026-03-31",6.54,null,null,null,null],["2026-04-30",7.29,null,null,null,null],["2026-05-29",7.69,null,null,null,null],["2026-06-30",6.39,null,null,null,null],["2026-07-31",5.16,null,null,null,null],["2026-08-31",6.06,null,null,null,null],["2026-09-30",5.02,null,null,null,null],["2026-10-30",3.74,null,null,null,null],["2026-11-30",2.67,null,null,null,null]]}
+}

@@ -1,0 +1,9 @@
+{"schemaVersion": 1, "dataset": "compounders-scores", "detail": "tickers", "key": "AIOK",
+"source": {"stocksFile":"https://daggerok.github.io/Stocks/api/stocks/companies/AIOK/meta.json","currency":null,"annualForm":null,"taxonomy":null},
+"gaps": ["noSecLayer","monthEndsBelow96"],
+"annual": {"fields":["end","revenue","grossProfit","operatingIncome","netIncome","eps","operatingCashFlow","capex","fcf","assets","currentLiabilities","debt","equity","cash","taxRate"],"rows":[["2025-12-31",null,1240363,-1668771,-1428389,null,2320716,32882,2287834,50195846,1313565,null,48882281,622,0],["2024-12-31",null,3623117,-137942,-30382,null,-674009,15776,-689785,72454564,1698085,null,70756479,736,0],["2023-12-31",null,8758317,7262163,15425465,null,-6342748,766887,-7109635,27591618,708715,null,26882903,351,0.003042]]},
+"fiscalYears": {"fields":["end","revenue","netIncome","operatingIncome","sharesDiluted"],"rows":[]},
+"quarters": {"fields":["end","start","revenue","netIncome","operatingIncome","cfo","capex","sharesDiluted","debt","cash","shortTermInvestments","minorityInterest","preferredStock"],"rows":[]},
+"yearly10y": {"fields":["end","revenueChangePct","operatingIncomeChangePct"],"rows":[["2025-12-31",null,-100],["2024-12-31",null,-101.9]]},
+"monthly10y": {"fields":["date","close","pe","pFcf","evEbit","evSales"],"rows":[["2026-10-30",24.17,null,null,null,null],["2026-11-30",4.68,null,null,null,null]]}
+}

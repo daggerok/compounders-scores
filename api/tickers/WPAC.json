@@ -1,0 +1,9 @@
+{"schemaVersion": 1, "dataset": "compounders-scores", "detail": "tickers", "key": "WPAC",
+"source": {"stocksFile":"https://daggerok.github.io/Stocks/api/stocks/companies/WPAC/meta.json","currency":"USD","annualForm":null,"taxonomy":"us-gaap"},
+"gaps": ["fiscalYearsBelow10","quartersBelow40","monthEndsBelow96"],
+"annual": {"fields":["end","revenue","grossProfit","operatingIncome","netIncome","eps","operatingCashFlow","capex","fcf","assets","currentLiabilities","debt","equity","cash","taxRate"],"rows":[["2025-12-31",null,null,null,null,null,null,null,null,106812,140123,139726,-33311,null,null]]},
+"fiscalYears": {"fields":["end","revenue","netIncome","operatingIncome","sharesDiluted"],"rows":[]},
+"quarters": {"fields":["end","start","revenue","netIncome","operatingIncome","cfo","capex","sharesDiluted","debt","cash","shortTermInvestments","minorityInterest","preferredStock"],"rows":[["2026-09-30","2026-07-01",null,635380,-443106,-168896,null,null,170551,1425090,null,null,null],["2026-06-30","2026-04-01",null,747372,-291766,-380514,null,null,170551,1593986,null,null,null],["2026-03-31","2026-01-01",null,547961,-83815,-185780,null,null,170551,1974500,null,null,null]]},
+"yearly10y": {"fields":["end","revenueChangePct","operatingIncomeChangePct"],"rows":[]},
+"monthly10y": {"fields":["date","close","pe","pFcf","evEbit","evSales"],"rows":[["2026-02-27",9.87,null,null,null,null],["2026-03-31",9.86,null,null,null,null],["2026-04-30",9.95,null,null,null,null],["2026-05-29",9.98,null,null,null,null],["2026-06-30",10.02,null,null,null,null],["2026-07-31",9.98,null,null,null,null],["2026-08-31",10.04,null,null,null,null],["2026-09-30",10.06,null,null,null,null],["2026-10-30",10.09,null,null,null,null],["2026-11-30",10.15,null,null,null,null]]}
+}

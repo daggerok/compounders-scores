@@ -1,0 +1,9 @@
+{"schemaVersion": 1, "dataset": "compounders-scores", "detail": "tickers", "key": "ENRD",
+"source": {"stocksFile":"https://daggerok.github.io/Stocks/api/stocks/companies/ENRD/meta.json","currency":null,"annualForm":null,"taxonomy":null},
+"gaps": ["noSecLayer","monthEndsBelow96"],
+"annual": {"fields":["end","revenue","grossProfit","operatingIncome","netIncome","eps","operatingCashFlow","capex","fcf","assets","currentLiabilities","debt","equity","cash","taxRate"],"rows":[["2025-12-31",null,-214639000,-931104000,-1721676000,null,-741711000,164581000,-906292000,1825371000,1151415000,866509000,-58001000,278825000,0.001],["2024-12-31",null,-142877000,-867742000,-967611000,null,-389612000,165312000,-554924000,1749680000,784593000,1021302000,12193000,74165000,0.206]]},
+"fiscalYears": {"fields":["end","revenue","netIncome","operatingIncome","sharesDiluted"],"rows":[]},
+"quarters": {"fields":["end","start","revenue","netIncome","operatingIncome","cfo","capex","sharesDiluted","debt","cash","shortTermInvestments","minorityInterest","preferredStock"],"rows":[]},
+"yearly10y": {"fields":["end","revenueChangePct","operatingIncomeChangePct"],"rows":[["2025-12-31",null,-100]]},
+"monthly10y": {"fields":["date","close","pe","pFcf","evEbit","evSales"],"rows":[["2026-06-30",8.65,null,null,null,null],["2026-07-31",5.5,null,null,null,null],["2026-08-31",5.01,null,null,null,null],["2026-09-30",3.81,null,null,null,null],["2026-10-30",2.16,null,null,null,null],["2026-11-30",1.92,null,null,null,null]]}
+}

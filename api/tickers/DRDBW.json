@@ -1,0 +1,9 @@
+{"schemaVersion": 1, "dataset": "compounders-scores", "detail": "tickers", "key": "DRDBW",
+"source": {"stocksFile":"https://daggerok.github.io/Stocks/api/stocks/companies/DRDBW/meta.json","currency":"USD","annualForm":"10-K","taxonomy":"us-gaap"},
+"gaps": ["fiscalYearsBelow10","quartersBelow40","monthEndsBelow96"],
+"annual": {"fields":["end","revenue","grossProfit","operatingIncome","netIncome","eps","operatingCashFlow","capex","fcf","assets","currentLiabilities","debt","equity","cash","taxRate"],"rows":[["2025-12-31",null,null,-2252636,7737428,null,-1288906,null,null,241506267,895805,200000,-778093,183022,null],["2024-12-31",null,null,null,null,null,null,null,null,202814473,301815,null,202512658,1271928,null]]},
+"fiscalYears": {"fields":["end","revenue","netIncome","operatingIncome","sharesDiluted"],"rows":[["2025-12-31",null,7737428,-2252636,null]]},
+"quarters": {"fields":["end","start","revenue","netIncome","operatingIncome","cfo","capex","sharesDiluted","debt","cash","shortTermInvestments","minorityInterest","preferredStock"],"rows":[["2026-09-30","2026-07-01",null,1913316,-354538,-51316,null,30666667,null,14922,null,null,null],["2026-06-30","2026-04-01",null,2203834,-437531,-87252,null,30666667,null,66238,null,null,null],["2026-03-31","2026-01-01",null,-235067,-1885399,-409532,null,null,null,53490,null,null,null],["2025-12-31","2025-10-01",null,1357786,-1003227,-340662,null,null,null,183022,null,null,null],["2025-09-30","2025-07-01",null,2137767,-513304,-295138,null,30666667,null,323684,null,null,null],["2025-06-30","2025-04-01",null,2027870,-394725,-329676,null,30666667,null,618822,null,null,null],["2025-03-31","2025-01-01",null,2214005,-341380,-323430,null,null,null,948498,null,null,null]]},
+"yearly10y": {"fields":["end","revenueChangePct","operatingIncomeChangePct"],"rows":[["2025-12-31",null,null]]},
+"monthly10y": {"fields":["date","close","pe","pFcf","evEbit","evSales"],"rows":[]}
+}
