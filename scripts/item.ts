@@ -12,7 +12,7 @@ import type { DatasetInput, Row } from 'scores-core/lib/dataset';
 import type { Io } from 'scores-core/update-data';
 import { readInput } from 'scores-core/lib/inputs';
 import { monthEnds } from 'stocks/scripts/metrics/history';
-import { OWN_HISTORY_METRIC_KEYS, ownHistoryMetrics } from 'stocks/scripts/metrics/own-history';
+import { OWN_HISTORY_METRIC_KEYS, ownHistoryMetrics, ownHistorySeries } from 'stocks/scripts/metrics/own-history';
 import { COMPOUNDER_METRIC_KEYS, compounderMetrics, franchiseChecks10y, yoy, type AnnualRow } from 'stocks/scripts/metrics/compounder';
 import type { SecFundamentals } from 'stocks/scripts/sec/companyfacts';
 import { FIELD_DEFS, GAP_DEFS } from './fields';
@@ -27,7 +27,7 @@ export const QUARTER_FIELDS = ['end', 'start', 'revenue', 'netIncome', 'operatin
 
 export const VALUES_FIELDS: string[] = ['ticker', ...OWN_HISTORY_METRIC_KEYS, ...COMPOUNDER_METRIC_KEYS];
 export const YEARLY_FIELDS = ['end', 'revenueChangePct', 'operatingIncomeChangePct'];
-export const MONTHLY_FIELDS = ['date', 'close'];
+export const MONTHLY_FIELDS = ['date', 'close', 'pe', 'pFcf', 'evEbit', 'evSales'];
 
 export type Day = { date: string; close: number };
 export type Company = { ticker: string; name?: unknown; price?: unknown; asOfDate?: unknown; dataFile?: unknown; metrics?: Record<string, unknown> };
@@ -65,12 +65,16 @@ function columnRows(table: Record<string, unknown> | null, fields: readonly stri
   }));
 }
 
+const MULTIPLES = ['pe', 'pFcf', 'evEbit', 'evSales'] as const;
+const round2 = (v: number | null): number | null => (v === null ? null : Math.round(v * 100) / 100);
+const foreignLayer = (sec: Record<string, unknown> | null): boolean => sec !== null && (sec.currency !== 'USD' || sec.annualForm === '20-F' || sec.annualForm === '40-F');
+
 /** Pure: the 26 values of one company, the way the Stocks updater wires them; every one null without a Stocks file */
 export function valuesOf(company: Company, meta: unknown, days: Day[]): Row {
   const fundamentals = record(record(meta)?.fundamentals);
   const sec = record(fundamentals?.sec);
   const annual = list(fundamentals?.annual) as AnnualRow[];
-  const foreign = sec !== null && (sec.currency !== 'USD' || sec.annualForm === '20-F' || sec.annualForm === '40-F');
+  const foreign = foreignLayer(sec);
   const price = typeof company.price === 'number' && Number.isFinite(company.price) ? company.price : null;
   const out: Record<string, number | null> = {
     ...ownHistoryMetrics(days, price, foreign ? null : (sec as unknown as SecFundamentals | null)),
@@ -126,15 +130,19 @@ export function coverageOf(company: Company, meta: unknown, days: Day[]): { row:
     const n = (o: Record<string, unknown>, k: string): number | null => (typeof o[k] === 'number' && Number.isFinite(o[k]) ? o[k] as number : null);
     yearly.push([typeof now.end === 'string' ? now.end : null, yoy(n(now, 'revenue'), n(then, 'revenue')), yoy(n(now, 'operatingIncome'), n(then, 'operatingIncome'))]);
   }
+  const price = typeof company.price === 'number' && Number.isFinite(company.price) ? company.price : null;
+  const series = ownHistorySeries(days, price, foreignLayer(sec) ? null : (sec as unknown as SecFundamentals | null));
+  const multiples: Record<string, Record<(typeof MULTIPLES)[number], number | null>> = {};
+  series.forEach((m) => { multiples[m.date] = m; });
   const lastMonth = last ? last.date.slice(0, 7) : '';
   const doc: Record<string, unknown> = {
-    source: { stocksFile: STOCKS_SITE + String(company.dataFile ?? ''), currency, annualForm, taxonomy: sec ? text(sec.taxonomy) : null },
+    source: { stocksFile: STOCKS_SITE + posix.normalize(String(company.dataFile ?? '')), currency, annualForm, taxonomy: sec ? text(sec.taxonomy) : null },
     gaps,
     annual: { fields: ANNUAL_FIELDS, rows: annualRows },
     fiscalYears: { fields: FISCAL_YEAR_FIELDS, rows: sec ? columnRows(fy, FISCAL_YEAR_FIELDS) : [] },
     quarters: { fields: QUARTER_FIELDS, rows: sec ? columnRows(quarters, QUARTER_FIELDS) : [] },
     yearly10y: { fields: YEARLY_FIELDS, rows: yearly },
-    monthly10y: { fields: MONTHLY_FIELDS, rows: months.filter((m) => m.date.slice(0, 7) < lastMonth).map((m) => [m.date, m.close]) },
+    monthly10y: { fields: MONTHLY_FIELDS, rows: months.filter((m) => m.date.slice(0, 7) < lastMonth).map((m) => [m.date, m.close, ...MULTIPLES.map((k) => round2(multiples[m.date]?.[k] ?? null))]) },
   };
   return { row, values: valuesOf(company, meta, days), doc };
 }

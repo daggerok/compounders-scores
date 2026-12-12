@@ -122,6 +122,10 @@ A field has the same name here, in the column of accounts and in the screener of
 | `operatingIncomeChangePct` | tickers.yearly10y | operatingIncomeChangePct | operating income of that fiscal year against the year before, % (a year after a loss is -100) |
 | `date` | tickers.monthly10y | date | month-end date |
 | `close` | tickers.monthly10y | close | closing price of that day |
+| `pe` | tickers.monthly10y | pe | P/E of that month end on the SEC 12 months known then, 2 decimals; null where there is no series |
+| `pFcf` | tickers.monthly10y | pFcf | P/FCF of that month end on the SEC 12 months known then, 2 decimals; null where there is no series |
+| `evEbit` | tickers.monthly10y | evEbit | EV/EBIT of that month end on the SEC 12 months known then, 2 decimals; null where there is no series |
+| `evSales` | tickers.monthly10y | evSales | EV/Sales of that month end on the SEC 12 months known then, 2 decimals; null where there is no series |
 
 Data gaps (`gaps` of the coverage row and of the ticker file, in this order; also `meta.gaps` of `api/index.json`):
 

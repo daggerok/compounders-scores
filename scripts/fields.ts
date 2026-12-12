@@ -72,6 +72,10 @@ export const FIELD_DEFS: FieldDef[] = [
   column('yearly10y', 'operatingIncomeChangePct', 'operating income of that fiscal year against the year before, % (a year after a loss is -100)'),
   column('monthly10y', 'date', 'month-end date'),
   column('monthly10y', 'close', 'closing price of that day'),
+  column('monthly10y', 'pe', "P/E of that month end on the SEC 12 months known then (Stocks ownHistorySeries), 2 decimals; null where there is no series"),
+  column('monthly10y', 'pFcf', "P/FCF of that month end on the SEC 12 months known then, 2 decimals; null where there is no series"),
+  column('monthly10y', 'evEbit', "EV/EBIT of that month end on the SEC 12 months known then, 2 decimals; null where there is no series"),
+  column('monthly10y', 'evSales', "EV/Sales of that month end on the SEC 12 months known then, 2 decimals; null where there is no series"),
 ];
 
 export const GAP_DEFS: GapDef[] = [

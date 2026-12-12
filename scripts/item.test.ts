@@ -32,7 +32,7 @@ describe('item', () => {
 });
 
 describe('coverage', () => {
-  const company: Company = { ticker: 'DEMO', name: 'Demo Two', asOfDate: '2026-12-10', dataFile: 'companies/DEMO/meta.json' };
+  const company: Company = { ticker: 'DEMO', name: 'Demo Two', asOfDate: '2026-12-10', dataFile: './companies/DEMO/meta.json' };
   const days: Day[] = [{ date: '2026-10-30', close: 10 }, { date: '2026-11-28', close: 11 }, { date: '2026-12-10', close: 12 }];
 
   test('a company with a SEC layer in EUR and a 20-F', () => {
@@ -49,7 +49,7 @@ describe('coverage', () => {
     expect(rows('annual')).toEqual([['2025-12-31', 110, 60, 30, null, null, null, null, null, null, null, 5, 50, 7, 0.2]]);
     expect(rows('fiscalYears')).toEqual([['2025-12-31', 110, null, null, 10], ['2024-12-31', 100, null, null, 10]]);
     expect(rows('quarters')).toEqual([]);
-    expect(rows('monthly10y')).toEqual([['2026-10-30', 10], ['2026-11-28', 11]]);
+    expect(rows('monthly10y')).toEqual([['2026-10-30', 10, null, null, null, null], ['2026-11-28', 11, null, null, null, null]]);
   });
 
   test('a company without a Stocks file', () => {
