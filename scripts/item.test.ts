@@ -5,8 +5,8 @@
 import { describe, expect, test } from 'bun:test';
 import { mkdirSync, readFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
-import { checkRepo } from 'data-repo-core/check';
-import type { Io } from 'data-repo-core/update-data';
+import { checkRepo } from 'scores-core/check';
+import type { Io } from 'scores-core/update-data';
 import { FIELD_DEFS, GAP_DEFS } from './fields';
 import { ANNUAL_FIELDS, build, COVERAGE_FIELDS, coverageOf, FISCAL_YEAR_FIELDS, ITEM, QUARTER_FIELDS, tickersOf, type Company, type Day } from './item';
 import { PROCESSOR } from './update-data';
@@ -18,7 +18,7 @@ describe('item', () => {
     const pkg: { name?: unknown; dataDeps?: { item?: unknown }; dependencies?: Record<string, unknown> } = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
     expect(pkg.name).toBe(ITEM);
     expect(pkg.dataDeps?.item).toBe(ITEM);
-    expect(String(pkg.dependencies?.['data-repo-core'])).toMatch(/^github:daggerok\/data-repo-core#/);
+    expect(String(pkg.dependencies?.['scores-core'])).toMatch(/^github:daggerok\/scores-core#/);
     expect(PROCESSOR.dataset).toBe(ITEM);
     expect(checkRepo(ROOT, ITEM).errors).toEqual([]);
   });

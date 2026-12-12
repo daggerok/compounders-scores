@@ -8,9 +8,9 @@
  * imports the Stocks code pinned by commit in package.json
  */
 import { posix } from 'node:path';
-import type { DatasetInput, Row } from 'data-repo-core/lib/dataset';
-import type { Io } from 'data-repo-core/update-data';
-import { readInput } from 'data-repo-core/lib/inputs';
+import type { DatasetInput, Row } from 'scores-core/lib/dataset';
+import type { Io } from 'scores-core/update-data';
+import { readInput } from 'scores-core/lib/inputs';
 import { monthEnds } from 'stocks/scripts/metrics/history';
 import { FIELD_DEFS, GAP_DEFS } from './fields';
 
