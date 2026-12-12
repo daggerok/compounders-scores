@@ -132,13 +132,13 @@ row of 10 or more becomes one), so the history stays short
 ## Who reads it
 
 Nobody yet. The screener of Stocks and accounts come in the next steps; they will read it with the loader of the shared core
-(`data-repo-core/loader`), from the local clone `investments/compounders-scores` first, else from
+(`scores-core/loader`), from the local clone `investments/compounders-scores` first, else from
 https://daggerok.github.io/compounders-scores/api/index.json
 
 ## Shared code
 
 The writer, the runner, the check and the data commit are not in this repo: they are the shared core
-https://github.com/daggerok/data-repo-core pinned by commit in `package.json` (`bun run bump-core` takes the newest main).
+https://github.com/daggerok/scores-core pinned by commit in `package.json` (`bun run bump-core` takes the newest main).
 `scripts/update-data.ts`, `scripts/check.ts` and `scripts/data-commit.ts` only call it with the folder of this repo and are
 never edited here. What this repo holds is written in `scripts/item.ts` and `scripts/fields.ts` and tested in
 `scripts/item.test.ts`
