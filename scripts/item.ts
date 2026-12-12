@@ -15,6 +15,7 @@ import { monthEnds } from 'stocks/scripts/metrics/history';
 import { OWN_HISTORY_METRIC_KEYS, ownHistoryMetrics, ownHistorySeries } from 'stocks/scripts/metrics/own-history';
 import { COMPOUNDER_METRIC_KEYS, compounderMetrics, franchiseChecks10y, yoy, type AnnualRow } from 'stocks/scripts/metrics/compounder';
 import type { SecFundamentals } from 'stocks/scripts/sec/companyfacts';
+import { COMPOUNDER_DEFS, COMPOUNDER_RANGES, buyMetrics, scoreStockRow } from 'stocks/src/core/scoring/buy-criteria';
 import { FIELD_DEFS, GAP_DEFS } from './fields';
 
 export const ITEM = 'compounders-scores';
@@ -26,11 +27,12 @@ export const FISCAL_YEAR_FIELDS = ['end', 'revenue', 'netIncome', 'operatingInco
 export const QUARTER_FIELDS = ['end', 'start', 'revenue', 'netIncome', 'operatingIncome', 'cfo', 'capex', 'sharesDiluted', 'debt', 'cash', 'shortTermInvestments', 'minorityInterest', 'preferredStock'];
 
 export const VALUES_FIELDS: string[] = ['ticker', ...OWN_HISTORY_METRIC_KEYS, ...COMPOUNDER_METRIC_KEYS];
+export const LEVELS_FIELDS: string[] = ['ticker', 'cOwnHistoryPe10Y', 'cOwnHistoryPFcf10Y', 'cOwnHistory10Y', 'cCapexToCfo5Y', 'cCapexToRevenue5Y', 'cRoce', 'cRoicStable10Y', 'cRevenueResilience10Y', 'cEbitResilience10Y'];
 export const YEARLY_FIELDS = ['end', 'revenueChangePct', 'operatingIncomeChangePct'];
 export const MONTHLY_FIELDS = ['date', 'close', 'pe', 'pFcf', 'evEbit', 'evSales'];
 
 export type Day = { date: string; close: number };
-export type Company = { ticker: string; name?: unknown; price?: unknown; asOfDate?: unknown; dataFile?: unknown; metrics?: Record<string, unknown> };
+export type Company = { ticker: string; name?: unknown; sector?: unknown; industry?: unknown; price?: unknown; asOfDate?: unknown; dataFile?: unknown; metrics?: Record<string, unknown> };
 
 const STOCKS_SITE = 'https://daggerok.github.io/Stocks/api/stocks/';
 const DAY_MS = 86400000;
@@ -84,8 +86,19 @@ export function valuesOf(company: Company, meta: unknown, days: Day[]): Row {
   return [company.ticker, ...VALUES_FIELDS.slice(1).map((k) => out[k] ?? null)];
 }
 
+/** `meta.defs`: the nine criteria in the shape of `defs` of criteria.json of Stocks (icon, id, group, reads, range, name, tip, levels, substitute) */
+export const CRITERIA_DEFS = COMPOUNDER_DEFS.map((d) => ({ icon: d.icon ?? '', id: d.id, group: d.group, reads: d.reads.slice(), range: COMPOUNDER_RANGES[d.id], name: d.name, tip: d.tip, levels: d.levels ?? '', substitute: d.substitute === true }));
+
+/** Pure: the nine integer levels of one company, judged by the pinned Stocks code over the feed metrics plus the 26 values (a row of `valuesOf`); null = no data or not applicable */
+export function levelsOf(company: Company, values: Row): Row {
+  const metrics: Record<string, unknown> = { ...(company.metrics ?? {}) };
+  VALUES_FIELDS.forEach((k, i) => { if (i > 0) metrics[k] = values[i] ?? null; });
+  const got = buyMetrics(scoreStockRow(company.ticker, text(company.sector), text(company.industry), metrics));
+  return [company.ticker, ...LEVELS_FIELDS.slice(1).map((id) => (typeof got[id] === 'number' ? got[id] as number : null))];
+}
+
 /** Pure: the coverage row, the values row and the ticker document of one company from its Stocks files; `meta` null = no file */
-export function coverageOf(company: Company, meta: unknown, days: Day[]): { row: Row; values: Row; doc: Record<string, unknown> } {
+export function coverageOf(company: Company, meta: unknown, days: Day[]): { row: Row; values: Row; levels: Row; doc: Record<string, unknown> } {
   const fundamentals = record(record(meta)?.fundamentals);
   const sec = record(fundamentals?.sec);
   const annual = list(fundamentals?.annual);
@@ -136,7 +149,7 @@ export function coverageOf(company: Company, meta: unknown, days: Day[]): { row:
   series.forEach((m) => { multiples[m.date] = m; });
   const lastMonth = last ? last.date.slice(0, 7) : '';
   const doc: Record<string, unknown> = {
-    source: { stocksFile: STOCKS_SITE + posix.normalize(String(company.dataFile ?? '')), currency, annualForm, taxonomy: sec ? text(sec.taxonomy) : null },
+    source: { stocksFile: text(company.dataFile) ? STOCKS_SITE + posix.normalize(String(company.dataFile)) : null, currency, annualForm, taxonomy: sec ? text(sec.taxonomy) : null },
     gaps,
     annual: { fields: ANNUAL_FIELDS, rows: annualRows },
     fiscalYears: { fields: FISCAL_YEAR_FIELDS, rows: sec ? columnRows(fy, FISCAL_YEAR_FIELDS) : [] },
@@ -144,7 +157,8 @@ export function coverageOf(company: Company, meta: unknown, days: Day[]): { row:
     yearly10y: { fields: YEARLY_FIELDS, rows: yearly },
     monthly10y: { fields: MONTHLY_FIELDS, rows: months.filter((m) => m.date.slice(0, 7) < lastMonth).map((m) => [m.date, m.close, ...MULTIPLES.map((k) => round2(multiples[m.date]?.[k] ?? null))]) },
   };
-  return { row, values: valuesOf(company, meta, days), doc };
+  const values = valuesOf(company, meta, days);
+  return { row, values, levels: levelsOf(company, values), doc };
 }
 
 /** The daily closes of one company from the history pages its meta.json names, oldest first */
@@ -184,6 +198,7 @@ export async function build(io: Io): Promise<DatasetInput | null> {
   if (!chosen.length) return null;
   const rows: Row[] = [];
   const valueRows: Row[] = [];
+  const levelRows: Row[] = [];
   const docs: Record<string, Record<string, unknown>> = {};
   let price: string | null = null;
   for (let n = 1; n <= chosen.length; n += 1) {
@@ -191,9 +206,10 @@ export async function build(io: Io): Promise<DatasetInput | null> {
     const dataFile = text(company.dataFile);
     const meta = dataFile ? ((await readInput(io, 'Stocks', `api/stocks/${dataFile}`)) ?? null) : null;
     const days = dataFile && meta ? await daysOf(io, dataFile, meta) : [];
-    const { row, values, doc } = coverageOf(company, meta, days);
+    const { row, values, levels, doc } = coverageOf(company, meta, days);
     rows.push(row);
     valueRows.push(values);
+    levelRows.push(levels);
     docs[company.ticker] = doc;
     const asOf = text(company.asOfDate);
     if (asOf && (price === null || asOf > price)) price = asOf;
@@ -201,7 +217,7 @@ export async function build(io: Io): Promise<DatasetInput | null> {
   }
   return {
     dataset: ITEM, generatedAt: String(feed.generatedAt ?? ''), asOf: { stocks: text(feed.generatedAt), price }, key: 'ticker', maxBytes: MAX_BYTES,
-    partial: want.length > 0, parts: [{ name: 'coverage', fields: COVERAGE_FIELDS, rows }, { name: 'values', fields: VALUES_FIELDS, rows: valueRows }], details: { dir: DETAILS_DIR, docs },
-    meta: { fields: FIELD_DEFS, gaps: GAP_DEFS },
+    partial: want.length > 0, parts: [{ name: 'coverage', fields: COVERAGE_FIELDS, rows }, { name: 'values', fields: VALUES_FIELDS, rows: valueRows }, { name: 'levels', fields: LEVELS_FIELDS, rows: levelRows }], details: { dir: DETAILS_DIR, docs },
+    meta: { fields: FIELD_DEFS, gaps: GAP_DEFS, defs: CRITERIA_DEFS },
   };
 }

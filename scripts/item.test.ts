@@ -8,7 +8,8 @@ import { join } from 'node:path';
 import { checkRepo } from 'scores-core/check';
 import type { Io } from 'scores-core/update-data';
 import { FIELD_DEFS, GAP_DEFS } from './fields';
-import { ANNUAL_FIELDS, build, COVERAGE_FIELDS, coverageOf, FISCAL_YEAR_FIELDS, ITEM, MONTHLY_FIELDS, QUARTER_FIELDS, tickersOf, valuesOf, VALUES_FIELDS, YEARLY_FIELDS, type Company, type Day } from './item';
+import { ANNUAL_FIELDS, build, COVERAGE_FIELDS, coverageOf, CRITERIA_DEFS, FISCAL_YEAR_FIELDS, ITEM, LEVELS_FIELDS, levelsOf, MONTHLY_FIELDS, QUARTER_FIELDS, tickersOf, valuesOf, VALUES_FIELDS, YEARLY_FIELDS, type Company, type Day } from './item';
+import { COMPOUNDER_CRITERION_IDS } from 'stocks/src/core/scoring/buy-criteria';
 import { PROCESSOR } from './update-data';
 
 const ROOT = join(__dirname, '..');
@@ -55,6 +56,7 @@ describe('coverage', () => {
   test('a company without a Stocks file', () => {
     const { row, doc } = coverageOf(company, null, days);
     expect(row).toEqual(['DEMO', 'Demo Two', 'tickers/DEMO.json', false, null, null, 0, 0, 0, 3, null, null, '2026-12-10', ['noSecLayer', 'monthEndsBelow96']]);
+    expect((doc.source as { stocksFile: unknown }).stocksFile).toBe('https://daggerok.github.io/Stocks/api/stocks/companies/DEMO/meta.json');
     const rows = (key: string): unknown => (doc[key] as { rows: unknown }).rows;
     expect(rows('annual')).toEqual([]);
     expect(rows('fiscalYears')).toEqual([]);
@@ -99,6 +101,42 @@ describe('values', () => {
   });
 });
 
+describe('levels', () => {
+  const company: Company = { ticker: 'DEMO', price: 12, asOfDate: '2026-12-10', dataFile: 'companies/DEMO/meta.json', sector: 'Technology', industry: 'Software - Application', metrics: {} };
+  const demo = [
+    { end: '2025-12-31', revenue: 150, grossProfit: 90, operatingIncome: 45, operatingCashFlow: 50, capex: 6, assets: 300, currentLiabilities: 75, debt: 50, equity: 100, cash: 30, taxRate: 0.2 },
+    { end: '2024-12-31', revenue: 140, grossProfit: 84, operatingIncome: 40, operatingCashFlow: 45, capex: 5, debt: 50, equity: 90, cash: 20, taxRate: 0.2 },
+    { end: '2023-12-31', revenue: 120, grossProfit: 72, operatingIncome: 30, operatingCashFlow: 35, capex: 5, debt: 50, equity: 80, cash: 20, taxRate: 0.2 },
+    { end: '2022-12-31', revenue: 125, grossProfit: 75, operatingIncome: 35, operatingCashFlow: 40, capex: 4, debt: 50, equity: 70, cash: 20, taxRate: 0.2 },
+    { end: '2021-12-31', revenue: 100, grossProfit: 60, operatingIncome: 25, operatingCashFlow: 30, capex: 4, debt: 50, equity: 60, cash: 10, taxRate: 0.2 },
+    { end: '2020-12-31', revenue: 90, grossProfit: 54, operatingIncome: 18, operatingCashFlow: 20, capex: 3, debt: 50, equity: 50, cash: 10, taxRate: 0.2 },
+  ];
+
+  test('the fields are the ticker and the nine criteria, the defs carry the range and the levels text', () => {
+    expect(LEVELS_FIELDS.slice(1).slice().sort()).toEqual(COMPOUNDER_CRITERION_IDS.slice().sort());
+    expect(LEVELS_FIELDS[0]).toBe('ticker');
+    expect(CRITERIA_DEFS.map((d) => d.id).sort()).toEqual(LEVELS_FIELDS.slice(1).slice().sort());
+    CRITERIA_DEFS.forEach((d) => {
+      expect(d.range[0]).toBeLessThan(d.range[1]);
+      expect(d.name.en.length).toBeGreaterThan(0);
+    });
+  });
+
+  test('no Stocks file: the ticker and nine nulls', () => {
+    expect(levelsOf(company, valuesOf(company, null, []))).toEqual(['DEMO', ...LEVELS_FIELDS.slice(1).map(() => null)]);
+  });
+
+  test('six made-up annual rows: the integers of the criteria that read the annual rows, own-history ones null without a layer', () => {
+    const row = levelsOf(company, valuesOf(company, { fundamentals: { annual: demo } }, []));
+    expect(row.length).toBe(LEVELS_FIELDS.length);
+    expect(row[0]).toBe('DEMO');
+    expect(row.slice(1).every((v) => v === null || (typeof v === 'number' && Number.isInteger(v)))).toBe(true);
+    expect(row[LEVELS_FIELDS.indexOf('cOwnHistoryPe10Y')]).toBeNull();
+    expect(row[LEVELS_FIELDS.indexOf('cCapexToCfo5Y')]).not.toBeNull();
+    expect(row[LEVELS_FIELDS.indexOf('cRoce')]).not.toBeNull();
+  });
+});
+
 describe('fields', () => {
   test('every column has a field entry and README.md names every coverage field and gap', () => {
     const has = (id: string, where: string): boolean => FIELD_DEFS.some((f) => f.id === id && f.in === where);
@@ -111,6 +149,7 @@ describe('fields', () => {
     want(MONTHLY_FIELDS, 'tickers.monthly10y');
     want(YEARLY_FIELDS, 'tickers.yearly10y');
     want(VALUES_FIELDS, 'values');
+    want(LEVELS_FIELDS, 'levels');
     expect(missing).toEqual([]);
     const rowsOfReadme = readFileSync(join(ROOT, 'README.md'), 'utf8').split('\n').filter((l) => l.indexOf('|') === 0);
     const named = (id: string): boolean => rowsOfReadme.some((l) => l.indexOf('`' + id + '`') >= 0);

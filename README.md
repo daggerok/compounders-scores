@@ -21,6 +21,7 @@ Open in a browser:
 - https://daggerok.github.io/compounders-scores/api/index.json - the permanent address, it names every file
 - https://daggerok.github.io/compounders-scores/api/coverage.json - one row a ticker: what Stocks has for it and its data gaps
 - https://daggerok.github.io/compounders-scores/api/values.json - one row a ticker: its 26 values (own-history valuation and compounder measures), null where Stocks lacks the data
+- https://daggerok.github.io/compounders-scores/api/levels.json - one row a ticker: the nine criterion levels (whole numbers), null where the criterion has no data or does not apply
 - https://daggerok.github.io/compounders-scores/api/tickers/MA.json - the series of one ticker
 
 ## What the data is
@@ -28,12 +29,12 @@ Open in a browser:
 For each ticker of the Stocks feed: what Stocks holds to compute the compounder measures from (its SEC fiscal years and
 quarters, its annual rows, its month-end closes of the last 10 years), one row a ticker, plus a file a ticker with those
 series. The tickers are inputs: nothing here calls a ticker a compounder, no ticker has to pass anything. The measures
-themselves come in the part `values` (26 numbers a ticker, computed from the series with the pinned code of Stocks); the criteria levels come in a later step
+themselves come in the part `values` (26 numbers a ticker, computed from the series with the pinned code of Stocks); the part `levels` turns them into nine whole-number levels with the same pinned code (table "Levels: what a number means" below)
 
 ## Shape and fields
 
 `api/index.json` -> the parts `coverage` (`api/coverage.json`, one row a ticker, sorted by `ticker`, one row a line; its field
-`file` names the ticker file) and `values` (`api/values.json`, one row a ticker, the 26 values). Numbers that depend on the price live only in `values` -> `api/tickers/<T>.json`. A ticker file holds `source` (the Stocks file, its currency, annual
+`file` names the ticker file) and `values` (`api/values.json`, one row a ticker, the 26 values) and `levels` (`api/levels.json`, one row a ticker, the nine levels; `meta.defs` of the index holds the nine definitions in the shape of `defs` of `criteria.json` of Stocks: icon, id, group, reads, range, name, tip, levels text). Numbers that depend on the price live only in `values` and `levels` -> `api/tickers/<T>.json`. A ticker file holds `source` (the Stocks file, its currency, annual
 form and taxonomy), `gaps` and five tables `annual`, `fiscalYears`, `quarters`, `yearly10y`, `monthly10y`, each as `fields` and `rows`
 (newest first as in Stocks, so is `yearly10y` (up to 10 yearly changes of revenue and operating income); `monthly10y` oldest first, only closed months). It holds no run time, price or price date: a ticker
 file changes only when the filings change or a month closes. The same table is `meta.fields` of `api/index.json` and the
@@ -117,6 +118,16 @@ A field has the same name here, in the column of accounts and in the screener of
 | `roicMin10y` | values | Lowest ROIC in 10Y | minimum over the last 10 fiscal years of operating income × (1 - tax rate) / (debt + equity - cash) × 100, each by its year end |
 | `revenueGrowth10y` | values | Revenue growth 10Y | ((revenue FY0 / revenue FY-10)^(1/10) - 1) × 100 |
 | `franchiseChecks10y` | values | Franchise checks passed (10Y) | count of: roicMin10y >= 12; capexToCfo5y <= 25; grossMarginStdev10y <= 3 (without gross margin: opMarginStdev10y <= 5); sharesChange5y <= 0; no debt or netDebtToEbitda (else lease adjusted) <= 2 |
+| `ticker` | levels | Ticker | ticker as in the Stocks feed |
+| `cOwnHistoryPe10Y` | levels | P/E by own 10Y rule | integer level of the criterion from the pinned Stocks code, null = no data or not applicable; +2 not above 25; +1 above 25 but falling while EPS grows; 0 always this expensive; -1 expensive, unclear; -3 well above its own 10 years |
+| `cOwnHistoryPFcf10Y` | levels | P/FCF by own 10Y rule | integer level of the criterion from the pinned Stocks code, null = no data or not applicable; +2 not above 25; +1 above 25 but falling while FCF per share grows; 0 always this expensive; -1 expensive, unclear; -3 well above its own 10 years |
+| `cOwnHistory10Y` | levels | Own 10Y history rule | integer level of the criterion from the pinned Stocks code, null = no data or not applicable; The worse of the P/E and P/FCF verdicts against the own 10 years. 0 or more = allowed by the rule |
+| `cRoicStable10Y` | levels | Lowest ROIC of 10Y | integer level of the criterion from the pinned Stocks code, null = no data or not applicable; high: 12, 9, 6, 0 (+2..-1), else -2 |
+| `cRoce` | levels | ROCE | integer level of the criterion from the pinned Stocks code, null = no data or not applicable; high: 25, 18, 12, 8, 4, 0 (+3..-2), else -3 |
+| `cCapexToCfo5Y` | levels | Capex share of cash flow 5Y | integer level of the criterion from the pinned Stocks code, null = no data or not applicable; low: 10, 20, 35, 50 (+2..-1), else -2 |
+| `cCapexToRevenue5Y` | levels | Capex share of revenue 5Y | integer level of the criterion from the pinned Stocks code, null = no data or not applicable; low: 3, 6, 10, 15 (+2..-1), else -2 |
+| `cRevenueResilience10Y` | levels | Worst revenue year of 10Y | integer level of the criterion from the pinned Stocks code, null = no data or not applicable; high: 0, -5, -10, -20 (+2..-1), else -2 |
+| `cEbitResilience10Y` | levels | Worst operating income year of 10Y | integer level of the criterion from the pinned Stocks code, null = no data or not applicable; high: 0, -10, -20, -35 (+2..-1), else -2 |
 | `end` | tickers.yearly10y | end | end of the fiscal year the change is for |
 | `revenueChangePct` | tickers.yearly10y | revenueChangePct | revenue of that fiscal year against the year before, % (a year after a zero or negative revenue is -100) |
 | `operatingIncomeChangePct` | tickers.yearly10y | operatingIncomeChangePct | operating income of that fiscal year against the year before, % (a year after a loss is -100) |
@@ -138,6 +149,36 @@ Data gaps (`gaps` of the coverage row and of the ticker file, in this order; als
 | `fiscalYearsBelow10` | Fewer than 10 fiscal years |
 | `quartersBelow40` | Fewer than 40 quarters |
 | `monthEndsBelow96` | Fewer than 96 month ends in 10 years |
+
+## Levels: what a number means
+
+The part `levels` holds nine criteria a ticker, each one whole number from the pinned code of Stocks (`COMPOUNDER_DEFS`),
+judged over the feed metrics of the ticker and its 26 `values`. `null` = no data, or the criterion does not apply to this
+business type. The ticker is an input, the level says nothing about it being a compounder. Group sums and rank are not here
+
+| Level | Word | What it means |
+|---|---|---|
+| +3 | great | best step of a criterion that has one (ROCE 25 or more) |
+| +2 | great | best step of the other criteria: inside the best limit, or for an own-history criterion not above 25 |
+| +1 | good | second step; for an own-history criterion above 25 but falling while the business grows |
+| 0 | so-so | middle step; for an own-history criterion always this expensive, still allowed by the rule |
+| -1 | weak | below the middle; for an own-history criterion expensive and unclear |
+| -2 | bad | past the last limit of a criterion with five steps or fewer |
+| -3 | bad | past the last limit of ROCE; for an own-history criterion well above its own 10 years |
+
+The limits of each criterion (`levels` of `meta.defs`, the fields table above):
+
+| Criterion | Group | Range | Limits |
+|---|---|---|---|
+| `cOwnHistoryPe10Y` | valuation | -3..3 | +2 not above 25; +1 above 25 but falling while EPS grows; 0 always this expensive; -1 expensive, unclear; -3 well above its own 10 years |
+| `cOwnHistoryPFcf10Y` | valuation | -3..3 | +2 not above 25; +1 above 25 but falling while FCF per share grows; 0 always this expensive; -1 expensive, unclear; -3 well above its own 10 years |
+| `cOwnHistory10Y` | valuation | -3..3 | The worse of the P/E and P/FCF verdicts against the own 10 years. 0 or more = allowed by the rule |
+| `cRoicStable10Y` | quality | -2..2 | high: 12, 9, 6, 0 (+2..-1), else -2 |
+| `cRoce` | quality | -3..3 | high: 25, 18, 12, 8, 4, 0 (+3..-2), else -3 |
+| `cCapexToCfo5Y` | quality | -2..2 | low: 10, 20, 35, 50 (+2..-1), else -2 |
+| `cCapexToRevenue5Y` | quality | -2..2 | low: 3, 6, 10, 15 (+2..-1), else -2 |
+| `cRevenueResilience10Y` | moat | -2..2 | high: 0, -5, -10, -20 (+2..-1), else -2 |
+| `cEbitResilience10Y` | moat | -2..2 | high: 0, -10, -20, -35 (+2..-1), else -2 |
 
 ## Sources
 
