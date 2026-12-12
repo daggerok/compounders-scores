@@ -7,6 +7,8 @@
  * same name here, in the column of accounts and in the screener of Stocks
  */
 
+import { COMPOUNDER_DEFS } from 'stocks/src/core/scoring/buy-criteria';
+
 export type FieldDef = { id: string; in: string; name: { en: string; ru: string }; formula: string };
 export type GapDef = { id: string; name: { en: string; ru: string } };
 
@@ -14,6 +16,9 @@ const coverage = (id: string, en: string, ru: string, formula: string): FieldDef
 
 /** A field of the part `values`: name and formula as in the metric registry of Stocks */
 const value = (id: string, en: string, ru: string, formula: string): FieldDef => ({ id, in: 'values', name: { en, ru }, formula });
+
+/** A field of the part `levels`: name and level text come from the pinned criteria of Stocks (COMPOUNDER_DEFS) */
+const level = (id: string, en: string, ru: string, formula: string): FieldDef => ({ id, in: 'levels', name: { en, ru }, formula });
 
 /** A column of a table of the ticker file: its name is its id */
 const column = (where: string, id: string, formula: string): FieldDef => ({ id, in: `tickers.${where}`, name: { en: id, ru: id }, formula });
@@ -67,6 +72,8 @@ export const FIELD_DEFS: FieldDef[] = [
   value("roicMin10y", "Lowest ROIC in 10Y", "Худший ROIC за 10 лет", "minimum over the last 10 fiscal years of operating income × (1 - tax rate) / (debt + equity - cash) × 100, each by its year end"),
   value("revenueGrowth10y", "Revenue growth 10Y", "Рост выручки за 10 лет", "((revenue FY0 / revenue FY-10)^(1/10) - 1) × 100"),
   value("franchiseChecks10y", "Franchise checks passed (10Y)", "Пройдено проверок франшизы (10 лет)", "count of: roicMin10y >= 12; capexToCfo5y <= 25; grossMarginStdev10y <= 3 (without gross margin: opMarginStdev10y <= 5); sharesChange5y <= 0; no debt or netDebtToEbitda (else lease adjusted) <= 2"),
+  level('ticker', 'Ticker', 'Тикер', 'ticker as in the Stocks feed'),
+  ...COMPOUNDER_DEFS.map((d) => level(d.id, d.name.en, d.name.ru, `integer level of the criterion from the pinned Stocks code, null = no data or not applicable; ${d.levels ? d.levels : d.tip.en}`)),
   column('yearly10y', 'end', 'end of the fiscal year the change is for'),
   column('yearly10y', 'revenueChangePct', 'revenue of that fiscal year against the year before, % (a year after a zero or negative revenue is -100)'),
   column('yearly10y', 'operatingIncomeChangePct', 'operating income of that fiscal year against the year before, % (a year after a loss is -100)'),
