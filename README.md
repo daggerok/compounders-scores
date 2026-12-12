@@ -38,7 +38,7 @@ themselves come in the part `values` (26 numbers a ticker, computed from the ser
 form and taxonomy), `gaps` and five tables `annual`, `fiscalYears`, `quarters`, `yearly10y`, `monthly10y`, each as `fields` and `rows`
 (newest first as in Stocks, so is `yearly10y` (up to 10 yearly changes of revenue and operating income); `monthly10y` oldest first, only closed months). It holds no run time, price or price date: a ticker
 file changes only when the filings change or a month closes. The same table is `meta.fields` of `api/index.json` and the
-source of the hints of the apps
+source of the hints of the apps. In `meta.fields` the `name` and the `formula` of a field are `{ en, ru }` texts
 
 A field has the same name here, in the column of accounts and in the screener of Stocks
 

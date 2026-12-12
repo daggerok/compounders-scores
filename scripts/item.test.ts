@@ -158,6 +158,20 @@ describe('fields', () => {
   });
 });
 
+describe('fields: both languages', () => {
+  test('every formula is an { en, ru } text with both languages filled, Russian differs from English where the text has words', () => {
+    const bad = FIELD_DEFS.filter((f) => !f.formula || !f.formula.en || !f.formula.ru).map((f) => `${f.in}.${f.id}`);
+    expect(bad).toEqual([]);
+    const noRussian = FIELD_DEFS.filter((f) => /[a-z]{4} [a-z]{3}/.test(f.formula.en) && !/[а-я]/i.test(f.formula.ru)).map((f) => `${f.in}.${f.id}`);
+    expect(noRussian).toEqual([]);
+  });
+
+  test('meta.fields of the dataset carries the formula as { en, ru }', () => {
+    const f = FIELD_DEFS.find((x) => x.in === 'values' && x.id === 'roce');
+    expect(JSON.parse(JSON.stringify(f)).formula).toEqual({ en: expect.any(String), ru: expect.any(String) });
+  });
+});
+
 describe('build', () => {
   test('no Stocks feed next to the repo: nothing to build', async () => {
     const siblings = join(ROOT, `.tmp-test-${process.pid}-build`);
