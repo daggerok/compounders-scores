@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import { checkRepo } from 'scores-core/check';
 import type { Io } from 'scores-core/update-data';
 import { FIELD_DEFS, GAP_DEFS } from './fields';
-import { ANNUAL_FIELDS, build, COVERAGE_FIELDS, coverageOf, FISCAL_YEAR_FIELDS, ITEM, QUARTER_FIELDS, tickersOf, type Company, type Day } from './item';
+import { ANNUAL_FIELDS, build, COVERAGE_FIELDS, coverageOf, FISCAL_YEAR_FIELDS, ITEM, MONTHLY_FIELDS, QUARTER_FIELDS, tickersOf, valuesOf, VALUES_FIELDS, YEARLY_FIELDS, type Company, type Day } from './item';
 import { PROCESSOR } from './update-data';
 
 const ROOT = join(__dirname, '..');
@@ -62,6 +62,43 @@ describe('coverage', () => {
   });
 });
 
+describe('values', () => {
+  const company: Company = { ticker: 'DEMO', name: 'Demo Two', price: 12, asOfDate: '2026-12-10', dataFile: 'companies/DEMO/meta.json' };
+  const demo = [
+    { end: '2025-12-31', revenue: 150, grossProfit: 90, operatingIncome: 45, operatingCashFlow: 50, capex: 6, assets: 300, currentLiabilities: 75, debt: 50, equity: 100, cash: 30, taxRate: 0.2 },
+    { end: '2024-12-31', revenue: 140, grossProfit: 84, operatingIncome: 40, operatingCashFlow: 45, capex: 5, debt: 50, equity: 90, cash: 20, taxRate: 0.2 },
+    { end: '2023-12-31', revenue: 120, grossProfit: 72, operatingIncome: 30, operatingCashFlow: 35, capex: 5, debt: 50, equity: 80, cash: 20, taxRate: 0.2 },
+    { end: '2022-12-31', revenue: 125, grossProfit: 75, operatingIncome: 35, operatingCashFlow: 40, capex: 4, debt: 50, equity: 70, cash: 20, taxRate: 0.2 },
+    { end: '2021-12-31', revenue: 100, grossProfit: 60, operatingIncome: 25, operatingCashFlow: 30, capex: 4, debt: 50, equity: 60, cash: 10, taxRate: 0.2 },
+    { end: '2020-12-31', revenue: 90, grossProfit: 54, operatingIncome: 18, operatingCashFlow: 20, capex: 3, debt: 50, equity: 50, cash: 10, taxRate: 0.2 },
+  ];
+
+  test('a company without a Stocks file: the ticker and 26 nulls', () => {
+    const row = valuesOf(company, null, []);
+    expect(VALUES_FIELDS.length).toBe(27);
+    expect(row.length).toBe(27);
+    expect(row[0]).toBe('DEMO');
+    expect(row.slice(1).every((v) => v === null)).toBe(true);
+    expect(coverageOf(company, null, []).values).toEqual(row);
+  });
+
+  test('six made-up annual rows: the 14 compounder values, no layer so no own-history value', () => {
+    const row = valuesOf(company, { fundamentals: { annual: demo } }, []);
+    const by: Record<string, unknown> = {};
+    VALUES_FIELDS.forEach((f, i) => { by[f] = row[i]; });
+    expect(by).toMatchObject({ ticker: 'DEMO', capexToCfo5y: 12, capexToRevenue5y: 3.78, opMarginDelta5y: 10, incrementalEbitMargin5y: 45, roce: 20, peOwn: null, pePct10y: null, revenueWorstYear10y: null, franchiseChecks10y: null });
+  });
+
+  test('yearly10y of the six rows: five changes, newest first', () => {
+    const { doc } = coverageOf(company, { fundamentals: { annual: demo } }, []);
+    expect(doc.yearly10y).toEqual({
+      fields: YEARLY_FIELDS,
+      rows: [['2025-12-31', 7.14, 12.5], ['2024-12-31', 16.67, 33.33], ['2023-12-31', -4, -14.29], ['2022-12-31', 25, 40], ['2021-12-31', 11.11, 38.89]],
+    });
+    expect((coverageOf(company, null, []).doc.yearly10y as { rows: unknown }).rows).toEqual([]);
+  });
+});
+
 describe('fields', () => {
   test('every column has a field entry and README.md names every coverage field and gap', () => {
     const has = (id: string, where: string): boolean => FIELD_DEFS.some((f) => f.id === id && f.in === where);
@@ -71,11 +108,13 @@ describe('fields', () => {
     want(ANNUAL_FIELDS, 'tickers.annual');
     want(FISCAL_YEAR_FIELDS, 'tickers.fiscalYears');
     want(QUARTER_FIELDS, 'tickers.quarters');
-    want(['date', 'close'], 'tickers.monthly10y');
+    want(MONTHLY_FIELDS, 'tickers.monthly10y');
+    want(YEARLY_FIELDS, 'tickers.yearly10y');
+    want(VALUES_FIELDS, 'values');
     expect(missing).toEqual([]);
     const rowsOfReadme = readFileSync(join(ROOT, 'README.md'), 'utf8').split('\n').filter((l) => l.indexOf('|') === 0);
     const named = (id: string): boolean => rowsOfReadme.some((l) => l.indexOf('`' + id + '`') >= 0);
-    const unnamed = FIELD_DEFS.filter((f) => f.in === 'coverage').map((f) => f.id).concat(GAP_DEFS.map((g) => g.id)).filter((id) => !named(id));
+    const unnamed = FIELD_DEFS.filter((f) => f.in === 'coverage' || f.in === 'values').map((f) => f.id).concat(GAP_DEFS.map((g) => g.id)).filter((id) => !named(id));
     expect(unnamed).toEqual([]);
   });
 });
