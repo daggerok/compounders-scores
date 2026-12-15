@@ -1,4 +1,4 @@
-{"schemaVersion": 1, "dataset": "compounders-scores", "part": "values", "shard": 0, "of": 1, "generatedAt": "2026-12-15T06:09:11Z",
+{"schemaVersion": 1, "dataset": "compounders-scores", "part": "values", "shard": 0, "of": 1, "generatedAt": "2026-12-15T06:46:25Z",
 "fields": ["ticker","peOwn","pFcfOwn","evEbit","evSales","pePct10y","peVsMedian10y","peExpensiveShare10y","peTrend10y","pFcfPct10y","pFcfVsMedian10y","pFcfExpensiveShare10y","pFcfTrend10y","capexToCfo5y","capexToRevenue5y","revenueWorstYear10y","revenueDownYears10y","ebitWorstYear10y","opMarginDelta5y","opMarginDelta10y","incrementalEbitMargin5y","grossMarginStdev10y","opMarginStdev10y","roce","roicMin10y","revenueGrowth10y","franchiseChecks10y"],
 "rows": [
 ["A",34.33,39.02,31.5,7,58.93,1.04,89.29,-6.01,77.68,1.24,90.18,0.42,19.82,4.67,-4.73,2,-16.56,5.44,8.36,39.34,1.24,2.92,14.25,12.47,5.58,5],
@@ -1974,7 +1974,7 @@
 ["FDVS",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,-19.42,null,null,null],
 ["FDX",15.86,13.74,14.36,0.83,50,1,19.44,-7.13,null,null,null,null,60.48,5.72,-3.59,3,-45.88,-1.21,-0.34,-3.66,null,1.1,6.83,5.26,6.52,3],
 ["FDXF",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,9.17,null,null,null],
-["FE",24.15,null,24.2,3.55,null,null,null,null,null,null,null,null,129.35,26.8,-28.79,3,-20.17,-5.42,-0.63,1.02,null,3.05,4.36,3.67,0.04,1],
+["FE",21.42,null,23.7,3.53,null,null,null,null,null,null,null,null,129.35,26.8,-28.79,3,-20.17,-5.42,-0.63,1.02,null,3.05,4.36,3.67,0.04,1],
 ["FEAM",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,-66.48,null,null,null],
 ["FEBO",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,-25.45,null,null,null],
 ["FEDU",null,null,null,null,null,null,null,null,null,null,null,null,null,15.15,null,null,null,15.66,null,null,13.54,37.26,1.12,null,null,null],
