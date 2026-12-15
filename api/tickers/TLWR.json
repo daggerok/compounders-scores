@@ -1,9 +1,9 @@
 {"schemaVersion": 1, "dataset": "compounders-scores", "detail": "tickers", "key": "TLWR",
-"source": {"stocksFile":"https://daggerok.github.io/Stocks/api/stocks/companies/TLWR/meta.json","currency":null,"annualForm":null,"taxonomy":null},
-"gaps": ["noSecLayer","monthEndsBelow96"],
+"source": {"stocksFile":"https://daggerok.github.io/Stocks/api/stocks/companies/TLWR/meta.json","currency":"USD","annualForm":null,"taxonomy":"us-gaap"},
+"gaps": ["fiscalYearsBelow10","quartersBelow40","monthEndsBelow96"],
 "annual": {"fields":["end","revenue","grossProfit","operatingIncome","netIncome","eps","operatingCashFlow","capex","fcf","assets","currentLiabilities","debt","equity","cash","taxRate"],"rows":[]},
 "fiscalYears": {"fields":["end","revenue","netIncome","operatingIncome","sharesDiluted"],"rows":[]},
-"quarters": {"fields":["end","start","revenue","netIncome","operatingIncome","cfo","capex","sharesDiluted","debt","cash","shortTermInvestments","minorityInterest","preferredStock"],"rows":[]},
+"quarters": {"fields":["end","start","revenue","netIncome","operatingIncome","cfo","capex","sharesDiluted","debt","cash","shortTermInvestments","minorityInterest","preferredStock"],"rows":[["2026-09-30","2026-07-01",null,-9275000,-7407000,null,null,534278,null,11109000,null,null,9540000],["2026-06-30","2026-04-01",null,-23669000,-16732000,null,null,null,null,null,null,null,null]]},
 "yearly10y": {"fields":["end","revenueChangePct","operatingIncomeChangePct"],"rows":[]},
 "monthly10y": {"fields":["date","close","pe","pFcf","evEbit","evSales"],"rows":[["2026-04-30",10.5,null,null,null,null],["2026-05-29",10.51,null,null,null,null],["2026-06-30",11.36,null,null,null,null],["2026-07-31",12.06,null,null,null,null],["2026-08-31",12.13,null,null,null,null],["2026-09-30",11.25,null,null,null,null],["2026-10-30",10.25,null,null,null,null],["2026-11-30",10.25,null,null,null,null]]}
 }
