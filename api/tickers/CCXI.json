@@ -1,7 +1,7 @@
 {"schemaVersion": 1, "dataset": "compounders-scores", "detail": "tickers", "key": "CCXI",
 "source": {"stocksFile":"https://daggerok.github.io/Stocks/api/stocks/companies/CCXI/meta.json","currency":null,"annualForm":null,"taxonomy":null},
 "gaps": ["noSecLayer","monthEndsBelow96"],
-"annual": {"fields":["end","revenue","grossProfit","operatingIncome","netIncome","eps","operatingCashFlow","capex","fcf","assets","currentLiabilities","debt","equity","cash","taxRate"],"rows":[["2025-12-31",null,null,null,null,null,null,null,null,415909532,130667,null,399788865,736204,null]]},
+"annual": {"fields":["end","revenue","grossProfit","operatingIncome","netIncome","eps","operatingCashFlow","capex","fcf","assets","currentLiabilities","debt","equity","cash","taxRate"],"rows":[]},
 "fiscalYears": {"fields":["end","revenue","netIncome","operatingIncome","sharesDiluted"],"rows":[]},
 "quarters": {"fields":["end","start","revenue","netIncome","operatingIncome","cfo","capex","sharesDiluted","debt","cash","shortTermInvestments","minorityInterest","preferredStock"],"rows":[]},
 "yearly10y": {"fields":["end","revenueChangePct","operatingIncomeChangePct"],"rows":[]},
