@@ -8,9 +8,10 @@ import { join } from 'node:path';
 import { checkRepo } from 'scores-core/check';
 import type { Io } from 'scores-core/update-data';
 import { FIELD_DEFS, GAP_DEFS } from './fields';
-import { ANNUAL_FIELDS, build, COVERAGE_FIELDS, coverageOf, CRITERIA_DEFS, FISCAL_YEAR_FIELDS, ITEM, LEVELS_FIELDS, levelsOf, MONTHLY_FIELDS, QUARTER_FIELDS, tickersOf, valuesOf, VALUES_FIELDS, YEARLY_FIELDS, type Company, type Day } from './item';
+import { ANNUAL_FIELDS, build, COVERAGE_FIELDS, coverageOf, CRITERIA_DEFS, FISCAL_YEAR_FIELDS, ITEM, LEVELS_FIELDS, levelsOf, RATING_FIELDS, MONTHLY_FIELDS, QUARTER_FIELDS, tickersOf, valuesOf, VALUES_FIELDS, YEARLY_FIELDS, type Company, type Day } from './item';
 import { COMPOUNDER_CRITERION_IDS } from 'stocks/src/core/scoring/buy-criteria';
 import { PROCESSOR } from './update-data';
+import { ratingOf } from './rating';
 
 const ROOT = join(__dirname, '..');
 
@@ -150,10 +151,11 @@ describe('fields', () => {
     want(YEARLY_FIELDS, 'tickers.yearly10y');
     want(VALUES_FIELDS, 'values');
     want(LEVELS_FIELDS, 'levels');
+    want(RATING_FIELDS, 'rating');
     expect(missing).toEqual([]);
     const rowsOfReadme = readFileSync(join(ROOT, 'README.md'), 'utf8').split('\n').filter((l) => l.indexOf('|') === 0);
     const named = (id: string): boolean => rowsOfReadme.some((l) => l.indexOf('`' + id + '`') >= 0);
-    const unnamed = FIELD_DEFS.filter((f) => f.in === 'coverage' || f.in === 'values').map((f) => f.id).concat(GAP_DEFS.map((g) => g.id)).filter((id) => !named(id));
+    const unnamed = FIELD_DEFS.filter((f) => f.in === 'coverage' || f.in === 'values' || f.in === 'rating').map((f) => f.id).concat(GAP_DEFS.map((g) => g.id)).filter((id) => !named(id));
     expect(unnamed).toEqual([]);
   });
 });
@@ -180,5 +182,59 @@ describe('build', () => {
       const io: Io = { siblings, inputs: 'local', fetch: async () => new Response('', { status: 404 }), log: () => undefined, argv: [], env: {} };
       expect(await build(io)).toBeNull();
     } finally { rmSync(siblings, { recursive: true, force: true }); }
+  });
+});
+
+describe('rating', () => {
+  const years = (n: number) => Array.from({ length: n }, (_, i) => ({ end: `${2025 - i}-12-31`, revenue: 1000, grossProfit: 500, netIncome: 100, eps: i === 0 ? 1.1 : 1, fcf: 150, assets: 2000, currentLiabilities: 1000, debt: 400, equity: 500, cash: 100, taxRate: 0.2, operatingIncome: 200 }));
+  const quarter = (end: string, income: number) => ({ end, revenue: 250, netIncome: income, capex: 10, sharesDiluted: 100 });
+  // eight made-up quarters, newest first: four at 30 and four at 25 a quarter
+  const ends = ['2026-09-30', '2026-06-30', '2026-03-31', '2025-12-31', '2025-09-30', '2025-06-30', '2025-03-31', '2024-12-31'];
+  const docOf = (quarters: ReturnType<typeof quarter>[], annual = years(6)): Record<string, unknown> => ({
+    annual: { fields: ANNUAL_FIELDS, rows: annual.map((a) => ANNUAL_FIELDS.map((f) => (a as Record<string, unknown>)[f] ?? null)) },
+    quarters: { fields: QUARTER_FIELDS, rows: quarters.map((q) => QUARTER_FIELDS.map((f) => (q as Record<string, unknown>)[f] ?? null)) },
+  });
+  const by = (row: unknown[]): Record<string, unknown> => { const o: Record<string, unknown> = {}; RATING_FIELDS.forEach((f, i) => { o[f] = row[i]; }); return o; };
+
+  test('the fields are the ticker and ten numbers', () => {
+    expect(RATING_FIELDS.length).toBe(11);
+    expect(RATING_FIELDS[0]).toBe('ticker');
+  });
+
+  test('made-up Demo company: every number by hand', () => {
+    const q = ends.map((e, i) => quarter(e, i < 4 ? 30 : 25));
+    expect(by(ratingOf('DEMO', docOf(q)))).toEqual({
+      ticker: 'DEMO',
+      epsGrowthTtm: 20, // (4 x 0.30) / (4 x 0.25) - 1
+      epsGrowthLy: 10, // 1.1 / 1
+      netMarginTtm: 12, // 120 / 1000
+      netMargin5y: 10,
+      grossMargin5y: 50,
+      fcfMargin5y: 15,
+      capexToRevenueTtm: 4, // 40 / 1000
+      roce5y: 16, // 200 x 0.8 / 1000
+      roe5y: 20, // 100 / 500
+      roic5y: 20, // 160 / (400 + 500 - 100)
+    });
+  });
+
+  test('gaps are null: no quarters in a row, four quarters only, fewer than five years, a loss a year ago, no tax rate', () => {
+    const four = ends.slice(0, 4).map((e) => quarter(e, 30));
+    expect(by(ratingOf('DEMO', docOf(four)))).toMatchObject({ epsGrowthTtm: null, netMarginTtm: 12, capexToRevenueTtm: 4 });
+    const hole = [ends[0]!, ends[1]!, ends[3]!, ends[4]!].map((e) => quarter(e, 30));
+    expect(by(ratingOf('DEMO', docOf(hole)))).toMatchObject({ netMarginTtm: null, capexToRevenueTtm: null });
+    expect(by(ratingOf('DEMO', docOf([], years(4))))).toMatchObject({ netMargin5y: null, roce5y: null, roe5y: null, roic5y: null, epsGrowthLy: 10 });
+    const loss = years(6); loss[1]!.eps = -1;
+    expect(by(ratingOf('DEMO', docOf([], loss))).epsGrowthLy).toBeNull();
+    const noTax = years(6).map((a) => ({ ...a, taxRate: null as unknown as number }));
+    expect(by(ratingOf('DEMO', docOf([], noTax)))).toMatchObject({ roce5y: null, roic5y: null, roe5y: 20, netMargin5y: 10 });
+  });
+
+  test('no tables at all: ten nulls, and coverageOf gives the same row as the ticker document', () => {
+    expect(ratingOf('DEMO', {})).toEqual(['DEMO', ...RATING_FIELDS.slice(1).map(() => null)]);
+    const company: Company = { ticker: 'DEMO', name: 'Demo Two', asOfDate: '2026-12-10', dataFile: 'companies/DEMO/meta.json' };
+    const got = coverageOf(company, { fundamentals: { annual: years(6) } }, []);
+    expect(got.rating).toEqual(ratingOf('DEMO', got.doc));
+    expect(by(got.rating)).toMatchObject({ netMargin5y: 10, roe5y: 20 });
   });
 });

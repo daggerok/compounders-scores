@@ -21,6 +21,7 @@ Open in a browser:
 - https://daggerok.github.io/compounders-scores/api/index.json - the permanent address, it names every file
 - https://daggerok.github.io/compounders-scores/api/coverage.json - one row a ticker: what Stocks has for it and its data gaps
 - https://daggerok.github.io/compounders-scores/api/values.json - one row a ticker: its 26 values (own-history valuation and compounder measures), null where Stocks lacks the data
+- https://daggerok.github.io/compounders-scores/api/rating.json - one row a ticker: the ten numbers of the accounts rating "Top dividend stocks" (growth, margins, returns on capital), computed from the ticker files, null where the data is missing
 - https://daggerok.github.io/compounders-scores/api/levels.json - one row a ticker: the nine criterion levels (whole numbers), null where the criterion has no data or does not apply
 - https://daggerok.github.io/compounders-scores/api/tickers/MA.json - the series of one ticker
 
@@ -58,6 +59,17 @@ A field has the same name here, in the column of accounts and in the screener of
 | `lastQuarterEnd` | coverage | Last quarter end | end of the newest quarter in the SEC data |
 | `priceAsOf` | coverage | Price date | asOfDate of the company in the Stocks feed |
 | `gaps` | coverage | Data gaps | ids of GAP_DEFS that hold for the ticker |
+| `ticker` | rating | Ticker | ticker as in the Stocks feed |
+| `epsGrowthTtm` | rating | EPS growth TTM | (EPS of the last 4 quarters / EPS of the 4 quarters a year before - 1) × 100, quarter EPS = net income / diluted weighted shares; null without 8 quarters in a row or when the earlier EPS is not above 0 |
+| `epsGrowthLy` | rating | EPS growth last year | (annual EPS of the latest fiscal year / annual EPS of the year before - 1) × 100; null when the earlier EPS is not above 0 |
+| `netMarginTtm` | rating | Net profit margin TTM | net income / revenue × 100 over the last 4 quarters in a row |
+| `netMargin5y` | rating | Net profit margin 5Y | sum of net income of the last 5 fiscal years / sum of their revenue × 100 |
+| `grossMargin5y` | rating | Gross margin 5Y | sum of gross profit of the last 5 fiscal years / sum of their revenue × 100 |
+| `fcfMargin5y` | rating | Free cash flow margin 5Y | sum of free cash flow of the last 5 fiscal years / sum of their revenue × 100 |
+| `capexToRevenueTtm` | rating | CapEx intensity TTM | capital expenditures / revenue × 100 over the last 4 quarters in a row |
+| `roce5y` | rating | ROCE 5Y average | mean over the last 5 fiscal years of operating income × (1 - tax rate) / (total assets - current liabilities) × 100 |
+| `roe5y` | rating | ROE 5Y average | mean over the last 5 fiscal years of net income / equity × 100 (equity above 0) |
+| `roic5y` | rating | ROIC 5Y average | mean over the last 5 fiscal years of operating income × (1 - tax rate) / (debt + equity - cash) × 100, each by its year end |
 | `end` | tickers.annual | end | column end of fundamentals.annual of the Stocks file |
 | `revenue` | tickers.annual | revenue | column revenue of fundamentals.annual of the Stocks file |
 | `grossProfit` | tickers.annual | grossProfit | column grossProfit of fundamentals.annual of the Stocks file |
@@ -182,6 +194,15 @@ The limits of each criterion (`levels` of `meta.defs`, the fields table above):
 | `cCapexToRevenue5Y` | quality | -2..2 | low: 3, 6, 10, 15 (+2..-1), else -2 |
 | `cRevenueResilience10Y` | moat | -2..2 | high: 0, -5, -10, -20 (+2..-1), else -2 |
 | `cEbitResilience10Y` | moat | -2..2 | high: 0, -10, -20, -35 (+2..-1), else -2 |
+
+## Rating: one file for the accounts rating
+
+The part `rating` (`api/rating.json`, one row a ticker, about 0.5 MB) holds the ten numbers the accounts page "Top dividend stocks"
+needs and no other part has: they come from the series of the ticker files, so reading them one by one would be 5996 requests.
+Every number is computed in the same run from the tables `annual` and `quarters` of the ticker document (code `scripts/rating.ts`),
+so a run for some tickers refreshes their rows like every other part, and a row that cannot be computed is `null` (no data).
+Quarter numbers need four quarters in a row (eight for the growth); a five-year number needs five fiscal years. The formulas are in
+the fields table above (`in` = rating)
 
 ## Sources
 

@@ -17,6 +17,7 @@ import { COMPOUNDER_METRIC_KEYS, compounderMetrics, franchiseChecks10y, yoy, typ
 import type { SecFundamentals } from 'stocks/scripts/sec/companyfacts';
 import { COMPOUNDER_DEFS, COMPOUNDER_RANGES, buyMetrics, scoreStockRow } from 'stocks/src/core/scoring/buy-criteria';
 import { FIELD_DEFS, GAP_DEFS } from './fields';
+import { RATING_FIELDS, ratingOf } from './rating';
 
 export const ITEM = 'compounders-scores';
 export const DETAILS_DIR = 'tickers';
@@ -28,6 +29,7 @@ export const QUARTER_FIELDS = ['end', 'start', 'revenue', 'netIncome', 'operatin
 
 export const VALUES_FIELDS: string[] = ['ticker', ...OWN_HISTORY_METRIC_KEYS, ...COMPOUNDER_METRIC_KEYS];
 export const LEVELS_FIELDS: string[] = ['ticker', 'cOwnHistoryPe10Y', 'cOwnHistoryPFcf10Y', 'cOwnHistory10Y', 'cCapexToCfo5Y', 'cCapexToRevenue5Y', 'cRoce', 'cRoicStable10Y', 'cRevenueResilience10Y', 'cEbitResilience10Y'];
+export { RATING_FIELDS };
 export const YEARLY_FIELDS = ['end', 'revenueChangePct', 'operatingIncomeChangePct'];
 export const MONTHLY_FIELDS = ['date', 'close', 'pe', 'pFcf', 'evEbit', 'evSales'];
 
@@ -98,7 +100,7 @@ export function levelsOf(company: Company, values: Row): Row {
 }
 
 /** Pure: the coverage row, the values row and the ticker document of one company from its Stocks files; `meta` null = no file */
-export function coverageOf(company: Company, meta: unknown, days: Day[]): { row: Row; values: Row; levels: Row; doc: Record<string, unknown> } {
+export function coverageOf(company: Company, meta: unknown, days: Day[]): { row: Row; values: Row; levels: Row; rating: Row; doc: Record<string, unknown> } {
   const fundamentals = record(record(meta)?.fundamentals);
   const sec = record(fundamentals?.sec);
   const annual = list(fundamentals?.annual);
@@ -158,7 +160,7 @@ export function coverageOf(company: Company, meta: unknown, days: Day[]): { row:
     monthly10y: { fields: MONTHLY_FIELDS, rows: months.filter((m) => m.date.slice(0, 7) < lastMonth).map((m) => [m.date, m.close, ...MULTIPLES.map((k) => round2(multiples[m.date]?.[k] ?? null))]) },
   };
   const values = valuesOf(company, meta, days);
-  return { row, values, levels: levelsOf(company, values), doc };
+  return { row, values, levels: levelsOf(company, values), rating: ratingOf(company.ticker, doc), doc };
 }
 
 /** The daily closes of one company from the history pages its meta.json names, oldest first */
@@ -199,6 +201,7 @@ export async function build(io: Io): Promise<DatasetInput | null> {
   const rows: Row[] = [];
   const valueRows: Row[] = [];
   const levelRows: Row[] = [];
+  const ratingRows: Row[] = [];
   const docs: Record<string, Record<string, unknown>> = {};
   let price: string | null = null;
   for (let n = 1; n <= chosen.length; n += 1) {
@@ -206,10 +209,11 @@ export async function build(io: Io): Promise<DatasetInput | null> {
     const dataFile = text(company.dataFile);
     const meta = dataFile ? ((await readInput(io, 'Stocks', `api/stocks/${dataFile}`)) ?? null) : null;
     const days = dataFile && meta ? await daysOf(io, dataFile, meta) : [];
-    const { row, values, levels, doc } = coverageOf(company, meta, days);
+    const { row, values, levels, rating, doc } = coverageOf(company, meta, days);
     rows.push(row);
     valueRows.push(values);
     levelRows.push(levels);
+    ratingRows.push(rating);
     docs[company.ticker] = doc;
     const asOf = text(company.asOfDate);
     if (asOf && (price === null || asOf > price)) price = asOf;
@@ -217,7 +221,7 @@ export async function build(io: Io): Promise<DatasetInput | null> {
   }
   return {
     dataset: ITEM, generatedAt: String(feed.generatedAt ?? ''), asOf: { stocks: text(feed.generatedAt), price }, key: 'ticker', maxBytes: MAX_BYTES,
-    partial: want.length > 0, parts: [{ name: 'coverage', fields: COVERAGE_FIELDS, rows }, { name: 'values', fields: VALUES_FIELDS, rows: valueRows }, { name: 'levels', fields: LEVELS_FIELDS, rows: levelRows }], details: { dir: DETAILS_DIR, docs },
+    partial: want.length > 0, parts: [{ name: 'coverage', fields: COVERAGE_FIELDS, rows }, { name: 'values', fields: VALUES_FIELDS, rows: valueRows }, { name: 'levels', fields: LEVELS_FIELDS, rows: levelRows }, { name: 'rating', fields: RATING_FIELDS, rows: ratingRows }], details: { dir: DETAILS_DIR, docs },
     meta: { fields: FIELD_DEFS, gaps: GAP_DEFS, defs: CRITERIA_DEFS },
   };
 }
