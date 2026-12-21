@@ -78,6 +78,9 @@ A field has the same name here, in the column of accounts and in the screener of
 | `netIncome` | tickers.fiscalYears | netIncome | column netIncome of fundamentals.sec.fy of the Stocks file |
 | `operatingIncome` | tickers.fiscalYears | operatingIncome | column operatingIncome of fundamentals.sec.fy of the Stocks file |
 | `sharesDiluted` | tickers.fiscalYears | sharesDiluted | column sharesDiluted of fundamentals.sec.fy of the Stocks file |
+| `buybacks` | tickers.fiscalYears | buybacks | column buybacks of fundamentals.sec.fy of the Stocks file |
+| `dividendsPaid` | tickers.fiscalYears | dividendsPaid | column dividendsPaid of fundamentals.sec.fy of the Stocks file |
+| `interestExpense` | tickers.fiscalYears | interestExpense | column interestExpense of fundamentals.sec.fy of the Stocks file |
 | `end` | tickers.quarters | end | column end of fundamentals.sec.quarters of the Stocks file |
 | `start` | tickers.quarters | start | column start of fundamentals.sec.quarters of the Stocks file |
 | `revenue` | tickers.quarters | revenue | column revenue of fundamentals.sec.quarters of the Stocks file |

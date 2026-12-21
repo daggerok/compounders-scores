@@ -29,7 +29,7 @@ const column = (where: string, id: string, formula: Text): FieldDef => ({ id, in
 const t = (en: string, ru: string): Text => ({ en, ru });
 
 const ANNUAL = ['end', 'revenue', 'grossProfit', 'operatingIncome', 'netIncome', 'eps', 'operatingCashFlow', 'capex', 'fcf', 'assets', 'currentLiabilities', 'debt', 'equity', 'cash', 'taxRate'];
-const FISCAL_YEARS = ['end', 'revenue', 'netIncome', 'operatingIncome', 'sharesDiluted'];
+const FISCAL_YEARS = ['end', 'revenue', 'netIncome', 'operatingIncome', 'sharesDiluted', 'buybacks', 'dividendsPaid', 'interestExpense'];
 const QUARTERS = ['end', 'start', 'revenue', 'netIncome', 'operatingIncome', 'cfo', 'capex', 'sharesDiluted', 'debt', 'cash', 'shortTermInvestments', 'minorityInterest', 'preferredStock'];
 
 export const FIELD_DEFS: FieldDef[] = [
