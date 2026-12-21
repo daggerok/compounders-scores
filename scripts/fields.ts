@@ -22,6 +22,9 @@ const value = (id: string, en: string, ru: string, formula: Text): FieldDef => (
 /** A field of the part `levels`: name and level text come from the pinned criteria of Stocks (COMPOUNDER_DEFS) */
 const level = (id: string, en: string, ru: string, formula: Text): FieldDef => ({ id, in: 'levels', name: { en, ru }, formula });
 
+/** A field of the part `rating`: the numbers the accounts rating reads, computed from the tables of the ticker file */
+const rated = (id: string, en: string, ru: string, formula: Text): FieldDef => ({ id, in: 'rating', name: { en, ru }, formula });
+
 /** A column of a table of the ticker file: its name is its id */
 const column = (where: string, id: string, formula: Text): FieldDef => ({ id, in: `tickers.${where}`, name: { en: id, ru: id }, formula });
 
@@ -79,6 +82,17 @@ export const FIELD_DEFS: FieldDef[] = [
   value("franchiseChecks10y", "Franchise checks passed (10Y)", "Пройдено проверок франшизы (10 лет)", t('count of: roicMin10y >= 12; capexToCfo5y <= 25; grossMarginStdev10y <= 3 (without gross margin: opMarginStdev10y <= 5); sharesChange5y <= 0; no debt or netDebtToEbitda (else lease adjusted) <= 2', 'число выполненных условий: roicMin10y >= 12; capexToCfo5y <= 25; grossMarginStdev10y <= 3 (без валовой маржи: opMarginStdev10y <= 5); sharesChange5y <= 0; нет долга или netDebtToEbitda (иначе с поправкой на аренду) <= 2')),
   level('ticker', 'Ticker', 'Тикер', t('ticker as in the Stocks feed', 'тикер как в ленте Stocks')),
   ...COMPOUNDER_DEFS.map((d) => level(d.id, d.name.en, d.name.ru, t(`integer level of the criterion from the pinned Stocks code, null = no data or not applicable; ${d.levels ? d.levels : d.tip.en}`, `целый уровень критерия из закреплённого кода Stocks, null = нет данных или не применимо; ${d.levels ? d.levels : d.tip.ru}`))),
+  rated('ticker', 'Ticker', 'Тикер', t('ticker as in the Stocks feed', 'тикер как в ленте Stocks')),
+  rated('epsGrowthTtm', 'EPS growth TTM', 'Рост EPS TTM', t('(EPS of the last 4 quarters / EPS of the 4 quarters a year before - 1) × 100, quarter EPS = net income / diluted weighted shares; null without 8 quarters in a row or when the earlier EPS is not above 0', '(EPS последних 4 кварталов / EPS 4 кварталов годом ранее - 1) × 100, EPS квартала = чистая прибыль / разводнённые средневзвешенные акции; null без 8 кварталов подряд или когда прежний EPS не больше 0')),
+  rated('epsGrowthLy', 'EPS growth last year', 'Рост EPS за последний год', t('(annual EPS of the latest fiscal year / annual EPS of the year before - 1) × 100; null when the earlier EPS is not above 0', '(годовой EPS последнего финансового года / годовой EPS предыдущего - 1) × 100; null, когда прежний EPS не больше 0')),
+  rated('netMarginTtm', 'Net profit margin TTM', 'Чистая маржа TTM', t('net income / revenue × 100 over the last 4 quarters in a row', 'чистая прибыль / выручка × 100 за последние 4 квартала подряд')),
+  rated('netMargin5y', 'Net profit margin 5Y', 'Чистая маржа за 5 лет', t('sum of net income of the last 5 fiscal years / sum of their revenue × 100', 'сумма чистой прибыли за последние 5 финансовых лет / сумма их выручки × 100')),
+  rated('grossMargin5y', 'Gross margin 5Y', 'Валовая маржа за 5 лет', t('sum of gross profit of the last 5 fiscal years / sum of their revenue × 100', 'сумма валовой прибыли за последние 5 финансовых лет / сумма их выручки × 100')),
+  rated('fcfMargin5y', 'Free cash flow margin 5Y', 'Маржа свободного потока за 5 лет', t('sum of free cash flow of the last 5 fiscal years / sum of their revenue × 100', 'сумма свободного денежного потока за последние 5 финансовых лет / сумма их выручки × 100')),
+  rated('capexToRevenueTtm', 'CapEx intensity TTM', 'Капиталоёмкость TTM', t('capital expenditures / revenue × 100 over the last 4 quarters in a row', 'капитальные затраты / выручка × 100 за последние 4 квартала подряд')),
+  rated('roce5y', 'ROCE 5Y average', 'Средний ROCE за 5 лет', t('mean over the last 5 fiscal years of operating income × (1 - tax rate) / (total assets - current liabilities) × 100', 'среднее за последние 5 финансовых лет от операционной прибыли × (1 - налоговая ставка) / (активы - краткосрочные обязательства) × 100')),
+  rated('roe5y', 'ROE 5Y average', 'Средний ROE за 5 лет', t('mean over the last 5 fiscal years of net income / equity × 100 (equity above 0)', 'среднее за последние 5 финансовых лет от чистой прибыли / капитала × 100 (капитал больше 0)')),
+  rated('roic5y', 'ROIC 5Y average', 'Средний ROIC за 5 лет', t('mean over the last 5 fiscal years of operating income × (1 - tax rate) / (debt + equity - cash) × 100, each by its year end', 'среднее за последние 5 финансовых лет от операционной прибыли × (1 - налоговая ставка) / (долг + капитал - деньги) × 100, каждый по концу своего года')),
   column('yearly10y', 'end', t('end of the fiscal year the change is for', 'конец финансового года, для которого изменение')),
   column('yearly10y', 'revenueChangePct', t('revenue of that fiscal year against the year before, % (a year after a zero or negative revenue is -100)', 'выручка этого финансового года к предыдущему, % (год после нулевой или отрицательной выручки равен -100)')),
   column('yearly10y', 'operatingIncomeChangePct', t('operating income of that fiscal year against the year before, % (a year after a loss is -100)', 'операционная прибыль этого финансового года к предыдущему, % (год после убытка равен -100)')),
