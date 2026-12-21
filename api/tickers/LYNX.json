@@ -2,7 +2,7 @@
 "source": {"stocksFile":"https://daggerok.github.io/Stocks/api/stocks/companies/LYNX/meta.json","currency":"USD","annualForm":null,"taxonomy":"us-gaap"},
 "gaps": ["fiscalYearsBelow10","quartersBelow40","monthEndsBelow96"],
 "annual": {"fields":["end","revenue","grossProfit","operatingIncome","netIncome","eps","operatingCashFlow","capex","fcf","assets","currentLiabilities","debt","equity","cash","taxRate"],"rows":[["2025-12-31",null,115114000,24832000,-8458000,null,-20911000,6750000,-27661000,476511000,100483000,326790000,54852000,19148000,0.05],["2024-12-31",null,100353000,4921000,-31017000,null,-9916000,8451000,-18367000,413097000,92022000,293616000,34011000,9863000,0.21]]},
-"fiscalYears": {"fields":["end","revenue","netIncome","operatingIncome","sharesDiluted"],"rows":[]},
+"fiscalYears": {"fields":["end","revenue","netIncome","operatingIncome","sharesDiluted","buybacks","dividendsPaid","interestExpense"],"rows":[]},
 "quarters": {"fields":["end","start","revenue","netIncome","operatingIncome","cfo","capex","sharesDiluted","debt","cash","shortTermInvestments","minorityInterest","preferredStock"],"rows":[["2026-09-30","2026-07-01",194429000,-3025000,11090000,null,null,112844000,197900000,88367000,null,null,null],["2025-09-30","2025-07-01",102092000,-3470000,5667000,null,null,100376000,null,13268000,null,null,null]]},
 "yearly10y": {"fields":["end","revenueChangePct","operatingIncomeChangePct"],"rows":[["2025-12-31",null,404.61]]},
 "monthly10y": {"fields":["date","close","pe","pFcf","evEbit","evSales"],"rows":[["2026-08-31",13.58,null,null,null,null],["2026-09-30",12.34,null,null,null,null],["2026-10-30",11.47,null,null,null,null],["2026-11-30",13.41,null,null,null,null]]}

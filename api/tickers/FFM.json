@@ -1,0 +1,9 @@
+{"schemaVersion": 1, "dataset": "compounders-scores", "detail": "tickers", "key": "FFM",
+"source": {"stocksFile":"https://daggerok.github.io/Stocks/api/stocks/companies/FFM/meta.json","currency":null,"annualForm":null,"taxonomy":null},
+"gaps": ["noSecLayer","monthEndsBelow96"],
+"annual": {"fields":["end","revenue","grossProfit","operatingIncome","netIncome","eps","operatingCashFlow","capex","fcf","assets","currentLiabilities","debt","equity","cash","taxRate"],"rows":[]},
+"fiscalYears": {"fields":["end","revenue","netIncome","operatingIncome","sharesDiluted","buybacks","dividendsPaid","interestExpense"],"rows":[]},
+"quarters": {"fields":["end","start","revenue","netIncome","operatingIncome","cfo","capex","sharesDiluted","debt","cash","shortTermInvestments","minorityInterest","preferredStock"],"rows":[]},
+"yearly10y": {"fields":["end","revenueChangePct","operatingIncomeChangePct"],"rows":[]},
+"monthly10y": {"fields":["date","close","pe","pFcf","evEbit","evSales"],"rows":[]}
+}

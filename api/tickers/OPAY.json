@@ -2,7 +2,7 @@
 "source": {"stocksFile":"https://daggerok.github.io/Stocks/api/stocks/companies/OPAY/meta.json","currency":null,"annualForm":null,"taxonomy":null},
 "gaps": ["noSecLayer","monthEndsBelow96"],
 "annual": {"fields":["end","revenue","grossProfit","operatingIncome","netIncome","eps","operatingCashFlow","capex","fcf","assets","currentLiabilities","debt","equity","cash","taxRate"],"rows":[["2025-12-31",536251000,null,142925000,72470000,0.04,152183000,3048000,149135000,1487098000,1145694000,1623000,-733525000,684763000,0.345897],["2024-12-31",205731000,null,-10921000,-50977000,-0.061704,51991000,4378000,47613000,841542000,659184000,7024000,-707216000,236144000,0.3]]},
-"fiscalYears": {"fields":["end","revenue","netIncome","operatingIncome","sharesDiluted"],"rows":[]},
+"fiscalYears": {"fields":["end","revenue","netIncome","operatingIncome","sharesDiluted","buybacks","dividendsPaid","interestExpense"],"rows":[]},
 "quarters": {"fields":["end","start","revenue","netIncome","operatingIncome","cfo","capex","sharesDiluted","debt","cash","shortTermInvestments","minorityInterest","preferredStock"],"rows":[]},
 "yearly10y": {"fields":["end","revenueChangePct","operatingIncomeChangePct"],"rows":[["2025-12-31",160.66,-100]]},
 "monthly10y": {"fields":["date","close","pe","pFcf","evEbit","evSales"],"rows":[]}

@@ -2,7 +2,7 @@
 "source": {"stocksFile":"https://daggerok.github.io/Stocks/api/stocks/companies/GCDT/meta.json","currency":null,"annualForm":null,"taxonomy":null},
 "gaps": ["noSecLayer","monthEndsBelow96"],
 "annual": {"fields":["end","revenue","grossProfit","operatingIncome","netIncome","eps","operatingCashFlow","capex","fcf","assets","currentLiabilities","debt","equity","cash","taxRate"],"rows":[["2026-03-31",25051359,4345233,-6833682,-13113273,null,-15523724,8579907,-24103631,65075200,10162665,7542017,54543914,36308320,0],["2025-03-31",16574921,3751406,-3916721,-5982220,-0.6,5045485,1272100,3773385,24482902,45486787,29393236,-21003885,1384211,0],["2024-03-31",5236436,1445134,-5657084,-7921940,-0.792194,1359309,null,1359309,23950230,40002313,30172535,-16221665,258304,0]]},
-"fiscalYears": {"fields":["end","revenue","netIncome","operatingIncome","sharesDiluted"],"rows":[]},
+"fiscalYears": {"fields":["end","revenue","netIncome","operatingIncome","sharesDiluted","buybacks","dividendsPaid","interestExpense"],"rows":[]},
 "quarters": {"fields":["end","start","revenue","netIncome","operatingIncome","cfo","capex","sharesDiluted","debt","cash","shortTermInvestments","minorityInterest","preferredStock"],"rows":[]},
 "yearly10y": {"fields":["end","revenueChangePct","operatingIncomeChangePct"],"rows":[["2026-03-31",51.14,-100],["2025-03-31",216.53,-100]]},
 "monthly10y": {"fields":["date","close","pe","pFcf","evEbit","evSales"],"rows":[["2026-07-31",2.3784,null,null,null,null],["2026-08-31",2.46,null,null,null,null],["2026-09-30",3.102,null,null,null,null],["2026-10-06",1.41,null,null,null,null]]}

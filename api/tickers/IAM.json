@@ -2,7 +2,7 @@
 "source": {"stocksFile":"https://daggerok.github.io/Stocks/api/stocks/companies/IAM/meta.json","currency":"USD","annualForm":null,"taxonomy":"us-gaap"},
 "gaps": ["fiscalYearsBelow10","quartersBelow40","monthEndsBelow96"],
 "annual": {"fields":["end","revenue","grossProfit","operatingIncome","netIncome","eps","operatingCashFlow","capex","fcf","assets","currentLiabilities","debt","equity","cash","taxRate"],"rows":[["2025-12-31",null,null,-82350000,-77295000,null,-58823000,1280000,-60103000,195018000,26289000,5653000,-186563000,180539000,0.2557],["2024-12-31",null,null,-53877000,-47877000,null,-33560000,707000,-34267000,155749000,16888000,6497000,-112247000,141579000,0.2563]]},
-"fiscalYears": {"fields":["end","revenue","netIncome","operatingIncome","sharesDiluted"],"rows":[]},
+"fiscalYears": {"fields":["end","revenue","netIncome","operatingIncome","sharesDiluted","buybacks","dividendsPaid","interestExpense"],"rows":[]},
 "quarters": {"fields":["end","start","revenue","netIncome","operatingIncome","cfo","capex","sharesDiluted","debt","cash","shortTermInvestments","minorityInterest","preferredStock"],"rows":[["2026-09-30","2026-07-01",11351000,-38510000,-30115000,null,null,4521229,null,252034000,null,null,null],["2025-09-30","2025-07-01",4692000,-21459000,-22620000,null,null,4098903,null,null,null,null,null]]},
 "yearly10y": {"fields":["end","revenueChangePct","operatingIncomeChangePct"],"rows":[["2025-12-31",null,-100]]},
 "monthly10y": {"fields":["date","close","pe","pFcf","evEbit","evSales"],"rows":[["2026-10-30",13.43,null,null,null,null],["2026-11-30",17.39,null,null,null,null]]}

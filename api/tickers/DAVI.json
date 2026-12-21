@@ -2,7 +2,7 @@
 "source": {"stocksFile":"https://daggerok.github.io/Stocks/api/stocks/companies/DAVI/meta.json","currency":null,"annualForm":null,"taxonomy":null},
 "gaps": ["noSecLayer","monthEndsBelow96"],
 "annual": {"fields":["end","revenue","grossProfit","operatingIncome","netIncome","eps","operatingCashFlow","capex","fcf","assets","currentLiabilities","debt","equity","cash","taxRate"],"rows":[["2025-12-31",null,null,-1128807,-1128807,null,-323,null,-323,2325216,88511,907671,1329034,1058,0],["2024-12-31",null,null,-1625183,-1625183,null,-668,null,-668,2497597,39756,null,2457841,11,0],["2023-12-31",null,null,-5307686,-5308332,null,679,null,679,65001010,600257,4631670,59769083,679,0]]},
-"fiscalYears": {"fields":["end","revenue","netIncome","operatingIncome","sharesDiluted"],"rows":[]},
+"fiscalYears": {"fields":["end","revenue","netIncome","operatingIncome","sharesDiluted","buybacks","dividendsPaid","interestExpense"],"rows":[]},
 "quarters": {"fields":["end","start","revenue","netIncome","operatingIncome","cfo","capex","sharesDiluted","debt","cash","shortTermInvestments","minorityInterest","preferredStock"],"rows":[]},
 "yearly10y": {"fields":["end","revenueChangePct","operatingIncomeChangePct"],"rows":[["2025-12-31",null,-100],["2024-12-31",null,-100]]},
 "monthly10y": {"fields":["date","close","pe","pFcf","evEbit","evSales"],"rows":[["2026-10-30",1.68,null,null,null,null],["2026-11-30",0.57,null,null,null,null]]}
