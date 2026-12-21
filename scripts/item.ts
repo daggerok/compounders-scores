@@ -23,7 +23,7 @@ export const DETAILS_DIR = 'tickers';
 export const MAX_BYTES = 201326592;
 export const COVERAGE_FIELDS = ['ticker', 'name', 'file', 'secLayer', 'currency', 'annualForm', 'fiscalYears', 'quarters', 'annualRows', 'monthEnds10y', 'lastFiscalYearEnd', 'lastQuarterEnd', 'priceAsOf', 'gaps'];
 export const ANNUAL_FIELDS = ['end', 'revenue', 'grossProfit', 'operatingIncome', 'netIncome', 'eps', 'operatingCashFlow', 'capex', 'fcf', 'assets', 'currentLiabilities', 'debt', 'equity', 'cash', 'taxRate'];
-export const FISCAL_YEAR_FIELDS = ['end', 'revenue', 'netIncome', 'operatingIncome', 'sharesDiluted'];
+export const FISCAL_YEAR_FIELDS = ['end', 'revenue', 'netIncome', 'operatingIncome', 'sharesDiluted', 'buybacks', 'dividendsPaid', 'interestExpense'];
 export const QUARTER_FIELDS = ['end', 'start', 'revenue', 'netIncome', 'operatingIncome', 'cfo', 'capex', 'sharesDiluted', 'debt', 'cash', 'shortTermInvestments', 'minorityInterest', 'preferredStock'];
 
 export const VALUES_FIELDS: string[] = ['ticker', ...OWN_HISTORY_METRIC_KEYS, ...COMPOUNDER_METRIC_KEYS];

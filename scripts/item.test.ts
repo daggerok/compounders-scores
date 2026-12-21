@@ -39,7 +39,7 @@ describe('coverage', () => {
   test('a company with a SEC layer in EUR and a 20-F', () => {
     const meta = {
       fundamentals: {
-        sec: { currency: 'EUR', annualForm: '20-F', taxonomy: 'us-gaap', fy: { end: ['2025-12-31', '2024-12-31'], revenue: [110, 100], sharesDiluted: [10, 10] }, quarters: { end: [] } },
+        sec: { currency: 'EUR', annualForm: '20-F', taxonomy: 'us-gaap', fy: { end: ['2025-12-31', '2024-12-31'], revenue: [110, 100], sharesDiluted: [10, 10], buybacks: [4, 3], dividendsPaid: [2] }, quarters: { end: [] } },
         annual: [{ end: '2025-12-31', revenue: 110, grossProfit: 60, operatingIncome: 30, debt: 5, equity: 50, cash: 7, taxRate: 0.2 }],
       },
     };
@@ -48,7 +48,7 @@ describe('coverage', () => {
     expect(doc.source).toEqual({ stocksFile: 'https://daggerok.github.io/Stocks/api/stocks/companies/DEMO/meta.json', currency: 'EUR', annualForm: '20-F', taxonomy: 'us-gaap' });
     const rows = (key: string): unknown => (doc[key] as { rows: unknown }).rows;
     expect(rows('annual')).toEqual([['2025-12-31', 110, 60, 30, null, null, null, null, null, null, null, 5, 50, 7, 0.2]]);
-    expect(rows('fiscalYears')).toEqual([['2025-12-31', 110, null, null, 10], ['2024-12-31', 100, null, null, 10]]);
+    expect(rows('fiscalYears')).toEqual([['2025-12-31', 110, null, null, 10, 4, 2, null], ['2024-12-31', 100, null, null, 10, 3, null, null]]);
     expect(rows('quarters')).toEqual([]);
     expect(rows('monthly10y')).toEqual([['2026-10-30', 10, null, null, null, null], ['2026-11-28', 11, null, null, null, null]]);
   });
