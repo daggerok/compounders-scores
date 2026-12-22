@@ -60,7 +60,7 @@ A field has the same name here, in the column of accounts and in the screener of
 | `priceAsOf` | coverage | Price date | asOfDate of the company in the Stocks feed |
 | `gaps` | coverage | Data gaps | ids of GAP_DEFS that hold for the ticker |
 | `ticker` | rating | Ticker | ticker as in the Stocks feed |
-| `epsGrowthTtm` | rating | EPS growth TTM | (EPS of the last 4 quarters / EPS of the 4 quarters a year before - 1) × 100, quarter EPS = net income / diluted weighted shares; null without 8 quarters in a row or when the earlier EPS is not above 0 |
+| `epsGrowthTtm` | rating | EPS growth TTM | (diluted EPS of the last 4 quarters / diluted EPS of the 4 quarters a year before - 1) × 100, as TradingView does; quarter EPS = epsDiluted of the quarter, a fourth quarter without its own value = epsDiluted of the fiscal year - the first three quarters of that year; null without 8 quarters in a row with EPS or when the earlier EPS is not above 0 |
 | `epsGrowthLy` | rating | EPS growth last year | (annual EPS of the latest fiscal year / annual EPS of the year before - 1) × 100; null when the earlier EPS is not above 0 |
 | `netMarginTtm` | rating | Net profit margin TTM | net income / revenue × 100 over the last 4 quarters in a row |
 | `netMargin5y` | rating | Net profit margin 5Y | sum of net income of the last 5 fiscal years / sum of their revenue × 100 |
@@ -89,6 +89,7 @@ A field has the same name here, in the column of accounts and in the screener of
 | `revenue` | tickers.fiscalYears | revenue | column revenue of fundamentals.sec.fy of the Stocks file |
 | `netIncome` | tickers.fiscalYears | netIncome | column netIncome of fundamentals.sec.fy of the Stocks file |
 | `operatingIncome` | tickers.fiscalYears | operatingIncome | column operatingIncome of fundamentals.sec.fy of the Stocks file |
+| `epsDiluted` | tickers.fiscalYears | epsDiluted | column epsDiluted of fundamentals.sec.fy of the Stocks file |
 | `sharesDiluted` | tickers.fiscalYears | sharesDiluted | column sharesDiluted of fundamentals.sec.fy of the Stocks file |
 | `buybacks` | tickers.fiscalYears | buybacks | column buybacks of fundamentals.sec.fy of the Stocks file |
 | `dividendsPaid` | tickers.fiscalYears | dividendsPaid | column dividendsPaid of fundamentals.sec.fy of the Stocks file |
@@ -100,6 +101,7 @@ A field has the same name here, in the column of accounts and in the screener of
 | `operatingIncome` | tickers.quarters | operatingIncome | column operatingIncome of fundamentals.sec.quarters of the Stocks file |
 | `cfo` | tickers.quarters | cfo | column cfo of fundamentals.sec.quarters of the Stocks file |
 | `capex` | tickers.quarters | capex | column capex of fundamentals.sec.quarters of the Stocks file |
+| `epsDiluted` | tickers.quarters | epsDiluted | column epsDiluted of fundamentals.sec.quarters of the Stocks file |
 | `sharesDiluted` | tickers.quarters | sharesDiluted | column sharesDiluted of fundamentals.sec.quarters of the Stocks file |
 | `debt` | tickers.quarters | debt | column debt of fundamentals.sec.quarters of the Stocks file |
 | `cash` | tickers.quarters | cash | column cash of fundamentals.sec.quarters of the Stocks file |

@@ -32,8 +32,8 @@ const column = (where: string, id: string, formula: Text): FieldDef => ({ id, in
 const t = (en: string, ru: string): Text => ({ en, ru });
 
 const ANNUAL = ['end', 'revenue', 'grossProfit', 'operatingIncome', 'netIncome', 'eps', 'operatingCashFlow', 'capex', 'fcf', 'assets', 'currentLiabilities', 'debt', 'equity', 'cash', 'taxRate'];
-const FISCAL_YEARS = ['end', 'revenue', 'netIncome', 'operatingIncome', 'sharesDiluted', 'buybacks', 'dividendsPaid', 'interestExpense'];
-const QUARTERS = ['end', 'start', 'revenue', 'netIncome', 'operatingIncome', 'cfo', 'capex', 'sharesDiluted', 'debt', 'cash', 'shortTermInvestments', 'minorityInterest', 'preferredStock'];
+const FISCAL_YEARS = ['end', 'revenue', 'netIncome', 'operatingIncome', 'epsDiluted', 'sharesDiluted', 'buybacks', 'dividendsPaid', 'interestExpense'];
+const QUARTERS = ['end', 'start', 'revenue', 'netIncome', 'operatingIncome', 'cfo', 'capex', 'epsDiluted', 'sharesDiluted', 'debt', 'cash', 'shortTermInvestments', 'minorityInterest', 'preferredStock'];
 
 export const FIELD_DEFS: FieldDef[] = [
   coverage('ticker', 'Ticker', 'Тикер', t('ticker as in the Stocks feed', 'тикер как в ленте Stocks')),
@@ -83,7 +83,7 @@ export const FIELD_DEFS: FieldDef[] = [
   level('ticker', 'Ticker', 'Тикер', t('ticker as in the Stocks feed', 'тикер как в ленте Stocks')),
   ...COMPOUNDER_DEFS.map((d) => level(d.id, d.name.en, d.name.ru, t(`integer level of the criterion from the pinned Stocks code, null = no data or not applicable; ${d.levels ? d.levels : d.tip.en}`, `целый уровень критерия из закреплённого кода Stocks, null = нет данных или не применимо; ${d.levels ? d.levels : d.tip.ru}`))),
   rated('ticker', 'Ticker', 'Тикер', t('ticker as in the Stocks feed', 'тикер как в ленте Stocks')),
-  rated('epsGrowthTtm', 'EPS growth TTM', 'Рост EPS TTM', t('(EPS of the last 4 quarters / EPS of the 4 quarters a year before - 1) × 100, quarter EPS = net income / diluted weighted shares; null without 8 quarters in a row or when the earlier EPS is not above 0', '(EPS последних 4 кварталов / EPS 4 кварталов годом ранее - 1) × 100, EPS квартала = чистая прибыль / разводнённые средневзвешенные акции; null без 8 кварталов подряд или когда прежний EPS не больше 0')),
+  rated('epsGrowthTtm', 'EPS growth TTM', 'Рост EPS TTM', t('(diluted EPS of the last 4 quarters / diluted EPS of the 4 quarters a year before - 1) × 100, as TradingView does; quarter EPS = epsDiluted of the quarter, a fourth quarter without its own value = epsDiluted of the fiscal year - the first three quarters of that year; null without 8 quarters in a row with EPS or when the earlier EPS is not above 0', '(разводнённый EPS последних 4 кварталов / разводнённый EPS 4 кварталов годом ранее - 1) × 100, как у TradingView; EPS квартала = epsDiluted квартала, у четвёртого квартала без своего значения = epsDiluted финансового года - первые три квартала этого года; null без 8 кварталов подряд с EPS или когда прежний EPS не больше 0')),
   rated('epsGrowthLy', 'EPS growth last year', 'Рост EPS за последний год', t('(annual EPS of the latest fiscal year / annual EPS of the year before - 1) × 100; null when the earlier EPS is not above 0', '(годовой EPS последнего финансового года / годовой EPS предыдущего - 1) × 100; null, когда прежний EPS не больше 0')),
   rated('netMarginTtm', 'Net profit margin TTM', 'Чистая маржа TTM', t('net income / revenue × 100 over the last 4 quarters in a row', 'чистая прибыль / выручка × 100 за последние 4 квартала подряд')),
   rated('netMargin5y', 'Net profit margin 5Y', 'Чистая маржа за 5 лет', t('sum of net income of the last 5 fiscal years / sum of their revenue × 100', 'сумма чистой прибыли за последние 5 финансовых лет / сумма их выручки × 100')),
