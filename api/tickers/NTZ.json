@@ -1,0 +1,9 @@
+{"schemaVersion": 1, "dataset": "compounders-scores", "detail": "tickers", "key": "NTZ",
+"source": {"stocksFile":"https://daggerok.github.io/Stocks/api/stocks/companies/NTZ/meta.json","currency":null,"annualForm":null,"taxonomy":null},
+"gaps": ["noSecLayer","monthEndsBelow96"],
+"annual": {"fields":["end","revenue","grossProfit","operatingIncome","netIncome","eps","operatingCashFlow","capex","fcf","assets","currentLiabilities","debt","equity","cash","taxRate"],"rows":[["2025-12-31",null,103410000,-19724000,-29933000,-2.7,-4475000,7663000,-12138000,268863000,144250000,101986000,22980000,20320000,0.2557],["2024-12-31",null,115702000,-5542000,-15150000,-1.379985,1722000,7136000,-5414000,319024000,158346000,99797000,54006000,20322000,0.2563],["2023-12-31",null,112855000,-9467000,-16069000,-1.461695,3210000,11818000,-8608000,338347000,154663000,102514000,68945000,33610000,0.2577],["2022-12-31",null,164333000,8879000,-540000,-0.045394,18707000,9606000,9101000,368607000,180784000,98392000,87858000,54475000,0.2581]]},
+"fiscalYears": {"fields":["end","revenue","netIncome","operatingIncome","epsDiluted","sharesDiluted","buybacks","dividendsPaid","interestExpense"],"rows":[]},
+"quarters": {"fields":["end","start","revenue","netIncome","operatingIncome","cfo","capex","epsDiluted","sharesDiluted","debt","cash","shortTermInvestments","minorityInterest","preferredStock"],"rows":[]},
+"yearly10y": {"fields":["end","revenueChangePct","operatingIncomeChangePct"],"rows":[["2025-12-31",null,-100],["2024-12-31",null,-100],["2023-12-31",null,-206.62]]},
+"monthly10y": {"fields":["date","close","pe","pFcf","evEbit","evSales"],"rows":[]}
+}
