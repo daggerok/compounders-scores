@@ -2,8 +2,8 @@
 "source": {"stocksFile":"https://daggerok.github.io/Stocks/api/stocks/companies/NUR/meta.json","currency":null,"annualForm":null,"taxonomy":null},
 "gaps": ["noSecLayer","monthEndsBelow96"],
 "annual": {"fields":["end","revenue","grossProfit","operatingIncome","netIncome","eps","operatingCashFlow","capex","fcf","assets","currentLiabilities","debt","equity","cash","taxRate"],"rows":[["2025-12-31",null,1312875,-4921690,-21436048,null,-2958887,3269823,-6228710,29998169,24078577,12791025,5596386,4665392,0.2598],["2024-12-31",null,2331614,-4268033,-8755860,null,-6221099,393206,-6614305,23878422,35228738,21437636,-11417055,1171558,0.2598],["2023-12-31",null,543820,-8232936,-12322245,null,-8583427,552053,-9135480,20210608,25084523,14067267,-5167684,172880,0.2602],["2022-12-31",null,2036607,-8396143,-9892114,null,-6799390,1068561,-7867951,18737500,14144787,6587096,4187191,183397,0.2595]]},
-"fiscalYears": {"fields":["end","revenue","netIncome","operatingIncome","sharesDiluted","buybacks","dividendsPaid","interestExpense"],"rows":[]},
-"quarters": {"fields":["end","start","revenue","netIncome","operatingIncome","cfo","capex","sharesDiluted","debt","cash","shortTermInvestments","minorityInterest","preferredStock"],"rows":[]},
+"fiscalYears": {"fields":["end","revenue","netIncome","operatingIncome","epsDiluted","sharesDiluted","buybacks","dividendsPaid","interestExpense"],"rows":[]},
+"quarters": {"fields":["end","start","revenue","netIncome","operatingIncome","cfo","capex","epsDiluted","sharesDiluted","debt","cash","shortTermInvestments","minorityInterest","preferredStock"],"rows":[]},
 "yearly10y": {"fields":["end","revenueChangePct","operatingIncomeChangePct"],"rows":[["2025-12-31",null,-100],["2024-12-31",null,-100],["2023-12-31",null,-100]]},
 "monthly10y": {"fields":["date","close","pe","pFcf","evEbit","evSales"],"rows":[["2026-08-31",2,null,null,null,null],["2026-09-30",0.87,null,null,null,null],["2026-10-30",0.7,null,null,null,null],["2026-11-30",0.24,null,null,null,null]]}
 }

@@ -2,8 +2,8 @@
 "source": {"stocksFile":"https://daggerok.github.io/Stocks/api/stocks/companies/BIOT/meta.json","currency":null,"annualForm":null,"taxonomy":null},
 "gaps": ["noSecLayer","monthEndsBelow96"],
 "annual": {"fields":["end","revenue","grossProfit","operatingIncome","netIncome","eps","operatingCashFlow","capex","fcf","assets","currentLiabilities","debt","equity","cash","taxRate"],"rows":[["2024-11-30",2760704,1998787,-67905,74657,null,589724,26788,562936,3105022,662598,233265,2337133,512446,0.232],["2023-11-30",3432795,2976750,398894,544876,null,-977786,70310,-1048096,3417003,863858,510731,2307338,240380,0.079334]]},
-"fiscalYears": {"fields":["end","revenue","netIncome","operatingIncome","sharesDiluted","buybacks","dividendsPaid","interestExpense"],"rows":[]},
-"quarters": {"fields":["end","start","revenue","netIncome","operatingIncome","cfo","capex","sharesDiluted","debt","cash","shortTermInvestments","minorityInterest","preferredStock"],"rows":[]},
+"fiscalYears": {"fields":["end","revenue","netIncome","operatingIncome","epsDiluted","sharesDiluted","buybacks","dividendsPaid","interestExpense"],"rows":[]},
+"quarters": {"fields":["end","start","revenue","netIncome","operatingIncome","cfo","capex","epsDiluted","sharesDiluted","debt","cash","shortTermInvestments","minorityInterest","preferredStock"],"rows":[]},
 "yearly10y": {"fields":["end","revenueChangePct","operatingIncomeChangePct"],"rows":[["2024-11-30",-19.58,-117.02]]},
 "monthly10y": {"fields":["date","close","pe","pFcf","evEbit","evSales"],"rows":[["2026-07-31",0.47,null,null,null,null],["2026-08-31",0.42,null,null,null,null],["2026-09-30",0.37,null,null,null,null],["2026-10-30",0.19,null,null,null,null],["2026-11-30",0.17,null,null,null,null]]}
 }

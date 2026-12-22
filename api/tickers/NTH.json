@@ -2,8 +2,8 @@
 "source": {"stocksFile":"https://daggerok.github.io/Stocks/api/stocks/companies/NTH/meta.json","currency":"USD","annualForm":null,"taxonomy":"us-gaap"},
 "gaps": ["fiscalYearsBelow10","quartersBelow40","monthEndsBelow96"],
 "annual": {"fields":["end","revenue","grossProfit","operatingIncome","netIncome","eps","operatingCashFlow","capex","fcf","assets","currentLiabilities","debt","equity","cash","taxRate"],"rows":[["2025-12-31",null,null,-17938000,-18162000,null,-16002000,75000,-16077000,20166000,5317000,28231000,-63055000,8230000,0],["2024-12-31",null,null,-16931000,-16139000,null,-15225000,470000,-15695000,21135000,2060000,12684000,-45032000,7685000,0]]},
-"fiscalYears": {"fields":["end","revenue","netIncome","operatingIncome","sharesDiluted","buybacks","dividendsPaid","interestExpense"],"rows":[]},
-"quarters": {"fields":["end","start","revenue","netIncome","operatingIncome","cfo","capex","sharesDiluted","debt","cash","shortTermInvestments","minorityInterest","preferredStock"],"rows":[["2026-09-30","2026-07-01",null,105322,-1335412,-284415,null,null,null,1571029,null,null,0],["2026-06-30","2026-04-01",null,-7622938,-555255,-145177,null,null,null,1855444,null,null,0],["2026-03-31","2026-01-01",null,-759059,-172892,-304965,null,null,null,2055621,null,null,0]]},
+"fiscalYears": {"fields":["end","revenue","netIncome","operatingIncome","epsDiluted","sharesDiluted","buybacks","dividendsPaid","interestExpense"],"rows":[]},
+"quarters": {"fields":["end","start","revenue","netIncome","operatingIncome","cfo","capex","epsDiluted","sharesDiluted","debt","cash","shortTermInvestments","minorityInterest","preferredStock"],"rows":[["2026-09-30","2026-07-01",null,105322,-1335412,-284415,null,null,null,null,1571029,null,null,0],["2026-06-30","2026-04-01",null,-7622938,-555255,-145177,null,null,null,null,1855444,null,null,0],["2026-03-31","2026-01-01",null,-759059,-172892,-304965,null,null,null,null,2055621,null,null,0]]},
 "yearly10y": {"fields":["end","revenueChangePct","operatingIncomeChangePct"],"rows":[["2025-12-31",null,-100]]},
 "monthly10y": {"fields":["date","close","pe","pFcf","evEbit","evSales"],"rows":[]}
 }

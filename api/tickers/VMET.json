@@ -2,8 +2,8 @@
 "source": {"stocksFile":"https://daggerok.github.io/Stocks/api/stocks/companies/VMET/meta.json","currency":null,"annualForm":null,"taxonomy":null},
 "gaps": ["noSecLayer","monthEndsBelow96"],
 "annual": {"fields":["end","revenue","grossProfit","operatingIncome","netIncome","eps","operatingCashFlow","capex","fcf","assets","currentLiabilities","debt","equity","cash","taxRate"],"rows":[["2025-12-31",null,13478000,5838000,20332000,null,16945000,null,16945000,418008000,32878000,171000000,233958000,3706000,0.313155],["2024-12-31",null,1193000,-4333000,-2448000,null,7397000,null,7397000,230249000,16852000,12942000,211327000,1431000,0.2598],["2023-12-31",null,842465,-2603850,-3124148,null,621273,null,621273,157738602,16478169,39660018,113770572,6720217,0.2602]]},
-"fiscalYears": {"fields":["end","revenue","netIncome","operatingIncome","sharesDiluted","buybacks","dividendsPaid","interestExpense"],"rows":[]},
-"quarters": {"fields":["end","start","revenue","netIncome","operatingIncome","cfo","capex","sharesDiluted","debt","cash","shortTermInvestments","minorityInterest","preferredStock"],"rows":[]},
+"fiscalYears": {"fields":["end","revenue","netIncome","operatingIncome","epsDiluted","sharesDiluted","buybacks","dividendsPaid","interestExpense"],"rows":[]},
+"quarters": {"fields":["end","start","revenue","netIncome","operatingIncome","cfo","capex","epsDiluted","sharesDiluted","debt","cash","shortTermInvestments","minorityInterest","preferredStock"],"rows":[]},
 "yearly10y": {"fields":["end","revenueChangePct","operatingIncomeChangePct"],"rows":[["2025-12-31",null,-100],["2024-12-31",null,-100]]},
 "monthly10y": {"fields":["date","close","pe","pFcf","evEbit","evSales"],"rows":[["2026-03-31",9.51,null,null,null,null],["2026-04-30",11.15,null,null,null,null],["2026-05-29",13.53,null,null,null,null],["2026-06-30",12.3,null,null,null,null],["2026-07-31",8.83,null,null,null,null],["2026-08-31",10.25,null,null,null,null],["2026-09-30",8.8,null,null,null,null],["2026-10-30",8.28,null,null,null,null],["2026-11-30",7.66,null,null,null,null]]}
 }

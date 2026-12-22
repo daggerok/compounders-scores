@@ -2,8 +2,8 @@
 "source": {"stocksFile":"https://daggerok.github.io/Stocks/api/stocks/companies/CHWM/meta.json","currency":null,"annualForm":null,"taxonomy":null},
 "gaps": ["noSecLayer","monthEndsBelow96"],
 "annual": {"fields":["end","revenue","grossProfit","operatingIncome","netIncome","eps","operatingCashFlow","capex","fcf","assets","currentLiabilities","debt","equity","cash","taxRate"],"rows":[["2026-06-30",null,null,-6877733,-6881603,null,null,8104680,-11631563,28574794,2577630,65652,25983040,1072093,0],["2024-06-30",null,null,-1945556,-1742745,null,null,1753480,-3512283,11197410,1132840,119202,10064570,4151024,0],["2023-06-30",null,null,-1022744,-1022744,null,null,11380,-630382,8247500,8716655,null,-469155,8022417,0]]},
-"fiscalYears": {"fields":["end","revenue","netIncome","operatingIncome","sharesDiluted","buybacks","dividendsPaid","interestExpense"],"rows":[]},
-"quarters": {"fields":["end","start","revenue","netIncome","operatingIncome","cfo","capex","sharesDiluted","debt","cash","shortTermInvestments","minorityInterest","preferredStock"],"rows":[]},
+"fiscalYears": {"fields":["end","revenue","netIncome","operatingIncome","epsDiluted","sharesDiluted","buybacks","dividendsPaid","interestExpense"],"rows":[]},
+"quarters": {"fields":["end","start","revenue","netIncome","operatingIncome","cfo","capex","epsDiluted","sharesDiluted","debt","cash","shortTermInvestments","minorityInterest","preferredStock"],"rows":[]},
 "yearly10y": {"fields":["end","revenueChangePct","operatingIncomeChangePct"],"rows":[["2026-06-30",null,-100],["2024-06-30",null,-100]]},
 "monthly10y": {"fields":["date","close","pe","pFcf","evEbit","evSales"],"rows":[["2026-10-30",4.87,null,null,null,null],["2026-11-30",3.21,null,null,null,null]]}
 }

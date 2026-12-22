@@ -2,8 +2,8 @@
 "source": {"stocksFile":"https://daggerok.github.io/Stocks/api/stocks/companies/NICM/meta.json","currency":null,"annualForm":null,"taxonomy":null},
 "gaps": ["noSecLayer","monthEndsBelow96"],
 "annual": {"fields":["end","revenue","grossProfit","operatingIncome","netIncome","eps","operatingCashFlow","capex","fcf","assets","currentLiabilities","debt","equity","cash","taxRate"],"rows":[["2025-12-31",1535138,-1527284,-9846638,-5524828,-0.36,-5568902,179494,-5748396,14549897,4038268,931012,-3349763,5952904,0],["2024-12-31",818157,-1438896,-6707584,-5230946,-0.36,-3311296,452988,-3764284,10659233,6225882,4535667,-9814620,2538360,0],["2023-12-31",1617911,-1518462,-10129357,-3325848,-0.24,3870842,48355,3822487,12223887,698558,4253201,-7217608,4756118,0.020387],["2022-12-31",0,-971886,1684745,-52832,-0.004333,1733924,59500,1674424,9009745,1239696,5705097,-7496013,895774,0.2595]]},
-"fiscalYears": {"fields":["end","revenue","netIncome","operatingIncome","sharesDiluted","buybacks","dividendsPaid","interestExpense"],"rows":[]},
-"quarters": {"fields":["end","start","revenue","netIncome","operatingIncome","cfo","capex","sharesDiluted","debt","cash","shortTermInvestments","minorityInterest","preferredStock"],"rows":[]},
+"fiscalYears": {"fields":["end","revenue","netIncome","operatingIncome","epsDiluted","sharesDiluted","buybacks","dividendsPaid","interestExpense"],"rows":[]},
+"quarters": {"fields":["end","start","revenue","netIncome","operatingIncome","cfo","capex","epsDiluted","sharesDiluted","debt","cash","shortTermInvestments","minorityInterest","preferredStock"],"rows":[]},
 "yearly10y": {"fields":["end","revenueChangePct","operatingIncomeChangePct"],"rows":[["2025-12-31",87.63,-100],["2024-12-31",-49.43,-100],["2023-12-31",-100,-701.24]]},
 "monthly10y": {"fields":["date","close","pe","pFcf","evEbit","evSales"],"rows":[["2026-04-30",6.6,null,null,null,null],["2026-05-29",6.65,null,null,null,null],["2026-06-30",6.28,null,null,null,null],["2026-07-31",5.55,null,null,null,null],["2026-08-31",6.52,null,null,null,null],["2026-09-30",5.48,null,null,null,null],["2026-10-30",5,null,null,null,null],["2026-11-30",4.29,null,null,null,null]]}
 }

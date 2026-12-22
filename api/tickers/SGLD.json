@@ -2,8 +2,8 @@
 "source": {"stocksFile":"https://daggerok.github.io/Stocks/api/stocks/companies/SGLD/meta.json","currency":null,"annualForm":null,"taxonomy":null},
 "gaps": ["noSecLayer","monthEndsBelow96"],
 "annual": {"fields":["end","revenue","grossProfit","operatingIncome","netIncome","eps","operatingCashFlow","capex","fcf","assets","currentLiabilities","debt","equity","cash","taxRate"],"rows":[["2025-12-31",null,null,-6122551,3105915,null,-5289641,6167489,-11457130,22190994,2204890,507601,19316415,8337777,0.2598],["2024-12-31",null,null,-4356583,-15251517,null,-4355971,1090518,-5446489,17128077,2623109,1019960,349087,0,0],["2023-12-31",null,null,-2246296,-2273057,null,-1440905,72480,-1513385,14689068,6322791,4468500,2770338,294846,0],["2022-12-31",null,0,-3000893,-2210496,null,-1690518,864477,-2554995,14448328,3759596,3050526,4825882,331899,0]]},
-"fiscalYears": {"fields":["end","revenue","netIncome","operatingIncome","sharesDiluted","buybacks","dividendsPaid","interestExpense"],"rows":[]},
-"quarters": {"fields":["end","start","revenue","netIncome","operatingIncome","cfo","capex","sharesDiluted","debt","cash","shortTermInvestments","minorityInterest","preferredStock"],"rows":[]},
+"fiscalYears": {"fields":["end","revenue","netIncome","operatingIncome","epsDiluted","sharesDiluted","buybacks","dividendsPaid","interestExpense"],"rows":[]},
+"quarters": {"fields":["end","start","revenue","netIncome","operatingIncome","cfo","capex","epsDiluted","sharesDiluted","debt","cash","shortTermInvestments","minorityInterest","preferredStock"],"rows":[]},
 "yearly10y": {"fields":["end","revenueChangePct","operatingIncomeChangePct"],"rows":[["2025-12-31",null,-100],["2024-12-31",null,-100],["2023-12-31",null,-100]]},
 "monthly10y": {"fields":["date","close","pe","pFcf","evEbit","evSales"],"rows":[["2026-09-30",3.56,null,null,null,null],["2026-10-30",3.22,null,null,null,null],["2026-11-30",2.51,null,null,null,null]]}
 }

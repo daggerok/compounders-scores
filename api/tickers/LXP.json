@@ -2,8 +2,8 @@
 "source": {"stocksFile":"https://daggerok.github.io/Stocks/api/stocks/companies/LXP/meta.json","currency":null,"annualForm":null,"taxonomy":null},
 "gaps": ["noSecLayer","monthEndsBelow96"],
 "annual": {"fields":["end","revenue","grossProfit","operatingIncome","netIncome","eps","operatingCashFlow","capex","fcf","assets","currentLiabilities","debt","equity","cash","taxRate"],"rows":[["2025-12-31",350228000,89218000,49165000,113160000,1.82,188716000,24910000,163806000,3537022000,128110000,1260421000,2036679000,170394000,0.005696],["2024-12-31",358458000,105082000,65098000,44534000,0.65,211187000,17782000,193405000,3843312000,135405000,1459231000,2098292000,101836000,0.2563],["2023-12-31",340503000,98585000,62283000,30383000,0.41,209446000,17937000,191509000,4192775000,136258000,1663266000,2232087000,329387000,0.019938],["2022-12-31",321245000,85808000,47001000,113783000,1.9,194269000,32562000,161707000,4053847000,149675000,1385475000,2352734000,54390000,0.010874]]},
-"fiscalYears": {"fields":["end","revenue","netIncome","operatingIncome","sharesDiluted","buybacks","dividendsPaid","interestExpense"],"rows":[]},
-"quarters": {"fields":["end","start","revenue","netIncome","operatingIncome","cfo","capex","sharesDiluted","debt","cash","shortTermInvestments","minorityInterest","preferredStock"],"rows":[]},
+"fiscalYears": {"fields":["end","revenue","netIncome","operatingIncome","epsDiluted","sharesDiluted","buybacks","dividendsPaid","interestExpense"],"rows":[]},
+"quarters": {"fields":["end","start","revenue","netIncome","operatingIncome","cfo","capex","epsDiluted","sharesDiluted","debt","cash","shortTermInvestments","minorityInterest","preferredStock"],"rows":[]},
 "yearly10y": {"fields":["end","revenueChangePct","operatingIncomeChangePct"],"rows":[["2025-12-31",-2.3,-24.48],["2024-12-31",5.27,4.52],["2023-12-31",5.99,32.51]]},
 "monthly10y": {"fields":["date","close","pe","pFcf","evEbit","evSales"],"rows":[]}
 }
