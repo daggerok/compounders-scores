@@ -11,7 +11,7 @@ import { FIELD_DEFS, GAP_DEFS } from './fields';
 import { ANNUAL_FIELDS, build, COVERAGE_FIELDS, coverageOf, CRITERIA_DEFS, FISCAL_YEAR_FIELDS, ITEM, LEVELS_FIELDS, levelsOf, RATING_FIELDS, MONTHLY_FIELDS, QUARTER_FIELDS, tickersOf, valuesOf, VALUES_FIELDS, YEARLY_FIELDS, type Company, type Day } from './item';
 import { COMPOUNDER_CRITERION_IDS } from 'stocks/src/core/scoring/buy-criteria';
 import { PROCESSOR } from './update-data';
-import { ratingOf } from './rating';
+import { quarterEps, ratingOf } from './rating';
 
 const ROOT = join(__dirname, '..');
 
@@ -49,7 +49,7 @@ describe('coverage', () => {
     expect(doc.source).toEqual({ stocksFile: 'https://daggerok.github.io/Stocks/api/stocks/companies/DEMO/meta.json', currency: 'EUR', annualForm: '20-F', taxonomy: 'us-gaap' });
     const rows = (key: string): unknown => (doc[key] as { rows: unknown }).rows;
     expect(rows('annual')).toEqual([['2025-12-31', 110, 60, 30, null, null, null, null, null, null, null, 5, 50, 7, 0.2]]);
-    expect(rows('fiscalYears')).toEqual([['2025-12-31', 110, null, null, 10, 4, 2, null], ['2024-12-31', 100, null, null, 10, 3, null, null]]);
+    expect(rows('fiscalYears')).toEqual([['2025-12-31', 110, null, null, null, 10, 4, 2, null], ['2024-12-31', 100, null, null, null, 10, 3, null, null]]);
     expect(rows('quarters')).toEqual([]);
     expect(rows('monthly10y')).toEqual([['2026-10-30', 10, null, null, null, null], ['2026-11-28', 11, null, null, null, null]]);
   });
@@ -187,10 +187,11 @@ describe('build', () => {
 
 describe('rating', () => {
   const years = (n: number) => Array.from({ length: n }, (_, i) => ({ end: `${2025 - i}-12-31`, revenue: 1000, grossProfit: 500, netIncome: 100, eps: i === 0 ? 1.1 : 1, fcf: 150, assets: 2000, currentLiabilities: 1000, debt: 400, equity: 500, cash: 100, taxRate: 0.2, operatingIncome: 200 }));
-  const quarter = (end: string, income: number) => ({ end, revenue: 250, netIncome: income, capex: 10, sharesDiluted: 100 });
+  const quarter = (end: string, income: number, epsDiluted: number | null = null) => ({ end, revenue: 250, netIncome: income, capex: 10, sharesDiluted: 100, epsDiluted });
   // eight made-up quarters, newest first: four at 30 and four at 25 a quarter
   const ends = ['2026-09-30', '2026-06-30', '2026-03-31', '2025-12-31', '2025-09-30', '2025-06-30', '2025-03-31', '2024-12-31'];
-  const docOf = (quarters: ReturnType<typeof quarter>[], annual = years(6)): Record<string, unknown> => ({
+  const docOf = (quarters: ReturnType<typeof quarter>[], annual = years(6), fy: { end: string; epsDiluted: number | null }[] = []): Record<string, unknown> => ({
+    fiscalYears: { fields: FISCAL_YEAR_FIELDS, rows: fy.map((a) => FISCAL_YEAR_FIELDS.map((f) => (a as Record<string, unknown>)[f] ?? null)) },
     annual: { fields: ANNUAL_FIELDS, rows: annual.map((a) => ANNUAL_FIELDS.map((f) => (a as Record<string, unknown>)[f] ?? null)) },
     quarters: { fields: QUARTER_FIELDS, rows: quarters.map((q) => QUARTER_FIELDS.map((f) => (q as Record<string, unknown>)[f] ?? null)) },
   });
@@ -202,10 +203,10 @@ describe('rating', () => {
   });
 
   test('made-up Demo company: every number by hand', () => {
-    const q = ends.map((e, i) => quarter(e, i < 4 ? 30 : 25));
+    const q = ends.map((e, i) => quarter(e, i < 4 ? 30 : 25, i < 4 ? 0.3 : 0.25));
     expect(by(ratingOf('DEMO', docOf(q)))).toEqual({
       ticker: 'DEMO',
-      epsGrowthTtm: 20, // (4 x 0.30) / (4 x 0.25) - 1
+      epsGrowthTtm: 20, // (4 x 0.30) / (4 x 0.25) - 1, diluted EPS of the quarters
       epsGrowthLy: 10, // 1.1 / 1
       netMarginTtm: 12, // 120 / 1000
       netMargin5y: 10,
@@ -238,3 +239,48 @@ describe('rating', () => {
     expect(by(got.rating)).toMatchObject({ netMargin5y: 10, roe5y: 20 });
   });
 });
+
+describe('rating: epsGrowthTtm from diluted EPS (as TradingView)', () => {
+  const quarter = (end: string, epsDiluted: number | null) => ({ end, revenue: 250, netIncome: 30, capex: 10, sharesDiluted: 100, epsDiluted });
+  const fy = (end: string, epsDiluted: number | null) => ({ end, epsDiluted });
+  const docOf = (quarters: ReturnType<typeof quarter>[], years: ReturnType<typeof fy>[]): Record<string, unknown> => ({
+    quarters: { fields: QUARTER_FIELDS, rows: quarters.map((q) => QUARTER_FIELDS.map((f) => (q as Record<string, unknown>)[f] ?? null)) },
+    fiscalYears: { fields: FISCAL_YEAR_FIELDS, rows: years.map((y) => FISCAL_YEAR_FIELDS.map((f) => (y as Record<string, unknown>)[f] ?? null)) },
+  });
+  const growth = (d: Record<string, unknown>): unknown => ratingOf('DEMO', d)[RATING_FIELDS.indexOf('epsGrowthTtm')];
+  // newest first; Demo fiscal year ends on 30 September, the newest quarter is a fourth one without its own EPS
+  const ends = ['2026-09-30', '2026-06-30', '2026-03-31', '2025-12-31', '2025-09-30', '2025-06-30', '2025-03-31', '2024-12-31'];
+
+  test('a fourth quarter is derived: year EPS minus the three quarters before it', () => {
+    const q = [quarter(ends[0]!, null), quarter(ends[1]!, 0.3), quarter(ends[2]!, 0.3), quarter(ends[3]!, 0.3), quarter(ends[4]!, 0.25), quarter(ends[5]!, 0.25), quarter(ends[6]!, 0.25), quarter(ends[7]!, 0.25)];
+    expect(quarterEps(q.map((r) => ({ ...r })), [{ end: ends[0]!, epsDiluted: 1.2 }])[0]).toBeCloseTo(0.3, 9);
+    // last year: the fourth quarter 2025-09-30 has no EPS either, year 1.0 - 3 x 0.25 = 0.25; TTM 1.2 / 1.0
+    expect(growth(docOf(q, [fy(ends[0]!, 1.2), fy(ends[4]!, 1.0)]))).toBe(20);
+  });
+
+  test('gaps are null: no year EPS, a quarter without EPS inside the nine months, a hole in the quarters', () => {
+    const base = [quarter(ends[0]!, null), quarter(ends[1]!, 0.3), quarter(ends[2]!, 0.3), quarter(ends[3]!, 0.3), quarter(ends[4]!, 0.25), quarter(ends[5]!, 0.25), quarter(ends[6]!, 0.25), quarter(ends[7]!, 0.25)];
+    expect(growth(docOf(base, []))).toBeNull();
+    expect(growth(docOf(base, [fy(ends[0]!, null)]))).toBeNull();
+    const missing = base.map((r, i) => (i === 2 ? quarter(r.end, null) : r));
+    expect(growth(docOf(missing, [fy(ends[0]!, 1.2)]))).toBeNull();
+    const hole = [base[0]!, base[1]!, base[3]!, base[4]!, base[5]!, base[6]!, base[7]!];
+    expect(growth(docOf(hole, [fy(ends[0]!, 1.2)]))).toBeNull();
+  });
+
+  test('a fiscal year that ends on another day does not give a fourth quarter', () => {
+    const q = [quarter(ends[0]!, null), quarter(ends[1]!, 0.3), quarter(ends[2]!, 0.3), quarter(ends[3]!, 0.3)];
+    expect(quarterEps(q.map((r) => ({ ...r })), [{ end: '2026-12-31', epsDiluted: 1.2 }])[0]).toBeNull();
+  });
+
+  test('a loss a year ago (TTM EPS before not above 0) is null', () => {
+    const q = ends.map((e, i) => quarter(e, i < 4 ? 0.3 : -0.1));
+    expect(growth(docOf(q, []))).toBeNull();
+  });
+
+  test('old ticker files without epsDiluted or fiscalYears still compute, to null', () => {
+    const oldQuarters = { fields: QUARTER_FIELDS.filter((f) => f !== 'epsDiluted'), rows: ends.map((e) => [e, null, 250, 30, null, null, 10, 100, null, null, null, null, null].slice(0, QUARTER_FIELDS.length - 1)) };
+    expect(growth({ quarters: oldQuarters })).toBeNull();
+  });
+});
+

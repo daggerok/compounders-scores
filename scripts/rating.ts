@@ -3,7 +3,7 @@
 /// <reference lib="esnext" />
 /**
  * rating - the part `rating`: one row a ticker with the ten numbers the accounts rating "Top dividend stocks" reads and no
- * other part holds. Pure: computed from the tables of the ticker document (`annual`, `quarters`), so the summary and the
+ * other part holds. Pure: computed from the tables of the ticker document (`annual`, `quarters`, `fiscalYears`), so the summary and the
  * ticker file always agree and one read of `api/rating.json` replaces one read of every ticker file. Every number is rounded
  * to 2 decimals, null = no data
  */
@@ -41,16 +41,37 @@ const inARow = (q: Rec[]): boolean => q.length === 4 && days(q[0]!.end, q[3]!.en
 /** The last 5 fiscal years of `annual` (newest first), only when all 5 are there */
 const five = (a: Rec[]): Rec[] | null => (a.length >= 5 ? a.slice(0, 5) : null);
 
+/**
+ * Diluted EPS of every quarter (newest first, null = unknown). A quarter takes its own `epsDiluted`. A fourth quarter has none in
+ * the filings (it is derived as year minus nine months), so it is the `epsDiluted` of the fiscal year that ends on the same day
+ * minus the three quarters before it, when those three are consecutive (ends 60 to 125 days apart, the first 240 to 300 days
+ * before the fourth) and each has its own `epsDiluted`
+ */
+export function quarterEps(quarters: Rec[], fiscalYears: Rec[]): (number | null)[] {
+  return quarters.map((q, i) => {
+    const own = num(q.epsDiluted);
+    if (own !== null) return own;
+    const fy = fiscalYears.find((r) => r.end === q.end);
+    const year = fy ? num(fy.epsDiluted) : null;
+    const three = quarters.slice(i + 1, i + 4);
+    if (year === null || three.length < 3) return null;
+    const span = days(q.end, three[2]!.end);
+    const steps = [q, ...three].every((r, k, all) => k === 0 || (days(all[k - 1]!.end, r.end) >= 60 && days(all[k - 1]!.end, r.end) <= 125));
+    if (!steps || span < 240 || span > 300) return null;
+    const eps = three.map((r) => num(r.epsDiluted));
+    return eps.some((x) => x === null) ? null : year - (eps as number[]).reduce((a, b) => a + b, 0);
+  });
+}
+
 /** The ten numbers of one ticker document, in the order of RATING_FIELDS after the ticker */
 export function ratingOf(ticker: string, doc: Doc): (string | number | null)[] {
   const annual = records(doc, 'annual');
   const quarters = records(doc, 'quarters');
+  const epsQ = quarterEps(quarters, records(doc, 'fiscalYears'));
   const q4 = quarters.slice(0, 4);
   const q8 = quarters.slice(4, 8);
   const ttm = inARow(q4);
   const prevRow = inARow(q8) && days(q4[0]!.end, q8[0]!.end) >= 330 && days(q4[0]!.end, q8[0]!.end) <= 400;
-  // EPS of a quarter = net income / diluted weighted shares; TTM = the sum of four
-  const eps = (q: Rec[]): number | null => sum(q.map((r) => (num(r.netIncome) !== null && num(r.sharesDiluted) !== null && r.sharesDiluted! > 0 ? (r.netIncome as number) / (r.sharesDiluted as number) : null)));
   const col = (rows: Rec[], k: string): (number | null)[] => rows.map((r) => num(r[k]));
   const y5 = five(annual);
   const netMarginTtm = ttm ? ratio(sum(col(q4, 'netIncome')), sum(col(q4, 'revenue'))) : null;
@@ -60,7 +81,7 @@ export function ratingOf(ticker: string, doc: Doc): (string | number | null)[] {
   const nopat = (r: Rec): number | null => (num(r.operatingIncome) !== null && num(r.taxRate) !== null ? (r.operatingIncome as number) * (1 - (r.taxRate as number)) : null);
   const cap = (a: number | null, b: number | null): number | null => (a === null || b === null ? null : a - b);
   const out: (number | null)[] = [
-    ttm && prevRow ? growth(eps(q4), eps(q8)) : null,
+    ttm && prevRow ? growth(sum(epsQ.slice(0, 4)), sum(epsQ.slice(4, 8))) : null,
     annual.length >= 2 ? growth(num(annual[0]!.eps), num(annual[1]!.eps)) : null,
     netMarginTtm,
     y5 ? ratio(sum(col(y5, 'netIncome')), sum(col(y5, 'revenue'))) : null,
