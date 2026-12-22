@@ -7,6 +7,13 @@ https://daggerok.github.io/compounders-scores/api/index.json
 This repo holds one heavy data item and nothing else: its data under `api/`, the Bun script that rebuilds it and its checks.
 This README is its only markdown file and its whole documentation (`bun run check` fails otherwise)
 
+## Scope
+
+This repo holds every number computed per stock from the Stocks feed (`../Stocks`), in parts: `coverage`, `values`, `levels` and `rating` under `api/`, plus one file a ticker in `api/tickers`.
+ETFs are not part of it: a fund has no EPS, margins or ROE, so its numbers belong to a separate `etfs-*` data set.
+A new per-stock number is added here as a new part or new fields, not as a new repo.
+The name `compounders-scores` is narrower than this scope; renaming the repo (to `stocks-scores`) is a separate decision, postponed.
+
 ## Use it
 
 Run `bun install` once after cloning. Every command works from any folder of this repo
