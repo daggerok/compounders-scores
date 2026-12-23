@@ -1,4 +1,4 @@
-{"schemaVersion": 1, "dataset": "compounders-scores", "part": "rating", "shard": 0, "of": 1, "generatedAt": "2026-12-22T22:14:48Z",
+{"schemaVersion": 1, "dataset": "compounders-scores", "part": "rating", "shard": 0, "of": 1, "generatedAt": "2026-12-23T10:22:09Z",
 "fields": ["ticker","epsGrowthTtm","epsGrowthLy","netMarginTtm","netMargin5y","grossMargin5y","fcfMargin5y","capexToRevenueTtm","roce5y","roe5y","roic5y"],
 "rows": [
 ["A",12.69,12.69,19.3,18.86,53.29,18.21,4.69,13.46,20.94,16.8],
@@ -1762,7 +1762,7 @@
 ["ELTX",null,null,null,null,null,null,null,null,null,null],
 ["ELUT",null,null,320.63,-78.17,44.83,-105.82,8.52,null,null,null],
 ["ELV",-4.04,-1.83,2.55,3.52,90.25,3.44,0.54,8.93,15.19,19.61],
-["ELVA",null,null,null,null,null,null,null,null,null,null],
+["ELVA",null,766.67,null,0.95,30.27,-20.18,null,null,null,null],
 ["ELVN",null,null,null,null,null,null,null,null,null,null],
 ["ELVR",null,null,null,null,null,null,null,null,null,null],
 ["ELWT",null,null,-55.63,null,null,null,null,null,null,null],
@@ -1795,7 +1795,7 @@
 ["ENSG",20,14.06,7.03,6.79,21.33,null,null,7.28,16.55,19.64],
 ["ENTA",null,null,-108.33,-144.4,null,-102.61,0.33,null,-80.27,null],
 ["ENTG",35.98,-19.69,11.14,8.54,44.14,6.35,5.16,7.79,9.91,9.03],
-["ENTX",null,null,null,null,null,null,null,null,null,null],
+["ENTX",52,0,null,-5940.41,25.86,-4660.67,null,null,-91.24,null],
 ["ENVA",33.03,55.05,10.47,10.64,61.92,52.26,1.28,null,19.12,9.95],
 ["ENVB",null,null,null,null,null,null,null,null,null,null],
 ["ENVX",null,null,-406.54,-1120.95,-102.36,-987.2,45.51,null,-56.77,null],
