@@ -1,4 +1,4 @@
-{"schemaVersion": 1, "dataset": "compounders-scores", "part": "rating", "shard": 0, "of": 1, "generatedAt": "2026-12-23T10:22:09Z",
+{"schemaVersion": 1, "dataset": "compounders-scores", "part": "rating", "shard": 0, "of": 1, "generatedAt": "2026-12-23T19:52:12Z",
 "fields": ["ticker","epsGrowthTtm","epsGrowthLy","netMarginTtm","netMargin5y","grossMargin5y","fcfMargin5y","capexToRevenueTtm","roce5y","roe5y","roic5y"],
 "rows": [
 ["A",12.69,12.69,19.3,18.86,53.29,18.21,4.69,13.46,20.94,16.8],
@@ -402,7 +402,7 @@
 ["ARDT",-30.41,-39.24,2.27,null,null,null,null,null,null,null],
 ["ARDX",null,null,-11.85,-42.28,87.82,-43.59,0.09,null,-71.78,null],
 ["ARE",null,-568.89,-51.81,0.65,null,null,null,null,-0.12,null],
-["AREC",null,null,null,-191.75,31.94,-144.7,null,null,null,null],
+["AREC",null,null,5376.4,-191.75,31.94,-144.7,null,null,null,null],
 ["ARES",null,null,8,10.02,null,null,null,null,16.68,null],
 ["ARGX",null,53.13,null,8.45,null,-15.44,null,null,-3.15,null],
 ["ARHS",-11.54,-2.04,4.52,7.02,40.8,4.93,5.41,16.08,33.65,null],
@@ -5056,7 +5056,7 @@
 ["SRTM",null,null,-45.69,null,null,null,null,null,null,null],
 ["SRTS",null,-214.63,-96.49,16.81,58.68,-3.11,1.05,null,12.62,null],
 ["SRV",null,null,null,null,null,null,null,null,null,null],
-["SRXH",null,null,null,-57.46,31.5,-26.28,null,null,-2400.26,null],
+["SRXH",null,null,-172.44,-87.51,31.01,null,null,null,-2404.71,null],
 ["SRZN",null,null,-3706.41,-1649.46,null,-689.93,2.14,null,null,null],
 ["SSAC",null,null,null,null,null,null,null,null,null,null],
 ["SSB",29.12,12.91,null,null,null,null,null,null,9.3,null],
