@@ -231,6 +231,10 @@ New York time (12:00, 16:00, 20:00 and 00:00 UTC in winter), or by hand from the
 automatic start of the same slot does nothing (`scripts/slot-guard.ts`). Data commits are squashed by the data commit of the shared core (a
 row of 10 or more becomes one), so the history stays short
 
+A download that fails is tried three times. When a file the Stocks feed names still cannot be read, the run fails (red in
+the Actions tab, the address and the reason are in its log) and the published files stay: an unread company is never
+written as an empty row. Eight companies are read at a time (`READ_AT_ONCE` of `scripts/item.ts`)
+
 ## Size limits
 
 | Limit | Bytes | At the limit |

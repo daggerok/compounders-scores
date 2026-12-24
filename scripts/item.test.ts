@@ -3,12 +3,12 @@
 // The tests of the item of this repo (scripts/item.ts and scripts/fields.ts): its name, the tickers of a run, the coverage row and
 // the ticker document of one company, the field table against README.md, and a run without inputs. Only made-up inputs
 import { describe, expect, test } from 'bun:test';
-import { mkdirSync, readFileSync, rmSync } from 'node:fs';
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { checkRepo } from 'scores-core/check';
 import type { Io } from 'scores-core/update-data';
 import { FIELD_DEFS, GAP_DEFS } from './fields';
-import { ANNUAL_FIELDS, build, COVERAGE_FIELDS, coverageOf, CRITERIA_DEFS, FISCAL_YEAR_FIELDS, ITEM, LEVELS_FIELDS, levelsOf, RATING_FIELDS, MONTHLY_FIELDS, QUARTER_FIELDS, tickersOf, valuesOf, VALUES_FIELDS, YEARLY_FIELDS, type Company, type Day } from './item';
+import { ANNUAL_FIELDS, build, COVERAGE_FIELDS, coverageOf, CRITERIA_DEFS, FISCAL_YEAR_FIELDS, ITEM, LEVELS_FIELDS, levelsOf, RATING_FIELDS, MONTHLY_FIELDS, QUARTER_FIELDS, READ_AT_ONCE, tickersOf, valuesOf, VALUES_FIELDS, YEARLY_FIELDS, type Company, type Day } from './item';
 import { COMPOUNDER_CRITERION_IDS } from 'stocks/src/core/scoring/buy-criteria';
 import { PROCESSOR } from './update-data';
 import { quarterEps, ratingOf } from './rating';
@@ -182,6 +182,45 @@ describe('build', () => {
       const io: Io = { siblings, inputs: 'local', fetch: async () => new Response('', { status: 404 }), log: () => undefined, argv: [], env: {} };
       expect(await build(io)).toBeNull();
     } finally { rmSync(siblings, { recursive: true, force: true }); }
+  });
+
+  // a made-up Stocks clone of more companies than one batch; every company but the last names a file
+  const COUNT = READ_AT_ONCE * 2 + 3;
+  const names = Array.from({ length: COUNT }, (_, i) => `DEMO${COUNT - i}`);
+  const withFeed = async (name: string, check: (io: Io, stocks: string) => Promise<void>): Promise<void> => {
+    const siblings = join(ROOT, `.tmp-test-${process.pid}-${name}`);
+    const stocks = join(siblings, 'Stocks', 'api', 'stocks');
+    try {
+      const companies = names.map((ticker, i) => ({ ticker, asOfDate: '2026-12-10', ...(i < COUNT - 1 ? { dataFile: `./companies/${ticker}/meta.json` } : {}) }));
+      names.slice(0, -1).forEach((t, i) => {
+        mkdirSync(join(stocks, 'companies', t), { recursive: true });
+        writeFileSync(join(stocks, 'companies', t, 'meta.json'), JSON.stringify({ history: { pages: ['page-1.json'] } }));
+        writeFileSync(join(stocks, 'companies', t, 'page-1.json'), JSON.stringify({ rows: [{ Date: '2026-11-30', Close: i + 1 }, { Date: '2026-12-10', Close: i + 2 }] }));
+      });
+      writeFileSync(join(stocks, 'index.json'), JSON.stringify({ generatedAt: '2026-12-11T00:00:00Z', companies }));
+      await check({ siblings, inputs: 'local', fetch: async () => new Response('', { status: 404 }), log: () => undefined, argv: [], env: {} }, stocks);
+    } finally { rmSync(siblings, { recursive: true, force: true }); }
+  };
+
+  test('companies are read in batches: every row in the order of the feed with its own closes, no dataFile gives an empty row', async () => {
+    await withFeed('batches', async (io) => {
+      const made = await build(io);
+      made!.parts.forEach((p) => expect(p.rows.map((r) => r[0])).toEqual(names));
+      const closes = names.map((t) => (made!.details!.docs[t]!.monthly10y as { rows: unknown[][] }).rows.map((r) => r[1]));
+      expect(closes).toEqual(names.map((_, i) => (i < COUNT - 1 ? [i + 1] : [])));
+      const last = made!.parts[0]!.rows[COUNT - 1]!;
+      expect(last[COVERAGE_FIELDS.indexOf('gaps')]).toContain('noSecLayer');
+    });
+  });
+
+  test('a company file or a history page that Stocks names and that is not there fails the run', async () => {
+    await withFeed('lost', async (io, stocks) => {
+      const lost = names[READ_AT_ONCE + 1]!;
+      rmSync(join(stocks, 'companies', lost, 'page-1.json'));
+      await expect(build(io)).rejects.toThrow(`companies/${lost}/page-1.json, but it could not be read`);
+      rmSync(join(stocks, 'companies', lost, 'meta.json'));
+      await expect(build(io)).rejects.toThrow(`companies/${lost}/meta.json, but it could not be read`);
+    });
   });
 });
 
