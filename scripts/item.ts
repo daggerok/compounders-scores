@@ -22,6 +22,8 @@ import { RATING_FIELDS, ratingOf } from './rating';
 export const ITEM = 'compounders-scores';
 export const DETAILS_DIR = 'tickers';
 export const MAX_BYTES = 201326592;
+/** Companies read at the same time: two downloads each, one after another they took up to 24 of the 30 minutes of the job */
+export const READ_AT_ONCE = 8;
 export const COVERAGE_FIELDS = ['ticker', 'name', 'file', 'secLayer', 'currency', 'annualForm', 'fiscalYears', 'quarters', 'annualRows', 'monthEnds10y', 'lastFiscalYearEnd', 'lastQuarterEnd', 'priceAsOf', 'gaps'];
 export const ANNUAL_FIELDS = ['end', 'revenue', 'grossProfit', 'operatingIncome', 'netIncome', 'eps', 'operatingCashFlow', 'capex', 'fcf', 'assets', 'currentLiabilities', 'debt', 'equity', 'cash', 'taxRate'];
 export const FISCAL_YEAR_FIELDS = ['end', 'revenue', 'netIncome', 'operatingIncome', 'epsDiluted', 'sharesDiluted', 'buybacks', 'dividendsPaid', 'interestExpense'];
@@ -163,6 +165,21 @@ export function coverageOf(company: Company, meta: unknown, days: Day[]): { row:
   return { row, values, levels: levelsOf(company, values), rating: ratingOf(company.ticker, doc), doc };
 }
 
+/** A file the Stocks feed names. It is always published, so one that is not there fails the run: an empty row would replace good values */
+async function namedFile(io: Io, path: string): Promise<Record<string, unknown>> {
+  const json = record(await readInput(io, 'Stocks', path));
+  if (!json) throw new Error(`Stocks names ${path}, but it could not be read`);
+  return json;
+}
+
+/** What Stocks has of one company. A company without a `dataFile` has nothing there, that is a legitimate empty row */
+async function filesOf(io: Io, company: Company): Promise<{ meta: Record<string, unknown> | null; days: Day[] }> {
+  const dataFile = text(company.dataFile);
+  if (!dataFile) return { meta: null, days: [] };
+  const meta = await namedFile(io, `api/stocks/${dataFile}`);
+  return { meta, days: await daysOf(io, dataFile, meta) };
+}
+
 /** The daily closes of one company from the history pages its meta.json names, oldest first */
 async function daysOf(io: Io, dataFile: string, meta: unknown): Promise<Day[]> {
   const dir = posix.dirname(dataFile);
@@ -171,8 +188,8 @@ async function daysOf(io: Io, dataFile: string, meta: unknown): Promise<Day[]> {
   for (let i = 0; i < pages.length; i += 1) {
     const page = text(pages[i]);
     if (!page) continue;
-    const json = record(await readInput(io, 'Stocks', `api/stocks/${dir}/${page}`));
-    list(json?.rows).forEach((r) => {
+    const json = await namedFile(io, `api/stocks/${dir}/${page}`);
+    list(json.rows).forEach((r) => {
       const row = record(r);
       const close = Number(row?.Close);
       if (row && typeof row.Date === 'string' && Number.isFinite(close) && close > 0) out.push({ date: row.Date, close });
@@ -204,11 +221,13 @@ export async function build(io: Io): Promise<DatasetInput | null> {
   const ratingRows: Row[] = [];
   const docs: Record<string, Record<string, unknown>> = {};
   let price: string | null = null;
+  let batch: Awaited<ReturnType<typeof filesOf>>[] = [];
   for (let n = 1; n <= chosen.length; n += 1) {
+    const at = (n - 1) % READ_AT_ONCE;
+    // the next companies are read together, the rows keep the order of the feed
+    if (at === 0) batch = await Promise.all(chosen.slice(n - 1, n - 1 + READ_AT_ONCE).map((c) => filesOf(io, c)));
     const company = chosen[n - 1]!;
-    const dataFile = text(company.dataFile);
-    const meta = dataFile ? ((await readInput(io, 'Stocks', `api/stocks/${dataFile}`)) ?? null) : null;
-    const days = dataFile && meta ? await daysOf(io, dataFile, meta) : [];
+    const { meta, days } = batch[at]!;
     const { row, values, levels, rating, doc } = coverageOf(company, meta, days);
     rows.push(row);
     valueRows.push(values);
