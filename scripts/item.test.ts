@@ -1,7 +1,7 @@
 /// <reference types="bun" />
 /// <reference types="node" />
 // The tests of the item of this repo (scripts/item.ts and scripts/fields.ts): its name, the tickers of a run, the coverage row and
-// the ticker document of one company, the field table against README.md, and a run without inputs. Only made-up inputs
+// the ticker document of one company, the field table against README.md, and a run without inputs. Inputs are made up, except the published years of PSMT, CMP and AAPL in the tax rate test
 import { describe, expect, test } from 'bun:test';
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -268,6 +268,41 @@ describe('rating', () => {
     expect(by(ratingOf('DEMO', docOf([], loss))).epsGrowthLy).toBeNull();
     const noTax = years(6).map((a) => ({ ...a, taxRate: null as unknown as number }));
     expect(by(ratingOf('DEMO', docOf([], noTax)))).toMatchObject({ roce5y: null, roic5y: null, roe5y: 20, netMargin5y: 10 });
+  });
+
+  test('a tax rate of 0 or 0.5 is used as it is, one below 0 or above 0.5 counts as 0.21', () => {
+    const at = (taxRate: number) => by(ratingOf('DEMO', docOf([], years(5).map((a) => ({ ...a, taxRate })))));
+    expect(at(0)).toMatchObject({ roce5y: 20, roic5y: 25 }); // 200 / 1000, 200 / 800
+    expect(at(0.5)).toMatchObject({ roce5y: 10, roic5y: 12.5 });
+    for (const rate of [-0.01, 0.51, 167.5]) expect(at(rate)).toMatchObject({ roce5y: 15.8, roic5y: 19.75 }); // 200 x 0.79
+  });
+
+  test('published years of PSMT, CMP (one-off tax rates) and AAPL (none)', () => {
+    // end, operating income, assets, current liabilities, debt, equity, cash, tax rate
+    type Year = [string, number, number, number, number, number, number, number];
+    const of = (rows: Year[]) => by(ratingOf('DEMO', docOf([], rows.map(([end, operatingIncome, assets, currentLiabilities, debt, equity, cash, taxRate]) =>
+      ({ ...years(1)[0]!, end, operatingIncome, assets, currentLiabilities, debt, equity, cash, taxRate })))));
+    expect(of([
+      ['2026-08-31', 261017000, 2602927000, 854792000, 169406000, 1455350000, 332201000, 0.26839058753260897],
+      ['2025-08-31', 232510000, 2269157000, 726271000, 198883000, 1247372000, 314210000, 0.28386231343644974],
+      ['2024-08-31', 220944000, 2022694000, 680148000, 138367000, 1122965000, 225529000, 638.9591836734694],
+      ['2023-08-31', 184516000, 2005608000, 634477000, 148359000, 1107043000, 331065000, 0.3542972974570211],
+      ['2022-08-31', 167066000, 1808400000, 579456000, 147879000, 991073000, 248870000, 0.3315283753460213],
+    ])).toMatchObject({ roce5y: 10.5, roic5y: 14.35 });
+    expect(of([
+      ['2026-09-30', 115900000, 1399200000, 253700000, 767200000, 259600000, 18600000, 0.6031746031746031],
+      ['2025-09-30', 25300000, 1519400000, 265600000, 832200000, 234100000, 59700000, 0.2557],
+      ['2024-09-30', -116800000, 1640100000, 217000000, 917500000, 316600000, 20200000, 0.2563],
+      ['2023-09-30', 77400000, 1816900000, 274600000, 805300000, 521000000, 38700000, 0.6195652173913043],
+      ['2022-09-30', 45400000, 1652400000, 233000000, 947600000, 265200000, 46100000, 167.5],
+    ])).toMatchObject({ roce5y: 1.98, roic5y: 2.32 });
+    expect(of([
+      ['2026-09-26', 158063000000, 404548000000, 169915000000, 80111000000, 112093000000, 56722000000, 0.169947939235228],
+      ['2025-09-27', 133050000000, 359241000000, 165631000000, 98657000000, 73733000000, 54697000000, 0.15610002335586043],
+      ['2024-09-28', 123216000000, 364980000000, 176392000000, 106629000000, 56950000000, 65171000000, 0.24091185164189982],
+      ['2023-09-30', 114301000000, 352583000000, 145308000000, 111088000000, 62146000000, 61555000000, 0.14719174228036858],
+      ['2022-09-24', 119437000000, 352755000000, 153982000000, 120069000000, 50672000000, 48304000000, 0.16204461684424407],
+    ])).toMatchObject({ roce5y: 52.18, roic5y: 91.26 });
   });
 
   test('no tables at all: ten nulls, and coverageOf gives the same row as the ticker document', () => {
