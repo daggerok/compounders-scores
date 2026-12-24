@@ -224,6 +224,9 @@ describe('build', () => {
   });
 });
 
+/** The rating of the made-up company at a price date, by default one soon after its newest quarter */
+const rate = (doc: Record<string, unknown>, priceAsOf: string | null = '2026-12-10') => ratingOf('DEMO', doc, priceAsOf);
+
 describe('rating', () => {
   const years = (n: number) => Array.from({ length: n }, (_, i) => ({ end: `${2025 - i}-12-31`, revenue: 1000, grossProfit: 500, netIncome: 100, eps: i === 0 ? 1.1 : 1, fcf: 150, assets: 2000, currentLiabilities: 1000, debt: 400, equity: 500, cash: 100, taxRate: 0.2, operatingIncome: 200 }));
   const quarter = (end: string, income: number, epsDiluted: number | null = null) => ({ end, revenue: 250, netIncome: income, capex: 10, sharesDiluted: 100, epsDiluted });
@@ -243,7 +246,7 @@ describe('rating', () => {
 
   test('made-up Demo company: every number by hand', () => {
     const q = ends.map((e, i) => quarter(e, i < 4 ? 30 : 25, i < 4 ? 0.3 : 0.25));
-    expect(by(ratingOf('DEMO', docOf(q)))).toEqual({
+    expect(by(rate(docOf(q)))).toEqual({
       ticker: 'DEMO',
       epsGrowthTtm: 20, // (4 x 0.30) / (4 x 0.25) - 1, diluted EPS of the quarters
       epsGrowthLy: 10, // 1.1 / 1
@@ -260,18 +263,36 @@ describe('rating', () => {
 
   test('gaps are null: no quarters in a row, four quarters only, fewer than five years, a loss a year ago, no tax rate', () => {
     const four = ends.slice(0, 4).map((e) => quarter(e, 30));
-    expect(by(ratingOf('DEMO', docOf(four)))).toMatchObject({ epsGrowthTtm: null, netMarginTtm: 12, capexToRevenueTtm: 4 });
+    expect(by(rate(docOf(four)))).toMatchObject({ epsGrowthTtm: null, netMarginTtm: 12, capexToRevenueTtm: 4 });
     const hole = [ends[0]!, ends[1]!, ends[3]!, ends[4]!].map((e) => quarter(e, 30));
-    expect(by(ratingOf('DEMO', docOf(hole)))).toMatchObject({ netMarginTtm: null, capexToRevenueTtm: null });
-    expect(by(ratingOf('DEMO', docOf([], years(4))))).toMatchObject({ netMargin5y: null, roce5y: null, roe5y: null, roic5y: null, epsGrowthLy: 10 });
+    expect(by(rate(docOf(hole)))).toMatchObject({ netMarginTtm: null, capexToRevenueTtm: null });
+    expect(by(rate(docOf([], years(4))))).toMatchObject({ netMargin5y: null, roce5y: null, roe5y: null, roic5y: null, epsGrowthLy: 10 });
     const loss = years(6); loss[1]!.eps = -1;
-    expect(by(ratingOf('DEMO', docOf([], loss))).epsGrowthLy).toBeNull();
+    expect(by(rate(docOf([], loss))).epsGrowthLy).toBeNull();
     const noTax = years(6).map((a) => ({ ...a, taxRate: null as unknown as number }));
-    expect(by(ratingOf('DEMO', docOf([], noTax)))).toMatchObject({ roce5y: null, roic5y: null, roe5y: 20, netMargin5y: 10 });
+    expect(by(rate(docOf([], noTax)))).toMatchObject({ roce5y: null, roic5y: null, roe5y: 20, netMargin5y: 10 });
+  });
+
+  test('the last 12 months are null when the newest quarter ended more than 200 days before the price date', () => {
+    const q = ends.map((e, i) => quarter(e, i < 4 ? 30 : 25, i < 4 ? 0.3 : 0.25));
+    const at = (doc: Record<string, unknown>, priceAsOf: string | null) => by(rate(doc, priceAsOf));
+    const full = { epsGrowthTtm: 20, netMarginTtm: 12, capexToRevenueTtm: 4 }, none = { epsGrowthTtm: null, netMarginTtm: null, capexToRevenueTtm: null };
+    expect(at(docOf(q), '2026-10-30')).toMatchObject(full);
+    expect(at(docOf(q), '2027-04-18')).toMatchObject(full); // 2026-09-30 + 200 days
+    expect(at(docOf(q), '2027-04-19')).toMatchObject({ ...none, netMargin5y: 10, epsGrowthLy: 10 }); // the yearly numbers stay
+    expect(at(docOf(q), null)).toMatchObject(none);
+    // the published quarters of FRO end in June 2014
+    const fro = docOf(['2014-06-30', '2014-03-31', '2013-12-31', '2013-09-30'].map((e) => quarter(e, 30)));
+    expect(at(fro, '2026-12-23')).toMatchObject(none);
+    const company: Company = { ticker: 'DEMO', asOfDate: '2026-12-23' };
+    const columns = (rows: ReturnType<typeof quarter>[]) => Object.fromEntries(QUARTER_FIELDS.map((f) => [f, rows.map((r) => (r as Record<string, unknown>)[f] ?? null)]));
+    const margin = (rows: ReturnType<typeof quarter>[]) => by(coverageOf(company, { fundamentals: { sec: { currency: 'USD', quarters: columns(rows) } } }, []).rating).netMarginTtm;
+    expect(margin(q)).toBe(12);
+    expect(margin(q.slice(4))).toBeNull(); // ends 2025-09-30
   });
 
   test('a tax rate of 0 or 0.5 is used as it is, one below 0 or above 0.5 counts as 0.21', () => {
-    const at = (taxRate: number) => by(ratingOf('DEMO', docOf([], years(5).map((a) => ({ ...a, taxRate })))));
+    const at = (taxRate: number) => by(rate(docOf([], years(5).map((a) => ({ ...a, taxRate })))));
     expect(at(0)).toMatchObject({ roce5y: 20, roic5y: 25 }); // 200 / 1000, 200 / 800
     expect(at(0.5)).toMatchObject({ roce5y: 10, roic5y: 12.5 });
     for (const rate of [-0.01, 0.51, 167.5]) expect(at(rate)).toMatchObject({ roce5y: 15.8, roic5y: 19.75 }); // 200 x 0.79
@@ -280,7 +301,7 @@ describe('rating', () => {
   test('published years of PSMT, CMP (one-off tax rates) and AAPL (none)', () => {
     // end, operating income, assets, current liabilities, debt, equity, cash, tax rate
     type Year = [string, number, number, number, number, number, number, number];
-    const of = (rows: Year[]) => by(ratingOf('DEMO', docOf([], rows.map(([end, operatingIncome, assets, currentLiabilities, debt, equity, cash, taxRate]) =>
+    const of = (rows: Year[]) => by(rate(docOf([], rows.map(([end, operatingIncome, assets, currentLiabilities, debt, equity, cash, taxRate]) =>
       ({ ...years(1)[0]!, end, operatingIncome, assets, currentLiabilities, debt, equity, cash, taxRate })))));
     expect(of([
       ['2026-08-31', 261017000, 2602927000, 854792000, 169406000, 1455350000, 332201000, 0.26839058753260897],
@@ -306,10 +327,10 @@ describe('rating', () => {
   });
 
   test('no tables at all: ten nulls, and coverageOf gives the same row as the ticker document', () => {
-    expect(ratingOf('DEMO', {})).toEqual(['DEMO', ...RATING_FIELDS.slice(1).map(() => null)]);
+    expect(rate({})).toEqual(['DEMO', ...RATING_FIELDS.slice(1).map(() => null)]);
     const company: Company = { ticker: 'DEMO', name: 'Demo Two', asOfDate: '2026-12-10', dataFile: 'companies/DEMO/meta.json' };
     const got = coverageOf(company, { fundamentals: { annual: years(6) } }, []);
-    expect(got.rating).toEqual(ratingOf('DEMO', got.doc));
+    expect(got.rating).toEqual(rate(got.doc));
     expect(by(got.rating)).toMatchObject({ netMargin5y: 10, roe5y: 20 });
   });
 });
@@ -321,7 +342,7 @@ describe('rating: epsGrowthTtm from diluted EPS (as TradingView)', () => {
     quarters: { fields: QUARTER_FIELDS, rows: quarters.map((q) => QUARTER_FIELDS.map((f) => (q as Record<string, unknown>)[f] ?? null)) },
     fiscalYears: { fields: FISCAL_YEAR_FIELDS, rows: years.map((y) => FISCAL_YEAR_FIELDS.map((f) => (y as Record<string, unknown>)[f] ?? null)) },
   });
-  const growth = (d: Record<string, unknown>): unknown => ratingOf('DEMO', d)[RATING_FIELDS.indexOf('epsGrowthTtm')];
+  const growth = (d: Record<string, unknown>): unknown => rate(d)[RATING_FIELDS.indexOf('epsGrowthTtm')];
   // newest first; Demo fiscal year ends on 30 September, the newest quarter is a fourth one without its own EPS
   const ends = ['2026-09-30', '2026-06-30', '2026-03-31', '2025-12-31', '2025-09-30', '2025-06-30', '2025-03-31', '2024-12-31'];
 

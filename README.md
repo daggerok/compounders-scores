@@ -67,13 +67,13 @@ A field has the same name here, in the column of accounts and in the screener of
 | `priceAsOf` | coverage | Price date | asOfDate of the company in the Stocks feed |
 | `gaps` | coverage | Data gaps | ids of GAP_DEFS that hold for the ticker |
 | `ticker` | rating | Ticker | ticker as in the Stocks feed |
-| `epsGrowthTtm` | rating | EPS growth TTM | (diluted EPS of the last 4 quarters / diluted EPS of the 4 quarters a year before - 1) × 100, as TradingView does; quarter EPS = epsDiluted of the quarter, a fourth quarter without its own value = epsDiluted of the fiscal year - the first three quarters of that year; null without 8 quarters in a row with EPS or when the earlier EPS is not above 0 |
+| `epsGrowthTtm` | rating | EPS growth TTM | (diluted EPS of the last 4 quarters / diluted EPS of the 4 quarters a year before - 1) × 100, as TradingView does; quarter EPS = epsDiluted of the quarter, a fourth quarter without its own value = epsDiluted of the fiscal year - the first three quarters of that year; null without 8 quarters in a row with EPS or when the earlier EPS is not above 0; null when the newest quarter ended more than 200 days before the price date |
 | `epsGrowthLy` | rating | EPS growth last year | (annual EPS of the latest fiscal year / annual EPS of the year before - 1) × 100; null when the earlier EPS is not above 0 |
-| `netMarginTtm` | rating | Net profit margin TTM | net income / revenue × 100 over the last 4 quarters in a row |
+| `netMarginTtm` | rating | Net profit margin TTM | net income / revenue × 100 over the last 4 quarters in a row; null when the newest quarter ended more than 200 days before the price date |
 | `netMargin5y` | rating | Net profit margin 5Y | sum of net income of the last 5 fiscal years / sum of their revenue × 100 |
 | `grossMargin5y` | rating | Gross margin 5Y | sum of gross profit of the last 5 fiscal years / sum of their revenue × 100 |
 | `fcfMargin5y` | rating | Free cash flow margin 5Y | sum of free cash flow of the last 5 fiscal years / sum of their revenue × 100 |
-| `capexToRevenueTtm` | rating | CapEx intensity TTM | capital expenditures / revenue × 100 over the last 4 quarters in a row |
+| `capexToRevenueTtm` | rating | CapEx intensity TTM | capital expenditures / revenue × 100 over the last 4 quarters in a row; null when the newest quarter ended more than 200 days before the price date |
 | `roce5y` | rating | ROCE 5Y average | mean over the last 5 fiscal years of operating income × (1 - tax rate) / (total assets - current liabilities) × 100 (a tax rate below 0 or above 0.5 counts as 0.21) |
 | `roe5y` | rating | ROE 5Y average | mean over the last 5 fiscal years of net income / equity × 100 (equity above 0) |
 | `roic5y` | rating | ROIC 5Y average | mean over the last 5 fiscal years of operating income × (1 - tax rate) / (debt + equity - cash) × 100, each by its year end (a tax rate below 0 or above 0.5 counts as 0.21) |
@@ -116,10 +116,10 @@ A field has the same name here, in the column of accounts and in the screener of
 | `minorityInterest` | tickers.quarters | minorityInterest | column minorityInterest of fundamentals.sec.quarters of the Stocks file |
 | `preferredStock` | tickers.quarters | preferredStock | column preferredStock of fundamentals.sec.quarters of the Stocks file |
 | `ticker` | values | Ticker | ticker as in the Stocks feed |
-| `peOwn` | values | P/E on SEC 12 months | last price × diluted weighted shares of the latest known quarter or fiscal year / 12-month net income |
-| `pFcfOwn` | values | P/FCF on SEC 12 months | last price × diluted weighted shares of the latest known quarter or fiscal year / 12-month (CFO - capex) |
-| `evEbit` | values | EV/EBIT | (last price × diluted weighted shares + debt + minority interest + preferred stock - cash - short-term investments) / 12-month operating income |
-| `evSales` | values | EV/Sales | (last price × diluted weighted shares + debt + minority interest + preferred stock - cash - short-term investments) / 12-month revenue |
+| `peOwn` | values | P/E on SEC 12 months | last price × diluted weighted shares of the latest known quarter or fiscal year / 12-month net income; null when the newest quarter of the 12 months ended more than 200 days before the last close |
+| `pFcfOwn` | values | P/FCF on SEC 12 months | last price × diluted weighted shares of the latest known quarter or fiscal year / 12-month (CFO - capex); null when the newest quarter of the 12 months ended more than 200 days before the last close |
+| `evEbit` | values | EV/EBIT | (last price × diluted weighted shares + debt + minority interest + preferred stock - cash - short-term investments) / 12-month operating income; null when the newest quarter of the 12 months ended more than 200 days before the last close |
+| `evSales` | values | EV/Sales | (last price × diluted weighted shares + debt + minority interest + preferred stock - cash - short-term investments) / 12-month revenue; null when the newest quarter of the 12 months ended more than 200 days before the last close |
 | `pePct10y` | values | P/E percentile in 10 years | share of the monthly P/E values of the last 10 years below today's × 100 |
 | `peVsMedian10y` | values | P/E to own 10-year median | today's P/E / median of the monthly P/E values of the last 10 years |
 | `peExpensiveShare10y` | values | Months with P/E above 25 in 10 years | share of the monthly P/E values of the last 10 years above 25 × 100 |

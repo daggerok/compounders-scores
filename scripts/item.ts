@@ -162,7 +162,7 @@ export function coverageOf(company: Company, meta: unknown, days: Day[]): { row:
     monthly10y: { fields: MONTHLY_FIELDS, rows: months.filter((m) => m.date.slice(0, 7) < lastMonth).map((m) => [m.date, m.close, ...MULTIPLES.map((k) => round2(multiples[m.date]?.[k] ?? null))]) },
   };
   const values = valuesOf(company, meta, days);
-  return { row, values, levels: levelsOf(company, values), rating: ratingOf(company.ticker, doc), doc };
+  return { row, values, levels: levelsOf(company, values), rating: ratingOf(company.ticker, doc, text(company.asOfDate)), doc };
 }
 
 /** A file the Stocks feed names. It is always published, so one that is not there fails the run: an empty row would replace good values */
