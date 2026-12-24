@@ -1,7 +1,7 @@
 {"schemaVersion": 1, "dataset": "compounders-scores", "detail": "tickers", "key": "SPMC",
 "source": {"stocksFile":"https://daggerok.github.io/Stocks/api/stocks/companies/SPMC/meta.json","currency":null,"annualForm":null,"taxonomy":null},
 "gaps": ["noSecLayer","monthEndsBelow96"],
-"annual": {"fields":["end","revenue","grossProfit","operatingIncome","netIncome","eps","operatingCashFlow","capex","fcf","assets","currentLiabilities","debt","equity","cash","taxRate"],"rows":[["2026-03-31",null,null,null,-126225354,null,6729628,null,6729628,374527384,null,60000000,198698027,null,0],["2023-12-31",null,null,null,63597975,null,-106378265,null,-106378265,303211603,null,null,294165053,null,0.21]]},
+"annual": {"fields":["end","revenue","grossProfit","operatingIncome","netIncome","eps","operatingCashFlow","capex","fcf","assets","currentLiabilities","debt","equity","cash","taxRate"],"rows":[["2026-03-31",null,null,null,-126225354,null,6729628,null,6729628,374527384,null,60000000,198698027,null,0],["2023-12-31",64390376,null,null,63597975,null,-106378265,null,-106378265,303211603,null,null,294165053,null,0.21]]},
 "fiscalYears": {"fields":["end","revenue","netIncome","operatingIncome","epsDiluted","sharesDiluted","buybacks","dividendsPaid","interestExpense"],"rows":[]},
 "quarters": {"fields":["end","start","revenue","netIncome","operatingIncome","cfo","capex","epsDiluted","sharesDiluted","debt","cash","shortTermInvestments","minorityInterest","preferredStock"],"rows":[]},
 "yearly10y": {"fields":["end","revenueChangePct","operatingIncomeChangePct"],"rows":[["2026-03-31",null,null]]},

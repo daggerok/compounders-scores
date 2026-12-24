@@ -1,7 +1,7 @@
 {"schemaVersion": 1, "dataset": "compounders-scores", "detail": "tickers", "key": "RPGL",
 "source": {"stocksFile":"https://daggerok.github.io/Stocks/api/stocks/companies/RPGL/meta.json","currency":null,"annualForm":null,"taxonomy":null},
 "gaps": ["noSecLayer","monthEndsBelow96"],
-"annual": {"fields":["end","revenue","grossProfit","operatingIncome","netIncome","eps","operatingCashFlow","capex","fcf","assets","currentLiabilities","debt","equity","cash","taxRate"],"rows":[["2025-06-30",null,2384145,468892,360541,null,1353893,480618,873275,8572497,3704464,993695,4868033,137,0.14],["2024-06-30",null,null,null,null,null,null,null,null,null,null,null,null,null,0.003]]},
+"annual": {"fields":["end","revenue","grossProfit","operatingIncome","netIncome","eps","operatingCashFlow","capex","fcf","assets","currentLiabilities","debt","equity","cash","taxRate"],"rows":[["2025-06-30",3010817,2384145,468892,360541,null,1353893,480618,873275,8572497,3704464,993695,4868033,137,0.14],["2024-06-30",null,null,null,null,null,null,null,null,null,null,null,null,null,0.003]]},
 "fiscalYears": {"fields":["end","revenue","netIncome","operatingIncome","epsDiluted","sharesDiluted","buybacks","dividendsPaid","interestExpense"],"rows":[]},
 "quarters": {"fields":["end","start","revenue","netIncome","operatingIncome","cfo","capex","epsDiluted","sharesDiluted","debt","cash","shortTermInvestments","minorityInterest","preferredStock"],"rows":[]},
 "yearly10y": {"fields":["end","revenueChangePct","operatingIncomeChangePct"],"rows":[["2025-06-30",null,null]]},

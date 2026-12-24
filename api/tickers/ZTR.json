@@ -1,7 +1,7 @@
 {"schemaVersion": 1, "dataset": "compounders-scores", "detail": "tickers", "key": "ZTR",
 "source": {"stocksFile":"https://daggerok.github.io/Stocks/api/stocks/companies/ZTR/meta.json","currency":null,"annualForm":null,"taxonomy":null},
 "gaps": ["noSecLayer"],
-"annual": {"fields":["end","revenue","grossProfit","operatingIncome","netIncome","eps","operatingCashFlow","capex","fcf","assets","currentLiabilities","debt","equity","cash","taxRate"],"rows":[["2025-11-30",null,null,null,43614000,null,73093000,null,73093000,569206000,null,164900000,401824000,null,0.21]]},
+"annual": {"fields":["end","revenue","grossProfit","operatingIncome","netIncome","eps","operatingCashFlow","capex","fcf","assets","currentLiabilities","debt","equity","cash","taxRate"],"rows":[["2025-11-30",46091000,null,null,43614000,null,73093000,null,73093000,569206000,null,164900000,401824000,null,0.21]]},
 "fiscalYears": {"fields":["end","revenue","netIncome","operatingIncome","epsDiluted","sharesDiluted","buybacks","dividendsPaid","interestExpense"],"rows":[]},
 "quarters": {"fields":["end","start","revenue","netIncome","operatingIncome","cfo","capex","epsDiluted","sharesDiluted","debt","cash","shortTermInvestments","minorityInterest","preferredStock"],"rows":[]},
 "yearly10y": {"fields":["end","revenueChangePct","operatingIncomeChangePct"],"rows":[]},

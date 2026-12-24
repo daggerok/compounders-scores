@@ -1,7 +1,7 @@
 {"schemaVersion": 1, "dataset": "compounders-scores", "detail": "tickers", "key": "HERZ",
 "source": {"stocksFile":"https://daggerok.github.io/Stocks/api/stocks/companies/HERZ/meta.json","currency":null,"annualForm":null,"taxonomy":null},
 "gaps": ["noSecLayer"],
-"annual": {"fields":["end","revenue","grossProfit","operatingIncome","netIncome","eps","operatingCashFlow","capex","fcf","assets","currentLiabilities","debt","equity","cash","taxRate"],"rows":[["2026-06-30",null,null,null,-278715,null,5364506,null,5364506,39467418,null,null,39213808,null,0],["2024-06-30",null,null,null,1640201,null,null,null,null,51313638,null,null,49045919,null,0.21],["2023-06-30",null,null,null,7839466,null,null,null,null,35683287,null,null,35575592,null,0.21]]},
+"annual": {"fields":["end","revenue","grossProfit","operatingIncome","netIncome","eps","operatingCashFlow","capex","fcf","assets","currentLiabilities","debt","equity","cash","taxRate"],"rows":[["2026-06-30",1006122,null,null,-278715,null,5364506,null,5364506,39467418,null,null,39213808,null,0],["2024-06-30",null,null,null,1640201,null,null,null,null,51313638,null,null,49045919,null,0.21],["2023-06-30",null,null,null,7839466,null,null,null,null,35683287,null,null,35575592,null,0.21]]},
 "fiscalYears": {"fields":["end","revenue","netIncome","operatingIncome","epsDiluted","sharesDiluted","buybacks","dividendsPaid","interestExpense"],"rows":[]},
 "quarters": {"fields":["end","start","revenue","netIncome","operatingIncome","cfo","capex","epsDiluted","sharesDiluted","debt","cash","shortTermInvestments","minorityInterest","preferredStock"],"rows":[]},
 "yearly10y": {"fields":["end","revenueChangePct","operatingIncomeChangePct"],"rows":[["2026-06-30",null,null],["2024-06-30",null,null]]},

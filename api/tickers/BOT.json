@@ -1,7 +1,7 @@
 {"schemaVersion": 1, "dataset": "compounders-scores", "detail": "tickers", "key": "BOT",
 "source": {"stocksFile":"https://daggerok.github.io/Stocks/api/stocks/companies/BOT/meta.json","currency":null,"annualForm":null,"taxonomy":null},
 "gaps": ["noSecLayer","monthEndsBelow96"],
-"annual": {"fields":["end","revenue","grossProfit","operatingIncome","netIncome","eps","operatingCashFlow","capex","fcf","assets","currentLiabilities","debt","equity","cash","taxRate"],"rows":[["2026-08-31",null,null,null,1590927,null,-196684034,null,-196684034,279571363,null,null,275884911,null,0.295023],["2025-08-31",null,null,null,null,null,null,null,null,56732047,null,null,56381880,null,null]]},
+"annual": {"fields":["end","revenue","grossProfit","operatingIncome","netIncome","eps","operatingCashFlow","capex","fcf","assets","currentLiabilities","debt","equity","cash","taxRate"],"rows":[["2026-08-31",7083123,null,null,1590927,null,-196684034,null,-196684034,279571363,null,null,275884911,null,0.295023],["2025-08-31",null,null,null,null,null,null,null,null,56732047,null,null,56381880,null,null]]},
 "fiscalYears": {"fields":["end","revenue","netIncome","operatingIncome","epsDiluted","sharesDiluted","buybacks","dividendsPaid","interestExpense"],"rows":[]},
 "quarters": {"fields":["end","start","revenue","netIncome","operatingIncome","cfo","capex","epsDiluted","sharesDiluted","debt","cash","shortTermInvestments","minorityInterest","preferredStock"],"rows":[]},
 "yearly10y": {"fields":["end","revenueChangePct","operatingIncomeChangePct"],"rows":[["2026-08-31",null,null]]},
