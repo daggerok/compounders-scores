@@ -44,7 +44,7 @@ themselves come in the part `values` (26 numbers a ticker, computed from the ser
 `api/index.json` -> the parts `coverage` (`api/coverage.json`, one row a ticker, sorted by `ticker`, one row a line; its field
 `file` names the ticker file) and `values` (`api/values.json`, one row a ticker, the 26 values) and `levels` (`api/levels.json`, one row a ticker, the nine levels; `meta.defs` of the index holds the nine definitions in the shape of `defs` of `criteria.json` of Stocks: icon, id, group, reads, range, name, tip, levels text). Numbers that depend on the price live only in `values` and `levels` -> `api/tickers/<T>.json`. A ticker file holds `source` (the Stocks file, its currency, annual
 form and taxonomy), `gaps` and five tables `annual`, `fiscalYears`, `quarters`, `yearly10y`, `monthly10y`, each as `fields` and `rows`
-(newest first as in Stocks, so is `yearly10y` (up to 10 yearly changes of revenue and operating income); `monthly10y` oldest first, only closed months). It holds no run time, price or price date: a ticker
+(newest first as in Stocks, so is `yearly10y` (up to 10 yearly changes of revenue and operating income); `monthly10y` oldest first, only closed months). A foreign company with annual reports only may also have `yahooTtm` (its last 12 months from Yahoo). It holds no run time, price or price date: a ticker
 file changes only when the filings change or a month closes. The same table is `meta.fields` of `api/index.json` and the
 source of the hints of the apps. In `meta.fields` the `name` and the `formula` of a field are `{ en, ru }` texts
 
@@ -69,11 +69,11 @@ A field has the same name here, in the column of accounts and in the screener of
 | `ticker` | rating | Ticker | ticker as in the Stocks feed |
 | `epsGrowthTtm` | rating | EPS growth TTM | (diluted EPS of the last 4 quarters / diluted EPS of the 4 quarters a year before - 1) × 100, as TradingView does; quarter EPS = epsDiluted of the quarter, a fourth quarter without its own value = epsDiluted of the fiscal year - the first three quarters of that year; null without 8 quarters in a row with EPS or when the earlier EPS is not above 0; null when the newest quarter ended more than 200 days before the price date |
 | `epsGrowthLy` | rating | EPS growth last year | (annual EPS of the latest fiscal year / annual EPS of the year before - 1) × 100; null when the earlier EPS is not above 0 |
-| `netMarginTtm` | rating | Net profit margin TTM | net income / revenue × 100 over the last 4 quarters in a row; null when the newest quarter ended more than 200 days before the price date |
+| `netMarginTtm` | rating | Net profit margin TTM | net income / revenue × 100 over the last 4 quarters in a row, for a foreign company with annual reports only the 12 months of Yahoo; null when the newest quarter ended more than 200 days before the price date |
 | `netMargin5y` | rating | Net profit margin 5Y | sum of net income of the last 5 fiscal years / sum of their revenue × 100 |
 | `grossMargin5y` | rating | Gross margin 5Y | sum of gross profit of the last 5 fiscal years / sum of their revenue × 100 |
 | `fcfMargin5y` | rating | Free cash flow margin 5Y | sum of free cash flow of the last 5 fiscal years / sum of their revenue × 100 |
-| `capexToRevenueTtm` | rating | CapEx intensity TTM | capital expenditures / revenue × 100 over the last 4 quarters in a row; null when the newest quarter ended more than 200 days before the price date |
+| `capexToRevenueTtm` | rating | CapEx intensity TTM | capital expenditures / revenue × 100 over the last 4 quarters in a row, for a foreign company with annual reports only the 12 months of Yahoo; null when the newest quarter ended more than 200 days before the price date |
 | `roce5y` | rating | ROCE 5Y average | mean over the last 5 fiscal years of operating income × (1 - tax rate) / (total assets - current liabilities) × 100 (a tax rate below 0 or above 0.5 counts as 0.21) |
 | `roe5y` | rating | ROE 5Y average | mean over the last 5 fiscal years of net income / equity × 100 (equity above 0) |
 | `roic5y` | rating | ROIC 5Y average | mean over the last 5 fiscal years of operating income × (1 - tax rate) / (debt + equity - cash) × 100, each by its year end (a tax rate below 0 or above 0.5 counts as 0.21) |
