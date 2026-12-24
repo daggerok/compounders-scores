@@ -26,7 +26,7 @@
   "author": "Maksim Kostromin / GitHub: daggerok",
   "license": "MIT",
   "dependencies": {
-    "scores-core": "github:daggerok/scores-core#d09f07add6695c07e6905335be8af32acb85f938",
+    "scores-core": "github:daggerok/scores-core#5d9a6c95ecad54b5801bca62db1f13409f911eb3",
     "stocks": "github:daggerok/Stocks#495ecf87b65d7074372274bcd689acd90e7c8b1b"
   },
   "devDependencies": {
