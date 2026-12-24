@@ -77,8 +77,12 @@ export function ratingOf(ticker: string, doc: Doc): (string | number | null)[] {
   const netMarginTtm = ttm ? ratio(sum(col(q4, 'netIncome')), sum(col(q4, 'revenue'))) : null;
   const capexToRevenueTtm = ttm ? ratio(sum(col(q4, 'capex')), sum(col(q4, 'revenue'))) : null;
   // return on capital of one fiscal year: ROCE = operating income x (1 - tax) / (assets - current liabilities); ROIC = the same income / (debt + equity - cash); ROE = net income / equity
+  // a tax rate below 0 or above 0.5 is a one-off of that year and counts as 0.21, the bounds of roicYear in Stocks (behind roicMin10y); a missing rate stays null
   const perYear = (f: (r: Rec) => number | null): number | null => (y5 ? mean(y5.map(f)) : null);
-  const nopat = (r: Rec): number | null => (num(r.operatingIncome) !== null && num(r.taxRate) !== null ? (r.operatingIncome as number) * (1 - (r.taxRate as number)) : null);
+  const nopat = (r: Rec): number | null => {
+    const income = num(r.operatingIncome), tax = num(r.taxRate);
+    return income === null || tax === null ? null : income * (1 - (tax >= 0 && tax <= 0.5 ? tax : 0.21));
+  };
   const cap = (a: number | null, b: number | null): number | null => (a === null || b === null ? null : a - b);
   const out: (number | null)[] = [
     ttm && prevRow ? growth(sum(epsQ.slice(0, 4)), sum(epsQ.slice(4, 8))) : null,
