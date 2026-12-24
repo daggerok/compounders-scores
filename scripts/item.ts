@@ -161,6 +161,8 @@ export function coverageOf(company: Company, meta: unknown, days: Day[]): { row:
     yearly10y: { fields: YEARLY_FIELDS, rows: yearly },
     monthly10y: { fields: MONTHLY_FIELDS, rows: months.filter((m) => m.date.slice(0, 7) < lastMonth).map((m) => [m.date, m.close, ...MULTIPLES.map((k) => round2(multiples[m.date]?.[k] ?? null))]) },
   };
+  const yahooTtm = record(fundamentals?.yahooTtm);
+  if (yahooTtm) doc.yahooTtm = yahooTtm; // only the companies that have it, the other files stay as they are
   const values = valuesOf(company, meta, days);
   return { row, values, levels: levelsOf(company, values), rating: ratingOf(company.ticker, doc, text(company.asOfDate)), doc };
 }

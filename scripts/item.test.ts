@@ -261,6 +261,18 @@ describe('rating', () => {
     });
   });
 
+  test('an annual-only foreign company takes the 12 months of Yahoo; four SEC quarters win, an old period or a missing block is null', () => {
+    const yahooTtm = { end: '2026-09-30', currency: 'EUR', revenue: 2000, netIncome: 680, capex: 88 };
+    expect(by(rate({ ...docOf([]), yahooTtm }))).toMatchObject({ epsGrowthTtm: null, netMarginTtm: 34, capexToRevenueTtm: 4.4 });
+    expect(by(rate({ ...docOf([]), yahooTtm: { ...yahooTtm, capex: null } }))).toMatchObject({ netMarginTtm: 34, capexToRevenueTtm: null });
+    expect(by(rate({ ...docOf(ends.slice(0, 4).map((e) => quarter(e, 30))), yahooTtm }))).toMatchObject({ netMarginTtm: 12, capexToRevenueTtm: 4 });
+    expect(by(rate({ ...docOf([]), yahooTtm: { ...yahooTtm, end: '2025-12-31' } }))).toMatchObject({ netMarginTtm: null, capexToRevenueTtm: null });
+    expect(by(rate(docOf([])))).toMatchObject({ netMarginTtm: null, capexToRevenueTtm: null });
+    const demo = { ticker: 'DEMO', asOfDate: '2026-12-10' };
+    expect(coverageOf(demo, { fundamentals: { yahooTtm } }, []).doc.yahooTtm).toEqual(yahooTtm);
+    expect('yahooTtm' in coverageOf(demo, { fundamentals: {} }, []).doc).toBe(false);
+  });
+
   test('gaps are null: no quarters in a row, four quarters only, fewer than five years, a loss a year ago, no tax rate', () => {
     const four = ends.slice(0, 4).map((e) => quarter(e, 30));
     expect(by(rate(docOf(four)))).toMatchObject({ epsGrowthTtm: null, netMarginTtm: 12, capexToRevenueTtm: 4 });

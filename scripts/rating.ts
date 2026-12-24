@@ -79,8 +79,12 @@ export function ratingOf(ticker: string, doc: Doc, priceAsOf: string | null): (s
   const prevRow = inARow(q8) && days(q4[0]!.end, q8[0]!.end) >= 330 && days(q4[0]!.end, q8[0]!.end) <= 400;
   const col = (rows: Rec[], k: string): (number | null)[] => rows.map((r) => num(r[k]));
   const y5 = five(annual);
-  const netMarginTtm = ttm ? ratio(sum(col(q4, 'netIncome')), sum(col(q4, 'revenue'))) : null;
-  const capexToRevenueTtm = ttm ? ratio(sum(col(q4, 'capex')), sum(col(q4, 'revenue'))) : null;
+  // an annual-only foreign filer has no quarters: its last 12 months are the checked Yahoo amounts Stocks keeps apart; four SEC quarters always win
+  const yahoo = (doc.yahooTtm ?? null) as Rec | null;
+  const last12 = ttm ? { netIncome: sum(col(q4, 'netIncome')), capex: sum(col(q4, 'capex')), revenue: sum(col(q4, 'revenue')) }
+    : yahoo && isRecent([yahoo], priceAsOf) ? { netIncome: num(yahoo.netIncome), capex: num(yahoo.capex), revenue: num(yahoo.revenue) } : null;
+  const netMarginTtm = last12 ? ratio(last12.netIncome, last12.revenue) : null;
+  const capexToRevenueTtm = last12 ? ratio(last12.capex, last12.revenue) : null;
   // return on capital of one fiscal year: ROCE = operating income x (1 - tax) / (assets - current liabilities); ROIC = the same income / (debt + equity - cash); ROE = net income / equity
   // a tax rate below 0 or above 0.5 is a one-off of that year and counts as 0.21, the bounds of roicYear in Stocks (behind roicMin10y); a missing rate stays null
   const perYear = (f: (r: Rec) => number | null): number | null => (y5 ? mean(y5.map(f)) : null);
