@@ -5,5 +5,6 @@
 "fiscalYears": {"fields":["end","revenue","netIncome","operatingIncome","epsDiluted","sharesDiluted","buybacks","dividendsPaid","interestExpense"],"rows":[["2026-03-31",222024330,-153065090,-108829201,-2.49,61462175,null,null,8730144],["2025-03-31",378169751,7869531,9769564,0.13,61462175,null,null,2692394],["2024-03-31",251979875,19759446,28185112,0.33,60000000,null,null,1486629],["2023-03-31",84485339,63712561,9408444,1.52,41753425,null,null,220201],["2022-03-31",144151979,19164696,23476346,0.64,30000000,null,10700000,167293]]},
 "quarters": {"fields":["end","start","revenue","netIncome","operatingIncome","cfo","capex","epsDiluted","sharesDiluted","debt","cash","shortTermInvestments","minorityInterest","preferredStock"],"rows":[]},
 "yearly10y": {"fields":["end","revenueChangePct","operatingIncomeChangePct"],"rows":[["2026-03-31",-41.29,-1213.96],["2025-03-31",50.08,-65.34],["2024-03-31",198.25,199.57],["2023-03-31",-41.39,-59.92]]},
-"monthly10y": {"fields":["date","close","pe","pFcf","evEbit","evSales"],"rows":[]}
+"monthly10y": {"fields":["date","close","pe","pFcf","evEbit","evSales"],"rows":[]},
+"yahooTtm": {"end":"2026-03-31","currency":"HKD","revenue":222024336,"netIncome":-153065090,"capex":2673316}
 }
