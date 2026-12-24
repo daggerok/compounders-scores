@@ -3,10 +3,12 @@
 /// <reference lib="esnext" />
 /**
  * rating - the part `rating`: one row a ticker with the ten numbers the accounts rating "Top dividend stocks" reads and no
- * other part holds. Pure: computed from the tables of the ticker document (`annual`, `quarters`, `fiscalYears`), so the summary and the
+ * other part holds. Pure: computed from the tables of the ticker document (`annual`, `quarters`, `fiscalYears`) and the price date, so the summary and the
  * ticker file always agree and one read of `api/rating.json` replaces one read of every ticker file. Every number is rounded
  * to 2 decimals, null = no data
  */
+
+import { MAX_QUARTER_AGE_DAYS } from 'stocks/scripts/metrics/history';
 
 type Table = { fields: readonly string[]; rows: readonly (readonly unknown[])[] };
 type Doc = Record<string, unknown>;
@@ -38,6 +40,9 @@ const days = (a: unknown, b: unknown): number => (typeof a === 'string' && typeo
 /** Four quarters in a row: the ends of the first and the fourth are 3 quarters apart (240 to 300 days), else the run has a hole */
 const inARow = (q: Rec[]): boolean => q.length === 4 && days(q[0]!.end, q[3]!.end) >= 240 && days(q[0]!.end, q[3]!.end) <= 300;
 
+/** The newest quarter ended at most MAX_QUARTER_AGE_DAYS before the price date, else the four quarters are not the last 12 months (FRO had quarters up to 2014); false without a price date */
+const isRecent = (q: Rec[], priceAsOf: string | null): boolean => q.length > 0 && days(priceAsOf, q[0]!.end) <= MAX_QUARTER_AGE_DAYS;
+
 /** The last 5 fiscal years of `annual` (newest first), only when all 5 are there */
 const five = (a: Rec[]): Rec[] | null => (a.length >= 5 ? a.slice(0, 5) : null);
 
@@ -63,14 +68,14 @@ export function quarterEps(quarters: Rec[], fiscalYears: Rec[]): (number | null)
   });
 }
 
-/** The ten numbers of one ticker document, in the order of RATING_FIELDS after the ticker */
-export function ratingOf(ticker: string, doc: Doc): (string | number | null)[] {
+/** The ten numbers of one ticker document at the date of its price, in the order of RATING_FIELDS after the ticker */
+export function ratingOf(ticker: string, doc: Doc, priceAsOf: string | null): (string | number | null)[] {
   const annual = records(doc, 'annual');
   const quarters = records(doc, 'quarters');
   const epsQ = quarterEps(quarters, records(doc, 'fiscalYears'));
   const q4 = quarters.slice(0, 4);
   const q8 = quarters.slice(4, 8);
-  const ttm = inARow(q4);
+  const ttm = inARow(q4) && isRecent(q4, priceAsOf);
   const prevRow = inARow(q8) && days(q4[0]!.end, q8[0]!.end) >= 330 && days(q4[0]!.end, q8[0]!.end) <= 400;
   const col = (rows: Rec[], k: string): (number | null)[] => rows.map((r) => num(r[k]));
   const y5 = five(annual);
