@@ -5,7 +5,7 @@
     "": {
       "name": "compounders-scores",
       "dependencies": {
-        "scores-core": "github:daggerok/scores-core#da46dd263771baa99eff079400c7a522a0dcc5cc",
+        "scores-core": "github:daggerok/scores-core#c64a5410e80d344ad3e9d680570e49d2104adb82",
         "stocks": "github:daggerok/Stocks#a0ef4ee7b5a92ec3a3095fffea261a752d08b93f",
       },
       "devDependencies": {
@@ -21,7 +21,7 @@
 
     "bun-types": ["bun-types@1.4.5", "", { "dependencies": { "@types/node": "*", "undici-types": "*" } }, "sha512-ECHn+9dhL3wv0G6u0+7dQvrnaimXiRDxxerYBmhTaLyJEEuvTPWk2Fye3XIf5Y++JIIiHKfQw4Z7V5D8KuiXbg=="],
 
-    "scores-core": ["scores-core@github:daggerok/scores-core#da46dd2", {}, "daggerok-scores-core-da46dd2", "sha512-UrYO9y1rRKx1HCnSX0/rCCDcl1fMgRn2dzZ0CY5A5CfZOu1ysUujEXOCllJlR0xpWLkkb1XLYIKQBmpPwgKp9g=="],
+    "scores-core": ["scores-core@github:daggerok/scores-core#c64a541", {}, "daggerok-scores-core-c64a541", "sha512-T8P1fHc4ZJsWUkFBdAF6JDRlP18E3Rm3C5ktJrQCQYpk9WOtf7GxU3Uzls8lVMMeem0kEj7AafUvKdx4mxJkjw=="],
 
     "stocks": ["stocks@github:daggerok/Stocks#a0ef4ee", {}, "daggerok-Stocks-a0ef4ee", "sha512-qQnC9G8ukhth1at1KJFd2hePQ99idoi4YesHx4Wa0mfpAhrJlxnfRO3xS8O/8t1n8KTbekfaH4QPDJsU3w0GYg=="],
 
