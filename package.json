@@ -27,7 +27,7 @@
   "license": "MIT",
   "dependencies": {
     "scores-core": "github:daggerok/scores-core#da46dd263771baa99eff079400c7a522a0dcc5cc",
-    "stocks": "github:daggerok/Stocks#c17ec20c602eec09963dbd16ed8b6b63d8e786e3"
+    "stocks": "github:daggerok/Stocks#a0ef4ee7b5a92ec3a3095fffea261a752d08b93f"
   },
   "devDependencies": {
     "@types/bun": "1.4.5",
