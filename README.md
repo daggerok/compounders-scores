@@ -9,7 +9,7 @@ This README is its only markdown file and its whole documentation (`bun run chec
 
 ## Scope
 
-This repo holds every number computed per stock from the Stocks feed (`../Stocks`), in parts: `coverage`, `values`, `levels` and `rating` under `api/`, plus one file a ticker in `api/tickers`.
+This repo holds every number computed per stock from the Stocks feed (`../Stocks`), in parts: `coverage`, `values`, `levels`, `rating` and `quality` under `api/`, plus one file a ticker in `api/tickers`.
 ETFs are not part of it: a fund has no EPS, margins or ROE, so its numbers belong to a separate `etfs-*` data set.
 A new per-stock number is added here as a new part or new fields, not as a new repo.
 The name `compounders-scores` is narrower than this scope; renaming the repo (to `stocks-scores`) is a separate decision, postponed.
@@ -29,6 +29,7 @@ Open in a browser:
 - https://daggerok.github.io/compounders-scores/api/coverage.json - one row a ticker: what Stocks has for it and its data gaps
 - https://daggerok.github.io/compounders-scores/api/values.json - one row a ticker: its 26 values (own-history valuation and compounder measures), null where Stocks lacks the data
 - https://daggerok.github.io/compounders-scores/api/rating.json - one row a ticker: the ten numbers of the accounts rating "Top dividend stocks" (growth, margins, returns on capital), computed from the ticker files, null where the data is missing
+- https://daggerok.github.io/compounders-scores/api/quality.json - one row a ticker: the numbers of the accounts quality screener (free cash flow, margins, share count, dividend cuts, industry) that no other part has
 - https://daggerok.github.io/compounders-scores/api/levels.json - one row a ticker: the nine criterion levels (whole numbers), null where the criterion has no data or does not apply
 - https://daggerok.github.io/compounders-scores/api/tickers/MA.json - the series of one ticker
 
@@ -77,6 +78,16 @@ A field has the same name here, in the column of accounts and in the screener of
 | `roce5y` | rating | ROCE 5Y average | mean over the last 5 fiscal years of operating income × (1 - tax rate) / (total assets - current liabilities) × 100 (a tax rate below 0 or above 0.5 counts as 0.21) |
 | `roe5y` | rating | ROE 5Y average | mean over the last 5 fiscal years of net income / equity × 100 (equity above 0) |
 | `roic5y` | rating | ROIC 5Y average | mean over the last 5 fiscal years of operating income × (1 - tax rate) / (debt + equity - cash) × 100, each by its year end (a tax rate below 0 or above 0.5 counts as 0.21) |
+| `ticker` | quality | Ticker | ticker as in the Stocks feed |
+| `industry` | quality | Industry | industry of the company in the Stocks feed |
+| `fcfNegativeYears5y` | quality | Years without free cash flow in 5Y | how many of the last 5 fiscal years had free cash flow at or below 0; null without 5 fiscal years in a row |
+| `fcfPayout` | quality | FCF payout | fcfPayout of the Stocks feed: dividends paid / free cash flow × 100, latest fiscal year; null when free cash flow is not above 0 or no dividends are reported |
+| `operatingMargin` | quality | Operating margin | operatingMargin of the Stocks feed: operating income / revenue × 100, 12 months |
+| `revenueWorstYear5y` | quality | Worst revenue year in 5Y | minimum of the 5 yearly revenue changes of the last 6 fiscal years, % |
+| `grossMarginDrop5y` | quality | Gross margin below its 5Y best | gross margin of the latest fiscal year - the highest of the last 5 fiscal years, percentage points (0 = the latest year is the best) |
+| `sharesChange1y` | quality | Share count change 1Y | diluted shares of the latest fiscal year / the year before - 1, %, split restated |
+| `sharesChange5y` | quality | Share count change over 5Y | diluted shares of the latest fiscal year / 5 fiscal years earlier - 1, % over the whole period, split restated |
+| `dividendCut5y` | quality | Dividend cut in 5 years | true when a complete calendar year of the last 5 paid more than 10% less than its base year and the next year did not come back; a stopped dividend is a cut; null without a dividend in the window |
 | `end` | tickers.annual | end | column end of fundamentals.annual of the Stocks file |
 | `revenue` | tickers.annual | revenue | column revenue of fundamentals.annual of the Stocks file |
 | `grossProfit` | tickers.annual | grossProfit | column grossProfit of fundamentals.annual of the Stocks file |
@@ -212,6 +223,14 @@ Every number is computed in the same run from the tables `annual` and `quarters`
 so a run for some tickers refreshes their rows like every other part, and a row that cannot be computed is `null` (no data).
 Quarter numbers need four quarters in a row (eight for the growth); a five-year number needs five fiscal years. The formulas are in
 the fields table above (`in` = rating)
+
+## Quality: one file for the accounts quality screener
+
+The part `quality` (`api/quality.json`, one row a ticker) holds what the accounts page "Quality" and its Positions columns need and
+no other summary has: years without free cash flow, the worst revenue year, the fall of the gross margin from its best year and the
+change of the share count over the last 5 fiscal years, the dividend cuts of the last 5 calendar years, the industry, and the
+metrics `fcfPayout` and `operatingMargin` of the Stocks feed as they are. Code `scripts/quality.ts`. A run of years needs fiscal
+year ends about a year apart: a hole gives `null` (no data), never zero
 
 ## Sources
 

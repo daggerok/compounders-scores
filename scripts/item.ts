@@ -17,6 +17,7 @@ import { COMPOUNDER_METRIC_KEYS, compounderMetrics, franchiseChecks10y, yoy, typ
 import type { SecFundamentals } from 'stocks/scripts/sec/companyfacts';
 import { COMPOUNDER_DEFS, COMPOUNDER_RANGES, buyMetrics, scoreStockRow } from 'stocks/src/core/scoring/buy-criteria';
 import { FIELD_DEFS, GAP_DEFS } from './fields';
+import { QUALITY_FIELDS, qualityOf } from './quality';
 import { RATING_FIELDS, ratingOf } from './rating';
 
 export const ITEM = 'compounders-scores';
@@ -31,7 +32,7 @@ export const QUARTER_FIELDS = ['end', 'start', 'revenue', 'netIncome', 'operatin
 
 export const VALUES_FIELDS: string[] = ['ticker', ...OWN_HISTORY_METRIC_KEYS, ...COMPOUNDER_METRIC_KEYS];
 export const LEVELS_FIELDS: string[] = ['ticker', 'cOwnHistoryPe10Y', 'cOwnHistoryPFcf10Y', 'cOwnHistory10Y', 'cCapexToCfo5Y', 'cCapexToRevenue5Y', 'cRoce', 'cRoicStable10Y', 'cRevenueResilience10Y', 'cEbitResilience10Y'];
-export { RATING_FIELDS };
+export { QUALITY_FIELDS, RATING_FIELDS };
 export const YEARLY_FIELDS = ['end', 'revenueChangePct', 'operatingIncomeChangePct'];
 export const MONTHLY_FIELDS = ['date', 'close', 'pe', 'pFcf', 'evEbit', 'evSales'];
 
@@ -101,8 +102,8 @@ export function levelsOf(company: Company, values: Row): Row {
   return [company.ticker, ...LEVELS_FIELDS.slice(1).map((id) => (typeof got[id] === 'number' ? got[id] as number : null))];
 }
 
-/** Pure: the coverage row, the values row and the ticker document of one company from its Stocks files; `meta` null = no file */
-export function coverageOf(company: Company, meta: unknown, days: Day[]): { row: Row; values: Row; levels: Row; rating: Row; doc: Record<string, unknown> } {
+/** Pure: the coverage row, the values, levels, rating and quality rows and the ticker document of one company from its Stocks files; `meta` null = no file */
+export function coverageOf(company: Company, meta: unknown, days: Day[]): { row: Row; values: Row; levels: Row; rating: Row; quality: Row; doc: Record<string, unknown> } {
   const fundamentals = record(record(meta)?.fundamentals);
   const sec = record(fundamentals?.sec);
   const annual = list(fundamentals?.annual);
@@ -164,7 +165,7 @@ export function coverageOf(company: Company, meta: unknown, days: Day[]): { row:
   const yahooTtm = record(fundamentals?.yahooTtm);
   if (yahooTtm) doc.yahooTtm = yahooTtm; // only the companies that have it, the other files stay as they are
   const values = valuesOf(company, meta, days);
-  return { row, values, levels: levelsOf(company, values), rating: ratingOf(company.ticker, doc, text(company.asOfDate)), doc };
+  return { row, values, levels: levelsOf(company, values), rating: ratingOf(company.ticker, doc, text(company.asOfDate)), quality: qualityOf(company, meta, doc), doc };
 }
 
 /** A file the Stocks feed names. It is always published, so one that is not there fails the run: an empty row would replace good values */
@@ -221,6 +222,7 @@ export async function build(io: Io): Promise<DatasetInput | null> {
   const valueRows: Row[] = [];
   const levelRows: Row[] = [];
   const ratingRows: Row[] = [];
+  const qualityRows: Row[] = [];
   const docs: Record<string, Record<string, unknown>> = {};
   let price: string | null = null;
   let batch: Awaited<ReturnType<typeof filesOf>>[] = [];
@@ -230,11 +232,12 @@ export async function build(io: Io): Promise<DatasetInput | null> {
     if (at === 0) batch = await Promise.all(chosen.slice(n - 1, n - 1 + READ_AT_ONCE).map((c) => filesOf(io, c)));
     const company = chosen[n - 1]!;
     const { meta, days } = batch[at]!;
-    const { row, values, levels, rating, doc } = coverageOf(company, meta, days);
+    const { row, values, levels, rating, quality, doc } = coverageOf(company, meta, days);
     rows.push(row);
     valueRows.push(values);
     levelRows.push(levels);
     ratingRows.push(rating);
+    qualityRows.push(quality);
     docs[company.ticker] = doc;
     const asOf = text(company.asOfDate);
     if (asOf && (price === null || asOf > price)) price = asOf;
@@ -242,7 +245,7 @@ export async function build(io: Io): Promise<DatasetInput | null> {
   }
   return {
     dataset: ITEM, generatedAt: String(feed.generatedAt ?? ''), asOf: { stocks: text(feed.generatedAt), price }, key: 'ticker', maxBytes: MAX_BYTES,
-    partial: want.length > 0, parts: [{ name: 'coverage', fields: COVERAGE_FIELDS, rows }, { name: 'values', fields: VALUES_FIELDS, rows: valueRows }, { name: 'levels', fields: LEVELS_FIELDS, rows: levelRows }, { name: 'rating', fields: RATING_FIELDS, rows: ratingRows }], details: { dir: DETAILS_DIR, docs },
+    partial: want.length > 0, parts: [{ name: 'coverage', fields: COVERAGE_FIELDS, rows }, { name: 'values', fields: VALUES_FIELDS, rows: valueRows }, { name: 'levels', fields: LEVELS_FIELDS, rows: levelRows }, { name: 'rating', fields: RATING_FIELDS, rows: ratingRows }, { name: 'quality', fields: QUALITY_FIELDS, rows: qualityRows }], details: { dir: DETAILS_DIR, docs },
     meta: { fields: FIELD_DEFS, gaps: GAP_DEFS, defs: CRITERIA_DEFS },
   };
 }
