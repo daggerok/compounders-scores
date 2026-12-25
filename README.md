@@ -68,13 +68,13 @@ A field has the same name here, in the column of accounts and in the screener of
 | `priceAsOf` | coverage | Price date | asOfDate of the company in the Stocks feed |
 | `gaps` | coverage | Data gaps | ids of GAP_DEFS that hold for the ticker |
 | `ticker` | rating | Ticker | ticker as in the Stocks feed |
-| `epsGrowthTtm` | rating | EPS growth TTM | (diluted EPS of the last 4 quarters / diluted EPS of the 4 quarters a year before - 1) × 100, as TradingView does; quarter EPS = epsDiluted of the quarter, a fourth quarter without its own value = epsDiluted of the fiscal year - the first three quarters of that year; null without 8 quarters in a row with EPS or when the earlier EPS is not above 0; null when the newest quarter ended more than 200 days before the price date |
-| `epsGrowthLy` | rating | EPS growth last year | (annual EPS of the latest fiscal year / annual EPS of the year before - 1) × 100; null when the earlier EPS is not above 0 |
+| `epsGrowthTtm` | rating | EPS growth TTM | (diluted EPS of the last 4 quarters / diluted EPS of the 4 quarters a year before - 1) × 100, as TradingView does; quarter EPS = epsDiluted of the quarter, a fourth quarter without its own value = epsDiluted of the fiscal year - the first three quarters of that year; null without 8 quarters in a row with EPS or when the earlier EPS is not above 0 (a sum that rounds to 0 at 4 decimals is 0); null when the newest quarter ended more than 200 days before the price date |
+| `epsGrowthLy` | rating | EPS growth last year | (annual EPS of the latest fiscal year / annual EPS of the year before - 1) × 100; null without 2 fiscal years in a row or when the earlier EPS is not above 0 (a value that rounds to 0 at 4 decimals is 0) |
 | `netMarginTtm` | rating | Net profit margin TTM | net income / revenue × 100 over the last 4 quarters in a row, for a foreign company with annual reports only the 12 months of Yahoo; null when the newest quarter ended more than 200 days before the price date |
 | `netMargin5y` | rating | Net profit margin 5Y | sum of net income of the last 5 fiscal years / sum of their revenue × 100 |
 | `grossMargin5y` | rating | Gross margin 5Y | sum of gross profit of the last 5 fiscal years / sum of their revenue × 100 |
 | `fcfMargin5y` | rating | Free cash flow margin 5Y | sum of free cash flow of the last 5 fiscal years / sum of their revenue × 100 |
-| `capexToRevenueTtm` | rating | CapEx intensity TTM | capital expenditures / revenue × 100 over the last 4 quarters in a row, for a foreign company with annual reports only the 12 months of Yahoo; null when the newest quarter ended more than 200 days before the price date |
+| `capexToRevenueTtm` | rating | CapEx intensity TTM | capital expenditures / revenue × 100 over the last 4 quarters in a row, for a foreign company with annual reports only the 12 months of Yahoo; null when a quarter has negative capital expenditures or the newest quarter ended more than 200 days before the price date |
 | `roce5y` | rating | ROCE 5Y average | mean over the last 5 fiscal years of operating income × (1 - tax rate) / (total assets - current liabilities) × 100 (a tax rate below 0 or above 0.5 counts as 0.21) |
 | `roe5y` | rating | ROE 5Y average | mean over the last 5 fiscal years of net income / equity × 100 (equity above 0) |
 | `roic5y` | rating | ROIC 5Y average | mean over the last 5 fiscal years of operating income × (1 - tax rate) / (debt + equity - cash) × 100, each by its year end (a tax rate below 0 or above 0.5 counts as 0.21) |
@@ -221,7 +221,7 @@ The part `rating` (`api/rating.json`, one row a ticker, about 0.5 MB) holds the 
 needs and no other part has: they come from the series of the ticker files, so reading them one by one would be 5996 requests.
 Every number is computed in the same run from the tables `annual` and `quarters` of the ticker document (code `scripts/rating.ts`),
 so a run for some tickers refreshes their rows like every other part, and a row that cannot be computed is `null` (no data).
-Quarter numbers need four quarters in a row (eight for the growth); a five-year number needs five fiscal years. The formulas are in
+Quarter numbers need four quarters in a row (eight for the growth); a five-year number needs five fiscal years in a row. The formulas are in
 the fields table above (`in` = rating)
 
 ## Quality: one file for the accounts quality screener
@@ -265,9 +265,8 @@ written as an empty row. Eight companies are read at a time (`READ_AT_ONCE` of `
 
 ## Who reads it
 
-Nobody yet. The screener of Stocks and accounts come in the next steps; they will read it with the loader of the shared core
-(`scores-core/loader`), from the local clone `investments/compounders-scores` first, else from
-https://daggerok.github.io/compounders-scores/api/index.json
+The Stocks screener (`src/core/screener`) and the accounts viewer (compounder, quality and rating pages). Both read the
+published files under https://daggerok.github.io/compounders-scores/api/index.json
 
 ## Shared code
 

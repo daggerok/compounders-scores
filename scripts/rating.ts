@@ -8,6 +8,7 @@
  * to 2 decimals, null = no data
  */
 
+import { consecutive } from 'stocks/scripts/metrics/compounder';
 import { MAX_QUARTER_AGE_DAYS } from 'stocks/scripts/metrics/history';
 
 type Table = { fields: readonly string[]; rows: readonly (readonly unknown[])[] };
@@ -34,7 +35,8 @@ function records(doc: Doc, key: string): Rec[] {
 const sum = (xs: (number | null)[]): number | null => (xs.some((x) => x === null) ? null : (xs as number[]).reduce((a, b) => a + b, 0));
 const ratio = (a: number | null, b: number | null): number | null => (a === null || b === null || b <= 0 ? null : (a / b) * 100);
 const mean = (xs: (number | null)[]): number | null => (xs.length === 0 || xs.some((x) => x === null) ? null : (xs as number[]).reduce((a, b) => a + b, 0) / xs.length);
-const growth = (now: number | null, before: number | null): number | null => (now === null || before === null || before <= 0 ? null : ((now - before) / before) * 100);
+/** a base that rounds to 0 at 4 decimals is 0: four EPS that cancel out leave a float remainder, not a base */
+const growth = (now: number | null, before: number | null): number | null => (now === null || before === null || Math.round(before * 1e4) <= 0 ? null : ((now - before) / before) * 100);
 const days = (a: unknown, b: unknown): number => (typeof a === 'string' && typeof b === 'string' ? (Date.parse(a) - Date.parse(b)) / DAY_MS : NaN);
 
 /** Four quarters in a row: the ends of the first and the fourth are 3 quarters apart (240 to 300 days), else the run has a hole */
@@ -43,8 +45,14 @@ const inARow = (q: Rec[]): boolean => q.length === 4 && days(q[0]!.end, q[3]!.en
 /** The newest quarter ended at most MAX_QUARTER_AGE_DAYS before the price date, else the four quarters are not the last 12 months (FRO had quarters up to 2014); false without a price date */
 const isRecent = (q: Rec[], priceAsOf: string | null): boolean => q.length > 0 && days(priceAsOf, q[0]!.end) <= MAX_QUARTER_AGE_DAYS;
 
-/** The last 5 fiscal years of `annual` (newest first), only when all 5 are there */
-const five = (a: Rec[]): Rec[] | null => (a.length >= 5 ? a.slice(0, 5) : null);
+/** `n + 1` rows of `annual` (newest first) exist and are fiscal years in a row */
+const yearsInARow = (a: Rec[], n: number): boolean => consecutive(a as unknown as Parameters<typeof consecutive>[0], n);
+
+/** The last 5 fiscal years of `annual` (newest first), only when all 5 are there, in a row */
+const five = (a: Rec[]): Rec[] | null => (yearsInARow(a, 4) ? a.slice(0, 5) : null);
+
+/** Capex of four quarters added up, null when a quarter is negative: a derived fourth quarter (year minus nine months) then is not a real one */
+const capexSum = (q: Rec[]): number | null => sum(q.map((r) => { const v = num(r.capex); return v !== null && v < 0 ? null : v; }));
 
 /**
  * Diluted EPS of every quarter (newest first, null = unknown). A quarter takes its own `epsDiluted`. A fourth quarter has none in
@@ -81,7 +89,7 @@ export function ratingOf(ticker: string, doc: Doc, priceAsOf: string | null): (s
   const y5 = five(annual);
   // an annual-only foreign filer has no quarters: its last 12 months are the checked Yahoo amounts Stocks keeps apart; four SEC quarters always win
   const yahoo = (doc.yahooTtm ?? null) as Rec | null;
-  const last12 = ttm ? { netIncome: sum(col(q4, 'netIncome')), capex: sum(col(q4, 'capex')), revenue: sum(col(q4, 'revenue')) }
+  const last12 = ttm ? { netIncome: sum(col(q4, 'netIncome')), capex: capexSum(q4), revenue: sum(col(q4, 'revenue')) }
     : yahoo && isRecent([yahoo], priceAsOf) ? { netIncome: num(yahoo.netIncome), capex: num(yahoo.capex), revenue: num(yahoo.revenue) } : null;
   const netMarginTtm = last12 ? ratio(last12.netIncome, last12.revenue) : null;
   const capexToRevenueTtm = last12 ? ratio(last12.capex, last12.revenue) : null;
@@ -95,7 +103,7 @@ export function ratingOf(ticker: string, doc: Doc, priceAsOf: string | null): (s
   const cap = (a: number | null, b: number | null): number | null => (a === null || b === null ? null : a - b);
   const out: (number | null)[] = [
     ttm && prevRow ? growth(sum(epsQ.slice(0, 4)), sum(epsQ.slice(4, 8))) : null,
-    annual.length >= 2 ? growth(num(annual[0]!.eps), num(annual[1]!.eps)) : null,
+    yearsInARow(annual, 1) ? growth(num(annual[0]!.eps), num(annual[1]!.eps)) : null,
     netMarginTtm,
     y5 ? ratio(sum(col(y5, 'netIncome')), sum(col(y5, 'revenue'))) : null,
     y5 ? ratio(sum(col(y5, 'grossProfit')), sum(col(y5, 'revenue'))) : null,
