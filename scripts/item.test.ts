@@ -339,6 +339,31 @@ describe('rating', () => {
     ])).toMatchObject({ roce5y: 52.18, roic5y: 91.26 });
   });
 
+  test('an EPS base that rounds to 0 at 4 decimals is 0: no EPS growth (EVCM had a float remainder as the base)', () => {
+    // newest first: four made-up quarters at 0.1, a year before four that cancel out to a remainder above 0
+    const before = [0.06, 0.04, -0.04, -0.06]; // EVCM, the four quarters up to 2025-09-30
+    expect(before.reduce((a, b) => a + b, 0)).toBeGreaterThan(0);
+    const q = ends.map((e, i) => quarter(e, 30, i < 4 ? 0.1 : before[i - 4]!));
+    expect(by(rate(docOf(q))).epsGrowthTtm).toBeNull();
+    const annual = years(6); annual[1]!.eps = 0.00004;
+    expect(by(rate(docOf([], annual))).epsGrowthLy).toBeNull();
+  });
+
+  test('a hole in the fiscal years: no five-year number across it, no growth of the last year over it (ATNM had 5 rows over 14 years)', () => {
+    const atnm = years(5).map((a, i) => ({ ...a, end: ['2025-12-31', '2023-12-31', '2022-12-31', '2021-12-31', '2011-12-31'][i]! }));
+    expect(by(rate(docOf([], atnm)))).toMatchObject({ netMargin5y: null, roe5y: null, epsGrowthLy: null });
+    const skip = (at: number) => years(7).filter((_, i) => i !== at);
+    const none = { netMargin5y: null, grossMargin5y: null, fcfMargin5y: null, roce5y: null, roe5y: null, roic5y: null };
+    expect(by(rate(docOf([], skip(2))))).toMatchObject({ ...none, epsGrowthLy: 10 });
+    expect(by(rate(docOf([], skip(1))))).toMatchObject({ ...none, epsGrowthLy: null });
+    expect(by(rate(docOf([], skip(5))))).toMatchObject({ netMargin5y: 10, roe5y: 20 }); // the hole is older than the 5 years
+  });
+
+  test('a negative capex quarter gives no capex intensity, the margin stays (CSR had a derived fourth quarter below 0)', () => {
+    const q = ends.slice(0, 4).map((e, i) => ({ ...quarter(e, 30), capex: [5862000, 7635000, 5316000, -170543000][i]! })); // CSR
+    expect(by(rate(docOf(q)))).toMatchObject({ capexToRevenueTtm: null, netMarginTtm: 12 });
+  });
+
   test('no tables at all: ten nulls, and coverageOf gives the same row as the ticker document', () => {
     expect(rate({})).toEqual(['DEMO', ...RATING_FIELDS.slice(1).map(() => null)]);
     const company: Company = { ticker: 'DEMO', name: 'Demo Two', asOfDate: '2026-12-10', dataFile: 'companies/DEMO/meta.json' };
