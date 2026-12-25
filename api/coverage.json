@@ -1,4 +1,4 @@
-{"schemaVersion": 1, "dataset": "compounders-scores", "part": "coverage", "shard": 0, "of": 1, "generatedAt": "2026-12-25T15:01:04Z",
+{"schemaVersion": 1, "dataset": "compounders-scores", "part": "coverage", "shard": 0, "of": 1, "generatedAt": "2026-12-25T19:31:56Z",
 "fields": ["ticker","name","file","secLayer","currency","annualForm","fiscalYears","quarters","annualRows","monthEnds10y","lastFiscalYearEnd","lastQuarterEnd","priceAsOf","gaps"],
 "rows": [
 ["A","Agilent Technologies, Inc.","tickers/A.json",true,"USD","10-K",10,40,15,121,"2026-10-31","2026-10-31","2026-12-24",[]],
@@ -147,7 +147,7 @@
 ["AGBK","Agi Inc.","tickers/AGBK.json",false,null,null,0,0,4,11,null,null,"2026-12-24",["noSecLayer","monthEndsBelow96"]],
 ["AGCC","Agencia Comercial Spirits Ltd","tickers/AGCC.json",true,"USD","20-F",3,0,3,15,"2025-12-31",null,"2026-12-24",["foreignForm","noQuarters","fiscalYearsBelow10","monthEndsBelow96"]],
 ["AGCO","AGCO Corporation","tickers/AGCO.json",true,"USD","10-K",10,40,15,121,"2025-12-31","2026-09-30","2026-12-24",[]],
-["AGD","Abrdn Global Dynamic Dividend Fund","tickers/AGD.json",false,null,null,0,0,4,121,null,null,"2026-12-24",["noSecLayer"]],
+["AGD","abrdn Global Dynamic Dividend","tickers/AGD.json",false,null,null,0,0,4,121,null,null,"2026-12-24",["noSecLayer"]],
 ["AGEN","Agenus Inc.","tickers/AGEN.json",true,"USD","10-K",10,40,15,121,"2025-12-31","2026-09-30","2026-12-24",[]],
 ["AGI","Alamos Gold Inc.","tickers/AGI.json",true,"USD","40-F",10,0,10,121,"2025-12-31",null,"2026-12-24",["foreignForm","noQuarters"]],
 ["AGIG","Abundia Global Impact Group Inc","tickers/AGIG.json",true,"USD","10-K",10,40,15,121,"2025-12-31","2026-09-30","2026-12-24",[]],

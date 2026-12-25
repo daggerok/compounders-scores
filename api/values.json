@@ -1,4 +1,4 @@
-{"schemaVersion": 1, "dataset": "compounders-scores", "part": "values", "shard": 0, "of": 1, "generatedAt": "2026-12-25T15:01:04Z",
+{"schemaVersion": 1, "dataset": "compounders-scores", "part": "values", "shard": 0, "of": 1, "generatedAt": "2026-12-25T19:31:56Z",
 "fields": ["ticker","peOwn","pFcfOwn","evEbit","evSales","pePct10y","peVsMedian10y","peExpensiveShare10y","peTrend10y","pFcfPct10y","pFcfVsMedian10y","pFcfExpensiveShare10y","pFcfTrend10y","capexToCfo5y","capexToRevenue5y","revenueWorstYear10y","revenueDownYears10y","ebitWorstYear10y","opMarginDelta5y","opMarginDelta10y","incrementalEbitMargin5y","grossMarginStdev10y","opMarginStdev10y","roce","roicMin10y","revenueGrowth10y","franchiseChecks10y"],
 "rows": [
 ["A",36,40.44,31.82,7.19,67.59,1.1,88.89,-6.75,81.48,1.3,89.81,0.54,21.48,4.98,-4.73,2,-16.56,1.26,7.94,29.06,1.22,2.54,14.83,12.47,6.04,5],
@@ -28,7 +28,7 @@
 ["ABCL",null,null,null,49.43,null,null,null,null,null,null,null,null,137.37,32.64,null,null,null,-355.9,null,null,null,null,-16.8,null,null,null],
 ["ABEO",null,null,null,0.73,null,null,null,null,null,null,null,null,null,null,null,null,-100,-722.71,246.36,null,null,null,-47.08,null,18.79,null],
 ["ABEV",null,null,null,null,null,null,null,null,null,null,null,null,24.88,4.75,null,null,null,-0.99,null,15.92,3.6,3.33,23.44,12.71,null,4],
-["ABG",8.01,null,9.41,0.4,37.27,0.95,0,-2.37,null,null,null,null,22.78,1.1,-4.09,4,-25.07,-0.42,0.2,4.51,1.43,1.48,10.68,8.61,10.57,2],
+["ABG",8.01,null,9.41,0.4,37.27,0.95,0,-2.37,null,null,null,null,18.23,0.88,-4.09,4,-25.07,-0.42,0.2,4.51,1.43,1.48,10.68,8.61,10.57,2],
 ["ABLV",null,null,null,null,null,null,null,null,null,null,null,null,6.82,0.09,null,null,null,null,null,null,null,null,-3.29,null,null,null],
 ["ABM",16.11,14.31,13.2,0.52,31.37,0.76,29.41,-13.17,null,null,null,null,32.03,0.79,-7.86,1,-54.06,0.64,2.89,5.26,1.53,1.14,8.66,3.68,6.07,2],
 ["ABNB",34.37,null,31.91,7.18,null,null,null,null,null,null,null,null,null,null,null,null,null,127.06,null,69.21,null,null,29.72,null,null,null],
@@ -411,7 +411,7 @@
 ["ARKO",32.17,520.06,9.12,0.11,null,null,null,null,null,null,null,null,73.69,1.6,null,null,null,-0.66,null,0.61,null,null,3.3,null,null,null],
 ["ARKR",null,null,null,0.1,null,null,null,null,null,null,null,null,54.91,2.01,-34.41,4,-340.17,-7.23,-7.72,-41.18,null,4.26,-3.91,-14.25,0.39,1],
 ["ARL",38.15,null,null,11.86,null,null,null,null,null,null,null,null,null,null,null,null,-100.91,-12.66,null,null,null,22.49,-0.62,-4.57,null,0],
-["ARLO",65.69,null,97.2,2.57,null,null,null,null,null,null,null,null,21.82,0.88,null,null,null,30.51,null,64.44,10.29,9.94,4.39,null,null,2],
+["ARLO",65.69,23.52,97.2,2.57,null,null,null,null,null,null,null,null,21.82,0.88,null,null,null,30.51,null,64.44,10.29,9.94,4.39,null,null,2],
 ["ARLP",null,null,null,null,null,null,null,null,null,null,null,null,42.15,13.21,-32.3,6,-131.93,23.79,1.66,54.02,null,9.23,14.54,null,-0.35,null],
 ["ARM",null,null,null,null,null,null,null,null,null,null,null,null,22.67,5.44,null,null,null,null,null,null,null,null,9.31,null,null,null],
 ["ARMK",37.65,32.58,22.75,1.04,null,null,null,null,51.04,1.05,68.75,0.32,51.25,2.45,-20.94,2,-129.73,2.98,-0.61,9.08,null,2.3,9.09,-2.2,3.37,1],

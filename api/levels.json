@@ -1,4 +1,4 @@
-{"schemaVersion": 1, "dataset": "compounders-scores", "part": "levels", "shard": 0, "of": 1, "generatedAt": "2026-12-25T15:01:04Z",
+{"schemaVersion": 1, "dataset": "compounders-scores", "part": "levels", "shard": 0, "of": 1, "generatedAt": "2026-12-25T19:31:56Z",
 "fields": ["ticker","cOwnHistoryPe10Y","cOwnHistoryPFcf10Y","cOwnHistory10Y","cCapexToCfo5Y","cCapexToRevenue5Y","cRoce","cRoicStable10Y","cRevenueResilience10Y","cEbitResilience10Y"],
 "rows": [
 ["A",0,-3,-3,0,1,1,2,1,0],
@@ -28,7 +28,7 @@
 ["ABCL",null,null,null,-2,-2,-3,null,null,null],
 ["ABEO",null,null,null,null,null,-3,null,null,-2],
 ["ABEV",null,null,null,0,1,2,2,null,null],
-["ABG",2,null,2,0,2,0,0,1,-1],
+["ABG",2,null,2,1,2,0,0,1,-1],
 ["ABLV",null,null,null,2,2,-3,null,null,null],
 ["ABM",2,2,2,0,2,0,-1,0,-2],
 ["ABNB",null,null,null,null,null,3,null,null,null],
@@ -411,7 +411,7 @@
 ["ARKO",null,null,null,-2,2,-2,null,null,null],
 ["ARKR",null,null,null,-2,2,-3,-2,-2,-2],
 ["ARL",null,null,null,null,null,-3,-2,null,-2],
-["ARLO",null,null,null,0,2,-1,null,null,null],
+["ARLO",null,2,2,0,2,-1,null,null,null],
 ["ARLP",null,null,null,-1,-1,1,null,-2,-2],
 ["ARM",null,null,null,0,1,0,null,null,null],
 ["ARMK",null,-1,-1,-2,2,0,-2,-2,-2],

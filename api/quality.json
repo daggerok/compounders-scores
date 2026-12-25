@@ -1,4 +1,4 @@
-{"schemaVersion": 1, "dataset": "compounders-scores", "part": "quality", "shard": 0, "of": 1, "generatedAt": "2026-12-25T15:01:04Z",
+{"schemaVersion": 1, "dataset": "compounders-scores", "part": "quality", "shard": 0, "of": 1, "generatedAt": "2026-12-25T19:31:56Z",
 "fields": ["ticker","industry","fcfNegativeYears5y","fcfPayout","operatingMargin","revenueWorstYear5y","grossMarginDrop5y","sharesChange1y","sharesChange5y","dividendCut5y"],
 "rows": [
 ["A","Diagnostics & Research",0,22.21,22.58,-4.73,0,-0.7,-7.82,true],
@@ -302,7 +302,7 @@
 ["AMPY","Oil & Gas E&P",null,null,23,-32.91,-0.69,1.86,7.39,true],
 ["AMR","Coking Coal",0,2.34,-2.39,-27.99,null,-1.06,-28.98,true],
 ["AMRC","Engineering & Construction",4,null,null,-24.65,-3.21,null,null,null],
-["AMRN","Drug Manufacturers - General",null,null,-18.19,-36.69,-22.62,0.98,2074.06,null],
+["AMRN","Drug Manufacturers - General",3,null,-18.19,-36.69,-22.62,0.98,2074.06,null],
 ["AMRO","Aerospace & Defense",null,null,null,null,null,null,null,null],
 ["AMRX","Drug Manufacturers - Specialty & Generic",0,null,14.99,5.08,0,5.12,118.12,null],
 ["AMRZ","Building Materials",null,null,15.52,null,null,0.09,null,null],
