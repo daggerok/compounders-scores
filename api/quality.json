@@ -1,4 +1,4 @@
-{"schemaVersion": 1, "dataset": "compounders-scores", "part": "quality", "shard": 0, "of": 1, "generatedAt": "2026-12-31T20:44:42Z",
+{"schemaVersion": 1, "dataset": "compounders-scores", "part": "quality", "shard": 0, "of": 1, "generatedAt": "2026-12-31T22:53:11Z",
 "fields": ["ticker","industry","fcfNegativeYears5y","fcfPayout","operatingMargin","revenueWorstYear5y","grossMarginDrop5y","sharesChange1y","sharesChange5y","dividendCut5y"],
 "rows": [
 ["A","Diagnostics & Research",0,22.21,22.58,-4.73,0,-0.7,-7.82,true],
@@ -655,7 +655,7 @@
 ["BGIN","Computer Hardware",null,null,-261.28,null,null,1.16,null,null],
 ["BGL","Gold",null,null,null,null,null,52.54,null,null],
 ["BGLC","Specialty Chemicals",3,null,-460.45,-21.93,-2.35,null,null,null],
-["BGM","Drug Manufacturers - Specialty & Generic",2,null,-33.18,-45.99,0,1467.31,1787.69,true],
+["BGM","Drug Manufacturers - Specialty & Generic",null,null,null,null,null,null,null,true],
 ["BGMS","Building Products & Equipment",5,null,-141.55,null,null,9692.39,216458.47,false],
 ["BGS","Packaged Foods",1,85.65,3.69,-6.3,-0.28,0.94,23.54,true],
 ["BGSF","Staffing & Employment Services",1,560000,-4.76,-58.09,-4.08,1.18,6.65,false],
