@@ -1,4 +1,4 @@
-{"schemaVersion": 1, "dataset": "compounders-scores", "part": "coverage", "shard": 0, "of": 1, "generatedAt": "2027-01-01T11:21:52Z",
+{"schemaVersion": 1, "dataset": "compounders-scores", "part": "coverage", "shard": 0, "of": 1, "generatedAt": "2027-01-01T21:02:37Z",
 "fields": ["ticker","name","file","secLayer","currency","annualForm","fiscalYears","quarters","annualRows","monthEnds10y","lastFiscalYearEnd","lastQuarterEnd","priceAsOf","gaps"],
 "rows": [
 ["A","Agilent Technologies, Inc.","tickers/A.json",true,"USD","10-K",10,40,15,121,"2026-10-31","2026-10-31","2026-12-31",[]],
@@ -2879,7 +2879,7 @@
 ["LFVN","LifeVantage Corporation","tickers/LFVN.json",true,"USD","10-K",10,40,15,121,"2026-06-30","2026-09-30","2026-12-31",[]],
 ["LFWD","Lifeward Ltd.","tickers/LFWD.json",true,"USD","10-K",10,40,13,121,"2025-12-31","2026-09-30","2026-12-31",[]],
 ["LGCL","Lucas GC Limited","tickers/LGCL.json",true,"CNY","20-F",5,0,5,34,"2025-12-31",null,"2026-12-31",["notUsd","foreignForm","noQuarters","fiscalYearsBelow10","monthEndsBelow96"]],
-["LGCY","Legacy Education Inc. Common Stock","tickers/LGCY.json",true,"USD","10-K",4,13,4,28,"2026-06-30","2026-09-30","2026-12-31",["fiscalYearsBelow10","quartersBelow40","monthEndsBelow96"]],
+["LGCY","Legacy Education Inc.","tickers/LGCY.json",true,"USD","10-K",4,13,4,28,"2026-06-30","2026-09-30","2026-12-31",["fiscalYearsBelow10","quartersBelow40","monthEndsBelow96"]],
 ["LGHL","Lion Group Holding Ltd.","tickers/LGHL.json",true,"USD","20-F",8,0,8,91,"2025-12-31",null,"2026-12-31",["foreignForm","noQuarters","fiscalYearsBelow10","monthEndsBelow96"]],
 ["LGIH","LGI Homes, Inc.","tickers/LGIH.json",true,"USD","10-K",10,40,15,121,"2025-12-31","2026-09-30","2026-12-31",[]],
 ["LGL","The LGL Group, Inc.","tickers/LGL.json",true,"USD","10-K",10,40,15,121,"2025-12-31","2026-09-30","2026-12-31",[]],
@@ -4499,7 +4499,7 @@
 ["SLF","Sun Life Financial Inc.","tickers/SLF.json",true,"CAD","40-F",10,0,10,121,"2025-12-31",null,"2026-12-31",["notUsd","foreignForm","noQuarters"]],
 ["SLG","SL Green Realty Corp.","tickers/SLG.json",true,"USD","10-K",10,40,15,121,"2025-12-31","2026-09-30","2026-12-31",[]],
 ["SLGB","Smart Logistics Global Limited","tickers/SLGB.json",true,"CNY","20-F",3,0,3,15,"2025-12-31",null,"2026-12-31",["notUsd","foreignForm","noQuarters","fiscalYearsBelow10","monthEndsBelow96"]],
-["SLGL","Sol-Gel Technologies Ltd.","tickers/SLGL.json",true,"USD","20-F",10,18,10,107,"2025-12-31","2026-06-30","2026-12-31",["foreignForm","quartersBelow40"]],
+["SLGL","Sol-Gel Therapeutics Ltd.","tickers/SLGL.json",true,"USD","20-F",10,18,10,107,"2025-12-31","2026-06-30","2026-12-31",["foreignForm","quartersBelow40"]],
 ["SLGN","Silgan Holdings Inc.","tickers/SLGN.json",true,"USD","10-K",10,40,15,121,"2025-12-31","2026-09-30","2026-12-31",[]],
 ["SLI","Standard Lithium Ltd.","tickers/SLI.json",true,"USD","40-F",2,13,3,106,"2025-12-31","2026-09-30","2026-12-31",["foreignForm","fiscalYearsBelow10","quartersBelow40"]],
 ["SLM","SLM Corporation","tickers/SLM.json",true,"USD","10-K",10,40,15,121,"2025-12-31","2026-09-30","2026-12-31",[]],
